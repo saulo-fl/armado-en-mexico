@@ -103,6 +103,28 @@ console.log('\nPOST /api/append/visits');
   });
 }
 
+console.log('\nPOST /api/append/reviewsQueue y reports');
+{
+  // Peor caso: la cola ya cerca de su tope de bytes (512 KB) y textos al máximo, así cada
+  // envío lee, normaliza, recorta y reescribe el blob completo.
+  const texto = 'Opinión con detalle suficiente para la moderación. '.repeat(23).slice(0, 1200);
+  const resena = { tipo: 'arma', entidadId: 47, entidadNombre: 'Glock 19', recomienda: true, texto, autor: 'Banco', email: 'banco@example.com' };
+  const denuncia = { reviewId: 'r_47', tipo: 'arma', entidadId: 47, entidadNombre: 'Glock 19', reviewExcerpt: texto.slice(0, 240), motivo: 'datos', detalle: texto, email: 'banco@example.com' };
+  const llena = (item, prefijo) => Array.from({ length: 340 }, (_, i) => ({ ...item, id: prefijo + i, submittedAt: '2026-11-30T00:00:00.000Z', status: 'pending' }));
+  for (const [domain, item, prefijo, nombre] of [['reviewsQueue', resena, 'r_', 'una reseña con la cola casi llena'], ['reports', denuncia, 'd_', 'una denuncia con la cola casi llena']]) {
+    const DB = sembrar({ ...estado, [domain]: llena(item, prefijo) });
+    const cuerpo = JSON.stringify(item);
+    await cpu(nombre, async () => {
+      const c = ctx(new Request('https://armado.mx/api/append/' + domain, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo,
+      }), DB);
+      c.params.domain = domain;
+      const r = await onRequestPost(c);
+      if (!r.ok) throw new Error(`append ${domain} respondió ${r.status} ` + await r.text());
+    });
+  }
+}
+
 console.log('\nPOST /api/append/issues');
 {
   // Reporte de corrección con los textos casi al tope (peor caso). Turnstile y GitHub van
