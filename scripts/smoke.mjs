@@ -209,6 +209,45 @@ try {
     if (reales.length) fallos.push({ ruta: conVideo + ' (video)', motivos: [...new Set(reales)] });
     process.stdout.write(reales.length ? 'x' : '.');
   }
+
+  // Reseña y denuncia (#530): el widget solo existe tras votar o empezar a escribir, así que
+  // cargar la página no lo prueba. Se exige que Turnstile entregue su token (en local, la
+  // clave de prueba de Cloudflare siempre lo da) y que no haya bloqueos de la CSP.
+  for (const [ruta, accion, contenedor, nombre] of [
+    [ficha, (p) => p.$eval('.amx-sello-voto--si', (b) => { b.scrollIntoView(); b.click(); }), '.amx-comentarios .amx-reporte-turnstile', 'reseña'],
+    ['/soporte', (p) => p.$eval('#soporte-detalle', (t) => { t.scrollIntoView(); t.focus(); }), '.amx-soporte-denuncia .amx-reporte-turnstile', 'denuncia'],
+  ]) {
+    if (!ruta) continue;
+    const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
+    const suyos = [];
+    pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
+    pagina.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const donde = (m.location() && m.location().url) || '';
+      if (/challenges\.cloudflare\.com/.test(donde)) return;
+      suyos.push(m.text().split('\n')[0] + (donde ? ' ← ' + donde : ''));
+    });
+    try {
+      await pagina.goto(raiz + ruta, { waitUntil: 'networkidle2', timeout: 30000 });
+      await accion(pagina);
+      await pagina.waitForSelector(contenedor, { timeout: 10000 });
+      if (local) {
+        await pagina.waitForFunction((sel) => {
+          const i = document.querySelector(sel + ' [name="cf-turnstile-response"]');
+          return i && i.value;
+        }, { timeout: 20000 }, contenedor);
+      }
+      suyos.push(...await bloqueosCsp(pagina));
+    } catch (e) {
+      suyos.push(`${nombre}: ` + e.message.split('\n')[0]);
+    }
+    await pagina.close();
+    revisadas++;
+    const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
+    if (reales.length) fallos.push({ ruta: `${ruta} (${nombre})`, motivos: [...new Set(reales)] });
+    process.stdout.write(reales.length ? 'x' : '.');
+  }
 } finally {
   await navegador.close();
   if (local) local.server.close();

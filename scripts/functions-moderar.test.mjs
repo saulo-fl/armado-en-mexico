@@ -135,9 +135,11 @@ test('aprobar concurrente con 10 envíos no pierde ninguno', async () => {
   const envio = (i) => append({
     request: new Request('https://armado.mx/api/append/reviewsQueue', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tipo: 'arma', entidadId: 47, recomienda: true, texto: 'envío ' + i + ' ' + 'y'.repeat(110), autor: 'a' + i }),
+      body: JSON.stringify({ tipo: 'arma', entidadId: 47, recomienda: true, texto: 'envío ' + i + ' ' + 'y'.repeat(110), autor: 'a' + i, turnstile: 't' }),
     }),
-    env: { DB }, params: { domain: 'reviewsQueue' },
+    // Desde #530 la reseña pide captcha; aquí siempre pasa (lo prueba propiedades-append).
+    env: { DB, TURNSTILE_SECRET: 's' }, params: { domain: 'reviewsQueue' },
+    fetchFn: async () => Response.json({ success: true, action: 'resena', hostname: 'armado.mx' }),
   });
   const res = await Promise.all([
     ...Array.from({ length: 5 }, (_, i) => envio(i)),

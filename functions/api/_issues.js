@@ -19,6 +19,7 @@
 // PRIVACIDAD: el correo y la metadata del dispositivo se quedan en D1. Nunca van al issue.
 import { json } from './_lib.js';
 import { FORMATOS } from './_formatos.js';
+import { ACCIONES, hostArmado, verificarTurnstile } from './_turnstile.js';
 
 export const REPO_PUBLICO = 'saulo-fl/armado-en-mexico';
 // Todo lo que no llega por armado.mx (preview de develop, *.pages.dev, local) publica aquí,
@@ -38,11 +39,6 @@ export const TITULO_MAX = 120;
 export const MAX_CUERPO = 64 * 1024; // un reporte completo cabe en ~25 KB
 const LARGO = { input: 300, textarea: 4000 };
 
-export const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-export const ACCION_TURNSTILE = 'reporte';
-// Clave secreta de prueba oficial de Cloudflare (siempre pasa). Responde con otro host y sin
-// acción, así que con ella no se comprueban: solo existe en local.
-export const CLAVE_PRUEBA_TURNSTILE = '1x0000000000000000000000000000000AA';
 const TIMEOUT_GITHUB_MS = 8000;
 
 // Claves de metadata del dispositivo que se aceptan. Cualquier otra se descarta. El
@@ -59,11 +55,6 @@ const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const ALFABETO_FOLIO = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // sin 0/O, 1/I/L: se dicta por teléfono
 
 const fallo = (error, campo) => (campo ? { ok: false, error, campo } : { ok: false, error });
-
-function hostArmado(host) {
-  return host === 'armado.mx' || host === 'www.armado.mx'
-    || host === 'armado-en-mexico.pages.dev' || host.endsWith('.armado-en-mexico.pages.dev');
-}
 
 export function repoDestino(url) {
   let host = '';
@@ -220,33 +211,6 @@ export function renderCuerpoIssue(formatoId, campos, { firma, folio, github = nu
   if (conMetadata) pie.push('_Adjuntó datos de su dispositivo; los tiene el equipo y no son públicos._');
   pie.push(marcador(folio));
   return partes.join('\n\n') + '\n\n' + pie.join('\n\n') + '\n';
-}
-
-// ── Turnstile ────────────────────────────────────────────────────────────────
-export async function verificarTurnstile({ token, ip, secret, fetchFn = fetch }) {
-  if (!secret) return { ok: false, error: 'captcha_no_configurado', status: 503 };
-  if (typeof token !== 'string' || !token || token.length > 2048) {
-    return { ok: false, error: 'captcha_invalido', status: 400 };
-  }
-  const form = new URLSearchParams({ secret, response: token });
-  if (ip) form.set('remoteip', ip);
-  let d;
-  try {
-    const res = await fetchFn(SITEVERIFY, {
-      method: 'POST', body: form.toString(),
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    });
-    d = await res.json();
-  } catch {
-    return { ok: false, error: 'captcha_no_disponible', status: 503 };
-  }
-  if (!d || d.success !== true) return { ok: false, error: 'captcha_invalido', status: 400 };
-  if (secret !== CLAVE_PRUEBA_TURNSTILE) {
-    if (d.action !== ACCION_TURNSTILE || typeof d.hostname !== 'string' || !hostArmado(d.hostname)) {
-      return { ok: false, error: 'captcha_invalido', status: 400 };
-    }
-  }
-  return { ok: true };
 }
 
 // ── GitHub ───────────────────────────────────────────────────────────────────
@@ -412,7 +376,8 @@ export async function recibirReporte(context) {
   const n = normalizarReporteWeb(item);
   if (!n.ok) return json(n.campo ? { error: n.error, campo: n.campo } : { error: n.error }, 400);
   const cap = await verificarTurnstile({
-    token: item.turnstile, ip: request.headers.get('CF-Connecting-IP'), secret: env.TURNSTILE_SECRET, fetchFn,
+    token: item.turnstile, ip: request.headers.get('CF-Connecting-IP'), secret: env.TURNSTILE_SECRET,
+    accion: ACCIONES.reporte, fetchFn,
   });
   if (!cap.ok) return json({ error: cap.error }, cap.status);
 
