@@ -67,6 +67,33 @@ export function normalizeReport(item) {
   return { ok: true, value };
 }
 
+// Tipos de entidad que aceptan reseña. Cerrado a propósito: un `tipo` libre
+// dejaría crear cubos arbitrarios en el mismo blob.
+const TIPOS_RESENA = ['arma', 'accesorio', 'municion', 'campo', 'curso'];
+
+// Gemela de normalizeReport: las reglas de una reseña viven SOLO aquí. El endpoint la
+// usa para responder 400 con motivo (antes una reseña inválida recibía 200 y se
+// descartaba en silencio) y mergeAppend la vuelve a aplicar como red de seguridad.
+// Es idempotente: normalizar lo ya normalizado da lo mismo (propiedades-append.test.mjs).
+export function normalizeReview(item) {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return { ok: false, error: 'resena_invalida' };
+  if (typeof item.recomienda !== 'boolean') return { ok: false, error: 'recomienda_invalido' };
+  const texto = typeof item.texto === 'string' ? item.texto.trim() : '';
+  if (texto.length < RESENA_MIN || texto.length > RESENA_MAX) return { ok: false, error: 'texto_invalido' };
+  const entidadId = parseInt(item.entidadId, 10);
+  if (!Number.isFinite(entidadId)) return { ok: false, error: 'entidad_invalida' };
+  if (!TIPOS_RESENA.includes(item.tipo)) return { ok: false, error: 'tipo_invalido' };
+  return {
+    ok: true,
+    value: {
+      tipo: item.tipo, entidadId, recomienda: item.recomienda, texto,
+      autor: String(item.autor || '').slice(0, 60),
+      email: String(item.email || '').slice(0, 160),
+      entidadNombre: String(item.entidadNombre || '').slice(0, 120),
+    },
+  };
+}
+
 // Límite de tamaño del cuerpo (anti-abuso). 1 MB cubre de sobra cualquier dominio.
 export const MAX_BODY = 1_000_000;
 
@@ -155,87 +182,37 @@ export async function writeDomain(db, domain, value) {
 }
 
 // ── Merge de "append" público (replica el shape que espera store.js) ────────
+// Validación en el SERVIDOR, no solo en el formulario: el endpoint es público y se
+// puede llamar con curl. El endpoint ya respondió 400 a lo inválido; aquí se vuelve a
+// normalizar como red de seguridad para cualquier otro llamador (idempotente).
+const NORMALIZAR = { reviewsQueue: normalizeReview, reports: normalizeReport };
+const PREFIJO_ID = { reviewsQueue: 'r_', reports: 'd_' };
+
 export function mergeAppend(domain, current, item) {
-  if (domain === 'reviewsQueue') {
-    // Validación en el SERVIDOR, no solo en el formulario: este endpoint es
-    // público y se puede llamar con curl. Una reseña que no cumpla se descarta
-    // en silencio (el cliente ya validó; aquí solo cerramos el hueco).
-    const arr = Array.isArray(current) ? current.slice() : [];
-    const texto = typeof item.texto === 'string' ? item.texto.trim() : '';
-    const entidadId = parseInt(item.entidadId, 10);
-    if (typeof item.recomienda !== 'boolean') return arr;
-    if (texto.length < RESENA_MIN || texto.length > RESENA_MAX) return arr;
-    if (!Number.isFinite(entidadId)) return arr;
-    if (!TIPOS_RESENA.includes(item.tipo)) return arr;
-    const clean = sanitizeItem({
-      tipo: item.tipo, entidadId, recomienda: item.recomienda, texto,
-      autor: String(item.autor || '').slice(0, 60),
-      email: String(item.email || '').slice(0, 160),
-      entidadNombre: String(item.entidadNombre || '').slice(0, 120),
-    });
-    // UUID y no Date.now()+random(1000): con mil valores, dos envíos en el mismo
-    // milisegundo podían compartir id, y aprobar/rechazar filtra por id.
-    clean.id = 'r_' + crypto.randomUUID();
-    clean.submittedAt = new Date().toISOString();
-    clean.status = 'pending';
-    arr.unshift(clean);
-    return recortarPorBytes(arr.slice(0, 1000), MAX_DOMINIO);
-  }
-  if (domain === 'reports') {
-    const arr = Array.isArray(current) ? current.slice() : [];
-    const normalized = normalizeReport(item);
-    if (!normalized.ok) return arr;
-    const clean = normalized.value;
-    clean.id = 'd_' + crypto.randomUUID();
-    clean.submittedAt = new Date().toISOString();
-    clean.status = 'pending';
-    arr.unshift(clean);
-    // Doble tope: por número de items y por bytes. Solo el de items dejaba un
-    // techo de 1000 × el tamaño de cada uno, que era ilimitado antes de acotar
-    // los campos anidados. Los más recientes van primero, así que el recorte
-    // descarta los más viejos.
-    return recortarPorBytes(arr.slice(0, 1000), MAX_DOMINIO);
-  }
-  return current;
+  const normalizar = NORMALIZAR[domain];
+  if (!normalizar) return current;
+  const arr = Array.isArray(current) ? current.slice() : [];
+  const n = normalizar(item);
+  if (!n.ok) return arr;
+  // UUID y no Date.now()+random(1000): con mil valores, dos envíos en el mismo
+  // milisegundo podían compartir id, y aprobar/rechazar filtra por id.
+  arr.unshift(Object.assign(n.value, {
+    id: PREFIJO_ID[domain] + crypto.randomUUID(), submittedAt: new Date().toISOString(), status: 'pending',
+  }));
+  // Doble tope: por número de items y por bytes. Solo el de items dejaba un techo de
+  // 1000 × el tamaño de cada uno. Los más recientes van primero, así que el recorte
+  // descarta los más viejos.
+  return recortarPorBytes(arr.slice(0, 1000), MAX_DOMINIO);
 }
 
-// Tipos de entidad que aceptan reseña. Cerrado a propósito: un `tipo` libre
-// dejaría crear cubos arbitrarios en el mismo blob.
-const TIPOS_RESENA = ['arma', 'accesorio', 'municion', 'campo', 'curso'];
-
-// Recorta items enviados por el público. Los topes son POR BYTES SERIALIZADOS,
-// no por número de elementos: recortar un array a 100 no sirve de nada si cada
-// elemento es un objeto de 50 KB. Sin esto, un solo POST anónimo mete cientos de
-// KB en la fila del dominio — y /api/state la sirve entera en CADA carga de
-// página, a todos los visitantes.
-const MAX_CAMPO = 8 * 1024;    // un campo anidado (un objeto o array dentro de una denuncia, etc.)
-const MAX_ITEM = 16 * 1024;    // el item completo ya saneado
+// Topes POR BYTES SERIALIZADOS. Cada reseña y cada denuncia ya salen de su normalizador
+// con campos fijos y acotados (como mucho ~1.6 KB), así que el único techo que falta es el
+// de la lista: /api/state sirve la fila entera en CADA carga de página, a todos los
+// visitantes. (El saneador genérico `sanitizeItem` se retiró el 30-nov-2026: con los
+// normalizadores de campos cerrados ya no recortaba nada.)
 const MAX_DOMINIO = 512 * 1024; // la lista acumulada de un dominio
 
 function pesa(v) { try { return JSON.stringify(v).length; } catch { return Infinity; } }
-
-function sanitizeItem(item) {
-  const out = {};
-  for (const k of Object.keys(item || {})) {
-    if (k === 'id' || k === 'submittedAt' || k === 'status') continue; // el server los fija
-    const v = item[k];
-    if (typeof v === 'string') out[k] = v.slice(0, 5000);
-    else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v;
-    else if (Array.isArray(v)) { const a = v.slice(0, 100); if (pesa(a) <= MAX_CAMPO) out[k] = a; }
-    else if (v && typeof v === 'object') { if (pesa(v) <= MAX_CAMPO) out[k] = v; }
-  }
-  // Red de seguridad: muchos campos pequeños también suman. Conserva los que
-  // quepan, en orden, y descarta el resto.
-  if (pesa(out) > MAX_ITEM) {
-    const min = {};
-    for (const k of Object.keys(out)) {
-      min[k] = out[k];
-      if (pesa(min) > MAX_ITEM) { delete min[k]; break; }
-    }
-    return min;
-  }
-  return out;
-}
 
 // Corta una lista para que el JSON del dominio no crezca sin techo. D1 rechaza
 // filas de más de 2 MB, y aunque no lo hiciera, esto viaja en cada /api/state.

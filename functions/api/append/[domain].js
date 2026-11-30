@@ -13,7 +13,7 @@
 // Los reportes sin cuenta (`issues`) tampoco: van a su tabla `reportes_web` y se publican
 // como issue de GitHub (_issues.js). Viven bajo /api/append/* para heredar la regla de
 // rate limit de la zona, que es la única que permite el plan gratis.
-import { json, APPEND_DOMAINS, MAX_BODY, normalizeReport, actualizarDominio, mergeAppend } from '../_lib.js';
+import { json, APPEND_DOMAINS, MAX_BODY, normalizeReport, normalizeReview, actualizarDominio, mergeAppend } from '../_lib.js';
 import { armaIdValido, registrarVisita } from '../_visitas.js';
 import { recibirReporte } from '../_issues.js';
 
@@ -42,11 +42,12 @@ export async function onRequestPost(context) {
     }
     return json({ ok: true, domain });
   }
-  if (domain === 'reports') {
-    const normalized = normalizeReport(item);
-    if (!normalized.ok) return json({ error: normalized.error }, 400);
-    item = normalized.value;
-  }
+  // Lo inválido responde 400 con su motivo ANTES de leer D1. (Hasta el 30-nov-2026 una
+  // reseña inválida recibía 200 y mergeAppend la descartaba en silencio, reescribiendo
+  // la fila igual.)
+  const normalized = (domain === 'reports' ? normalizeReport : normalizeReview)(item);
+  if (!normalized.ok) return json({ error: normalized.error }, 400);
+  item = normalized.value;
 
   const res = await actualizarDominio(env.DB, domain, (actual) => mergeAppend(domain, actual, item));
   if (res === 'ok') return json({ ok: true, domain });

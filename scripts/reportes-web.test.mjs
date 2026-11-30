@@ -12,7 +12,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { CLAVES_METADATA, ACCION_TURNSTILE } from '../functions/api/_issues.js';
+import { CLAVES_METADATA } from '../functions/api/_issues.js';
+import { ACCIONES } from '../functions/api/_turnstile.js';
+const ACCION_TURNSTILE = ACCIONES.reporte;
 import { FORMATOS } from '../functions/api/_formatos.js';
 
 const leer = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
