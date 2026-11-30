@@ -241,6 +241,9 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
       {/* ── LA TELE — el video del modelo (solo si hay) ───────────────── */}
       <window.SeccionVideo videos={window.amxVideos('arma', arma)} titulo={arma.nombre} padX={PAD} gap={SEC} />
 
+      {/* ── DESPIECE — World of Guns, solo el modelo exacto (solo si hay) ── */}
+      <window.SeccionDespiece arma={arma} padX={PAD} gap={SEC} />
+
       {/* ── LA TARJETA DE COMENTARIOS ─────────────────────────────────── */}
       <section style={{ padding: `${SEC}px ${PAD}px 0` }} aria-labelledby="ficha-opiniones">
         <window.CintaDymo id="ficha-opiniones">Opiniones</window.CintaDymo>

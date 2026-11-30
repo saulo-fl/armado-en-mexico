@@ -416,6 +416,19 @@ cabecera de **`app.jsx`** (`amxSlug`, `amxSlugIndex`, `amxBuildPath`, `amxParseP
   en `screens-3.jsx`**: los cinco pasos para reactivarlas están en `docs/PLACEHOLDERS.md`.
   No produzcas las 12 fotos 16:9 de esas secciones mientras siga así.
 
+- **CSP (30-nov-2026, #533).** `public/_headers` lleva `Content-Security-Policy` con un
+  marcador; el build (`scripts/csp.mjs`, llamado al final de `build-prerender.mjs`) lo
+  sustituye en `out/_headers` por la política real, con la huella sha256 de cada
+  `<script>` inline de los HTML generados. Así que: **editar un script inline de
+  `index.html`/`admin.html`/`404.html` no rompe nada** (la huella se recalcula), pero
+  **un origen externo nuevo** (otro CDN, otro proveedor de video) se bloquea hasta que lo
+  añadas a `FUENTES` en `scripts/csp.mjs`, y **un manejador inline** (`onclick=`,
+  `onload=` en el HTML) rompe el build: usa `addEventListener` en un `.js`. El navegador
+  hashea el script con fin de línea LF (normaliza CRLF), y `huella()` hace lo mismo.
+  El nonce de la cabecera es solo para lo que inyecta Cloudflare (JavaScript Detections de
+  Bot Fight Mode). `npm run smoke` sirve `out/` con esa CSP y falla ante cualquier
+  bloqueo (incluye el video de la Glock 19 y el formulario con Turnstile).
+
 - **No cambies las rutas SERVIDAS.** La fuente vive en `src/`, pero el build la **aplana** en `out/`: `src/styles/estilo.css` se sirve como `/estilo.css`, y `src/screens/screens-1.jsx` como `/screens-1.js`. Eso no es un detalle cosmético: las páginas cargan esas URLs planas y las 20 reglas de `_headers` las listan **una por una con ruta literal** (los comodines no matchean en Pages), así que aplanar es lo que las mantiene válidas. Si mueves algo dentro de `src/`, ajusta `scripts/copiar-estaticos.mjs`, no el HTML. `data-precios.js` debe seguir cargándose antes que `store.js`, y los PDFs viven en `public/inventarios/`.
 - `.nojekyll` es un resto de la época de GitHub Pages; en Cloudflare no hace nada. Es inofensivo: déjalo.
 - **Los `.jsx` se precompilan** con `npm run build` (Babel CLI, `babel.config.json` con `runtime: "classic"` — obligatorio: React se carga como global UMD, y el runtime `automatic` que Babel 8 trae por defecto emite `import` y rompe la app). Tras editar un `.jsx`, recompila antes de probar.
@@ -514,6 +527,12 @@ Las fichas de arma, de munición y de calibre, y la portada de la Guía de calib
 videos de YouTube dentro de una tele antigua **solo si tienen video**: sin video no se monta
 nada. Los elige Saulo **a mano** (18-oct-2026): reviews de Armas M&S, videos de calibre de
 M&S Army y, en el futuro, de creadores que lo hayan autorizado.
+- **World of Guns no va en la tele** (Saulo, 29-nov-2026). Los videos de despiece del canal
+  **oficial** del juego (Noble Empire, `@NobleEmpire`) van en `POR_ARMA_WOG` (`data-videos.js`),
+  uno por arma, y salen en su propia sección «Despiece» (`SeccionDespiece`/`VideoSimple`,
+  `ui.jsx`): una incrustación simple 16:9 que tampoco pide el iframe hasta el clic. Solo el arma
+  y el modelo **exactos**: ni variantes de acabado o calibre (la PX4 del juego es .40, así que la
+  ficha 9 mm no lo lleva), ni modelos parecidos (19X, 92A1, LCP Max).
 
 - **Se editan en `src/data/data-videos.js`**: por id de arma, por calibre (sirve a la ficha
   del calibre y a las municiones de ese calibre) y la lista de la guía. Las variantes que solo
@@ -529,6 +548,14 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
   hay que volver a medir el hueco y la perilla (`.amx-tele-perilla` en `estilo.css`).
 
 ## Mejoras futuras opcionales (NO hacer ahora)
+
+**El roadmap vive en GitHub** (29-nov-2026): issues con la etiqueta `roadmap` y el proyecto
+«Roadmap armado.mx» (<https://github.com/users/saulo-fl/projects/1>, campos Horizonte, Área,
+Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el detalle técnico.
+
+- **Despiece interactivo de cada arma (2027, #526).** Vista tipo *World of Guns: Gun
+  Disassembly*: el arma en 3D, despiezada, para ver cómo funciona y guiar el mantenimiento.
+  Pedido de un usuario (28-nov-2026); el anticipo son los videos de la sección «Despiece».
 
 - **Prefiltro de reseñas con IA.** Hoy toda reseña espera revisión humana en
   Admin → RESEÑAS. La evolución natural es que un modelo la contraste antes contra
@@ -567,7 +594,6 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
   **Ojo con el atajo**: `overflowX: 'auto'` en el contenedor de enlaces quita el desborde
   pero **recorta el desplegable de «Más»**, que es `position: absolute` dentro de ese mismo
   div. Habría que sacarlo del flujo primero.
-- Añadir una CSP en `_headers` (ya es posible: no queda JS inline transpilado).
 - Servir imágenes en varios tamaños (`srcset`) para móvil; hoy son WebP uniformes de máx 1400px que las fichas muestran con `object-fit: contain`.
 - Revisar 3 municiones indistinguibles entre sí por calibre, marca, bala y grano
   (ids 2002/2034, 2048/2033, 2051/2029): puede ser el mismo producto en dos inventarios
