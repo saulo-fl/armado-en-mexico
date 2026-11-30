@@ -14,10 +14,10 @@
 // calibre de M&S Army y, en el futuro, de creadores que lo hayan AUTORIZADO.
 // Excepción decidida por Saulo (29-nov-2026): los videos de despiece del canal
 // OFICIAL de World of Guns (Noble Empire, @NobleEmpire), que los publica para dar
-// a conocer el juego. Van en su propio mapa (POR_ARMA_WOG) y siempre al final de
-// la tele, detrás de las reviews. Solo el mismo modelo y sus variantes de acabado
-// o calibre; nunca «uno parecido». Son el anticipo del despiece interactivo
-// previsto para 2027 (AGENTS.md, «Mejoras futuras»).
+// a conocer el juego. NO van en la tele: tienen su propia sección («Despiece»,
+// SeccionDespiece en ui.jsx), con una incrustación simple. Solo el arma y el
+// modelo EXACTOS: ni variantes de acabado, ni de calibre, ni «uno parecido».
+// Son el anticipo del despiece interactivo previsto para 2027 (issue #526).
 // Nada de esto es automático. Vive aquí y no en D1 a propósito: la app hidrata
 // las armas desde D1 y el resembrado pisa lo que se meta por el admin.
 //
@@ -58,25 +58,19 @@ const POR_ARMA = {
   80: TIPPMANN, 81: TIPPMANN, 82: TIPPMANN,
 };
 
-// World of Guns: despiece y funcionamiento en 3D, del canal oficial del juego.
-// Se elige el video «full disassembly and operation» (o el más completo del modelo).
-const WOG_GLOCK_19 = [v('iphNgToLXEc', 'wog')];   // Glock 19 (full disassembly and operation)
-const WOG_BERETTA_92 = [v('iC2BINtnBmU', 'wog')]; // Beretta 92 FS (full disassembly and operation)
-const WOG_PX4 = [v('xAmrY1kkWdI', 'wog')];        // Beretta PX4 Storm (full disassembly and operation)
-const WOG_CZ_457 = [v('1TXW-1W-wzw', 'wog')];     // CZ 457 rifle — Full Disassembly and reassembly
+// World of Guns: un video por arma, el «full disassembly» del modelo exacto.
+// Fuera a propósito (Saulo, 29-nov-2026: «exactamente el arma y modelo, sin variantes»):
+// Glock 19X, Beretta 92A1, PX4 Storm 9 mm (el del juego es .40), XD-M (el del juego
+// es la XDm .40 y la ficha es 9 mm), las variantes de la CZ 457 y la LCP Max.
 const POR_ARMA_WOG = {
-  5:   [v('pnsNZfwns6c', 'wog')],   // Ruger LCP (no la LCP Max: es otra pistola)
-  17:  [v('LJsh_kGmvLk', 'wog')],   // Browning Buck Mark .22
-  36:  [v('VpWJUcstAMo', 'wog')],   // Springfield XD-M (el del juego es la XDm .40)
-  113: [v('m9mTsqirVrU', 'wog')],   // CZ Scorpion EVO 3 A1 (corte)
-  162: [v('MBBrs6YGQRA', 'wog')],   // Benelli M4 (Super 90)
-  40: WOG_GLOCK_19, 124: WOG_GLOCK_19,         // Glock 19 y 19X
-  135: WOG_BERETTA_92, 130: WOG_BERETTA_92,    // Beretta 92FS y 92A1 (la 92FS .22 LR es otra arma)
-  45: WOG_PX4, 48: WOG_PX4,                    // PX4 Storm 9 mm y .40
-  // CZ 457: la base y sus variantes de culata, cañón o acabado.
-  57: WOG_CZ_457, 227: WOG_CZ_457, 228: WOG_CZ_457, 229: WOG_CZ_457, 235: WOG_CZ_457,
-  236: WOG_CZ_457, 237: WOG_CZ_457, 238: WOG_CZ_457, 239: WOG_CZ_457, 240: WOG_CZ_457,
-  241: WOG_CZ_457, 242: WOG_CZ_457, 243: WOG_CZ_457, 256: WOG_CZ_457,
+  5:   v('pnsNZfwns6c', 'wog'),   // Ruger LCP (full disassembly and operation)
+  17:  v('LJsh_kGmvLk', 'wog'),   // Browning Buck Mark .22 (full disassembly and operation)
+  40:  v('iphNgToLXEc', 'wog'),   // Glock 19 (full disassembly and operation)
+  48:  v('xAmrY1kkWdI', 'wog'),   // Beretta PX4 Storm .40 S&W (full disassembly and operation)
+  57:  v('1TXW-1W-wzw', 'wog'),   // CZ 457 — Full Disassembly and reassembly
+  113: v('m9mTsqirVrU', 'wog'),   // CZ Scorpion EVO 3 A1 (corte)
+  135: v('iC2BINtnBmU', 'wog'),   // Beretta 92 FS (full disassembly and operation)
+  162: v('MBBrs6YGQRA', 'wog'),   // Benelli M4 Super 90
 };
 
 // Por calibre: sirve a la ficha del calibre (window.CALIBRES) y a las fichas de
@@ -104,7 +98,6 @@ window.AMX_VIDEOS = { POR_ARMA, POR_ARMA_WOG, POR_CALIBRE, GUIA_CALIBRES, CANALE
 
 // Los videos de una ficha. `arma` acepta además el campo `youtube` que se edita
 // en el admin, para que ese campo siga teniendo efecto; va detrás de los fijados aquí.
-// World of Guns va siempre al final, detrás de las reviews y del campo del admin.
 window.amxVideos = function (tipo, entidad) {
   if (tipo === 'guia-calibres') return GUIA_CALIBRES;
   if (!entidad) return [];
@@ -112,13 +105,15 @@ window.amxVideos = function (tipo, entidad) {
     const lista = (POR_ARMA[entidad.id] || []).slice();
     const id = window.youtubeId && window.youtubeId(entidad.youtube);
     if (id && !lista.some((x) => x.id === id)) lista.push({ id, canal: CANALES.armasms });
-    for (const x of POR_ARMA_WOG[entidad.id] || []) {
-      if (!lista.some((y) => y.id === x.id)) lista.push(x);
-    }
     return lista;
   }
   if (tipo === 'calibre') return POR_CALIBRE[entidad.id] || [];
   if (tipo === 'municion') return POR_CALIBRE[entidad.calibre] || [];
   return [];
+};
+
+// El video de despiece de World of Guns de un arma, o null.
+window.amxDespiece = function (arma) {
+  return (arma && POR_ARMA_WOG[arma.id]) || null;
 };
 })();

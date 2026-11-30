@@ -2892,6 +2892,52 @@ function SeccionVideo({ videos, titulo, padX, gap }) {
 window.SeccionVideo = SeccionVideo;
 
 // ──────────────────────────────────────────────────────────────
+// DESPIECE — el video de World of Guns del modelo exacto (data-videos.js)
+// ──────────────────────────────────────────────────────────────
+// Incrustación simple, sin tele (Saulo, 29-nov-2026): el cuadro 16:9 del video y
+// el crédito debajo. Como en la tele, el iframe no se pide hasta que el visitante
+// toca la miniatura: la ficha no carga YouTube para quien no lo vea.
+function VideoSimple({ video, titulo }) {
+  const [activo, setActivo] = React.useState(false);
+  React.useEffect(() => { setActivo(false); }, [video.id]);
+  return (
+    <figure className="amx-video-simple">
+      <div className="amx-video-simple-cuadro">
+        {activo ?
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1&modestbranding=1`}
+            title={titulo}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen /> :
+          <button type="button" className="amx-video-simple-boton" onClick={() => setActivo(true)}
+            aria-label={'Reproducir: ' + titulo}>
+            <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+            <span className="amx-video-simple-play" aria-hidden="true" />
+          </button>}
+      </div>
+      <figcaption className="amx-video-simple-pie">
+        <span>Animación de <i>World of Guns: Gun Disassembly</i></span>
+        <a href={'https://www.youtube.com/watch?v=' + video.id} target="_blank" rel="noopener noreferrer">
+          {video.canal.nombre} en YouTube ↗</a>
+      </figcaption>
+    </figure>
+  );
+}
+window.VideoSimple = VideoSimple;
+
+function SeccionDespiece({ arma, padX, gap }) {
+  const video = window.amxDespiece && window.amxDespiece(arma);
+  if (!video) return null;
+  return (
+    <section style={{ padding: `${gap}px ${padX}px 0` }} aria-labelledby="ficha-despiece">
+      <window.CintaDymo id="ficha-despiece">Despiece</window.CintaDymo>
+      <VideoSimple video={video} titulo={'Despiece de ' + arma.nombre + ' (World of Guns)'} />
+    </section>
+  );
+}
+window.SeccionDespiece = SeccionDespiece;
+
+// ──────────────────────────────────────────────────────────────
 // REPISA — una fila de la vitrina (munición, accesorios)
 // `porFila` reparte los artículos en filas de N, cada una con su tabla
 // (escritorio); sin él va todo en una tira que hace scroll de lado (móvil).

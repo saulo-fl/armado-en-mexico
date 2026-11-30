@@ -34,19 +34,21 @@ test('cada arma con video existe en data.js', () => {
   assert.deepEqual(faltan, [], 'armas con video que no están en el catálogo');
 });
 
-test('World of Guns: solo su canal oficial y siempre al final de la tele', () => {
-  for (const x of Object.values(POR_ARMA_WOG).flat()) {
+test('World of Guns: fuera de la tele, canal oficial y solo el modelo exacto', () => {
+  for (const x of Object.values(POR_ARMA_WOG)) {
     assert.equal(x.canal, CANALES.wog, `video de World of Guns con otro canal: ${x.id}`);
   }
-  // Buck Mark: la review de Armas M&S primero, el despiece después.
-  assert.deepEqual(window.amxVideos('arma', { id: 17 }).map((x) => x.canal.nombre), ['Armas M&S', 'World of Guns']);
-  // Detrás también del campo youtube del admin.
-  const conAdmin = window.amxVideos('arma', { id: 40, youtube: 'abcdefghijk' }).map((x) => x.id);
-  assert.deepEqual(conAdmin, ['abcdefghijk', 'iphNgToLXEc']);
-  // Las variantes comparten video y la LCP Max (otra pistola) no lo hereda.
-  assert.equal(window.amxVideos('arma', { id: 124 })[0].id, 'iphNgToLXEc', 'la 19X lleva el de la Glock 19');
-  assert.deepEqual(window.amxVideos('arma', { id: 6 }), [], 'la LCP Max no es la LCP');
-  assert.ok(!window.amxVideos('arma', { id: 134 }).some((x) => x.canal === CANALES.wog), 'la 92FS .22 LR no es la 92FS');
+  // No entra a la tele: la Buck Mark sigue con su review sola y la Glock 19 no tiene tele.
+  assert.deepEqual(window.amxVideos('arma', { id: 17 }).map((x) => x.canal.nombre), ['Armas M&S']);
+  assert.deepEqual(window.amxVideos('arma', { id: 40 }), []);
+  assert.equal(window.amxDespiece({ id: 40 }).id, 'iphNgToLXEc');
+  assert.equal(window.amxDespiece({ id: 999999 }), null);
+  assert.equal(window.amxDespiece(null), null);
+  // Variantes y modelos parecidos: sin despiece (Saulo, 29-nov-2026).
+  for (const [id, cual] of [[124, 'Glock 19X'], [130, 'Beretta 92A1'], [134, '92FS .22 LR'], [45, 'PX4 9 mm (el del juego es .40)'],
+    [36, 'XD-M 9 mm (el del juego es .40)'], [6, 'LCP Max'], [227, 'CZ 457 Varmint MTR'], [256, 'CZ 457 Jaguar XII']]) {
+    assert.equal(window.amxDespiece({ id }), null, `${cual} no debe llevar despiece`);
+  }
 });
 
 test('cada calibre con video tiene ficha de calibre o munición en el inventario', () => {
