@@ -14,11 +14,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { d1Sqlite } from './d1-sqlite.mjs';
 import {
-  normalizarReporteWeb, renderCuerpoIssue, verificarTurnstile, repoDestino, buscarExistente,
+  normalizarReporteWeb, renderCuerpoIssue, repoDestino, buscarExistente,
   limpiarTextoUsuario, marcador, REPO_PUBLICO, REPO_PRUEBAS, ETIQUETA_WEB, TOPE_COLA, TOPE_DIARIO,
-  FIRMA_MAX, CLAVE_PRUEBA_TURNSTILE,
+  FIRMA_MAX,
 } from '../functions/api/_issues.js';
 import { onRequestPost } from '../functions/api/append/[domain].js';
+import { verificarTurnstile as verificarCon, CLAVE_PRUEBA_TURNSTILE, ACCIONES } from '../functions/api/_turnstile.js';
+// El reporte web verifica con su acción; estas pruebas no cambiaron al mudar la función.
+const verificarTurnstile = (o) => verificarCon({ accion: ACCIONES.reporte, ...o });
 
 // Cuerpo LITERAL del #485, hecho con el formulario de GitHub (gh api …/issues/485 --jq .body).
 const CUERPO_485 = '### Página exacta\n\nhttps://armado.mx/escopetas/derya-mr-s1\n\n### Tipo de contenido\n\nArma\n\n### Ficha o sección\n\nDerya MR-S1\n\n### Dato actual\n\nEn capacidad dice que es 4+1 y es una escopeta superpuesta. Su capacidad es de 2 cartuchos\n\n### Corrección propuesta\n\nCapacidad 2 o 1+1\n\n### Fuentes\n\nhttps://deryaarms.com/urun/meriva-sport-mr-s1\n\n### Relación comercial o institucional\n\nNinguna\n\n### ¿Te interesaría aportar la solución mediante un pull request?\n\nTal vez, necesito orientación\n\n### Derechos y licencia\n\n- [x] Confirmo que puedo aportar este contenido bajo la licencia correspondiente y que no incluyo material de terceros sin permiso compatible.';

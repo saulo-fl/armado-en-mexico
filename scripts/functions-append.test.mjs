@@ -9,6 +9,12 @@ const request = (body) => new Request('https://armado.mx/api/append/reports', {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 });
 
+// Turnstile simulado: siempre pasa con la acción de la denuncia (las propiedades prueban el resto).
+const CAPTCHA_OK = {
+  env: { TURNSTILE_SECRET: 'secreta' },
+  fetchFn: async () => Response.json({ success: true, action: 'denuncia', hostname: 'armado.mx' }),
+};
+
 const REPORTE_VALIDO = {
   reviewId: 'r_47', tipo: 'arma', entidadId: 47, entidadNombre: 'Ruger LCP',
   reviewExcerpt: 'Una reseña pública breve', motivo: 'datos',
@@ -41,7 +47,8 @@ test('un reporte válido escribe una sola versión saneada como pendiente', asyn
     },
   };
   const res = await onRequestPost({
-    request: request(REPORTE_VALIDO), env: { DB }, params: { domain: 'reports' },
+    request: request({ ...REPORTE_VALIDO, turnstile: 't' }), env: { DB, ...CAPTCHA_OK.env }, params: { domain: 'reports' },
+    fetchFn: CAPTCHA_OK.fetchFn,
   });
   assert.equal(res.status, 200);
   assert.equal(writes.length, 1);
@@ -49,14 +56,15 @@ test('un reporte válido escribe una sola versión saneada como pendiente', asyn
   assert.equal(persisted.length, 1);
   assert.equal(persisted[0].status, 'pending');
   assert.equal(persisted[0].extra, undefined);
+  assert.equal(persisted[0].turnstile, undefined, 'el token no se guarda');
 });
 
 test('envíos simultáneos no se pisan: ninguno se pierde', async () => {
   const DB = d1EnMemoria();
   const N = 20;
   const res = await Promise.all(Array.from({ length: N }, (_, i) => onRequestPost({
-    request: request({ ...REPORTE_VALIDO, detalle: `Denuncia número ${i} con detalle suficiente.` }),
-    env: { DB }, params: { domain: 'reports' },
+    request: request({ ...REPORTE_VALIDO, turnstile: 't', detalle: `Denuncia número ${i} con detalle suficiente.` }),
+    env: { DB, ...CAPTCHA_OK.env }, params: { domain: 'reports' }, fetchFn: CAPTCHA_OK.fetchFn,
   })));
   const ok = res.filter((r) => r.status === 200).length;
   const persistidos = JSON.parse(DB.filas.get('reports').data);

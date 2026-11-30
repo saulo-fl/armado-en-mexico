@@ -12,7 +12,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { CLAVES_METADATA, ACCION_TURNSTILE } from '../functions/api/_issues.js';
+import { CLAVES_METADATA } from '../functions/api/_issues.js';
+import { ACCIONES } from '../functions/api/_turnstile.js';
 import { FORMATOS } from '../functions/api/_formatos.js';
 
 const leer = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
@@ -54,9 +55,17 @@ test('la metadata del navegador usa solo claves que el servidor acepta', () => {
   assert.equal(JSON.stringify(m).includes('cookie'), false);
 });
 
-test('el captcha pide la misma acción que verifica el servidor', () => {
+test('el captcha pide las mismas acciones que verifica el servidor', () => {
   const ts = leer('../src/lib/turnstile.js');
-  assert.match(ts, new RegExp(`action: '${ACCION_TURNSTILE}'`));
+  const cliente = /const ACCIONES = (\{[^}]+\});/.exec(ts);
+  assert.ok(cliente, 'turnstile.js declara sus ACCIONES');
+  assert.deepEqual(Function('return ' + cliente[1])(), { ...ACCIONES });
+  assert.match(ts, /action: accion,/, 'el widget usa la acción de su formulario');
+  // Cada formulario monta con su acción, y es una de las que existen.
+  for (const [archivo, accion] of [['../src/components/reportes.jsx', 'reporte'], ['../src/screens/screens-2.jsx', 'resena'], ['../src/screens/screens-2.jsx', 'denuncia']]) {
+    assert.match(leer(archivo), new RegExp(`useTurnstile\\('${accion}'`), `${archivo} monta '${accion}'`);
+    assert.ok(ACCIONES[accion]);
+  }
   assert.match(ts, /render=explicit/);
   assert.match(ts, /SITEKEY = '0x4AAAAAAGPXQUOTWCmKQqAV'/);
 });

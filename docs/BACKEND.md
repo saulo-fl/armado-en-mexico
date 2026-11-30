@@ -65,6 +65,22 @@ se migró con `scripts/migrar-visitas.mjs` y quedó renombrado como `visits_resp
   manda **un item**; el servidor hace el *read-modify-write* para que reseñas y denuncias
   concurrentes no se pisen. Una visita (`{armaId}`) es en cambio **un solo upsert** en
   `visitas_dia`; la fecha la pone el servidor; ids fuera de 1–5000 → 400 `arma_invalida`.
+  Una reseña o denuncia inválida responde **400 con su motivo** (`texto_invalido`,
+  `recomienda_invalido`, `entidad_invalida`, `tipo_invalido`, `motivo_invalido`,
+  `detalle_invalido`…) **sin leer D1**; hasta el 30-nov-2026 una reseña inválida recibía
+  200 y se descartaba en silencio. Las reglas viven solo en `normalizeReview` /
+  `normalizeReport` (`_lib.js`), y `scripts/propiedades-append.test.mjs` las prueba con
+  cientos de envíos generados. Turnstile se verifica en `_turnstile.js`, con una acción
+  por formulario (`reporte`, `resena`, `denuncia`).
+- **Turnstile en la reseña y la denuncia (#530, 30-nov-2026).** Orden en el servidor:
+  campos (400 con motivo) → captcha con la acción del formulario (`captcha_invalido` 400,
+  `captcha_no_disponible` / `captcha_no_configurado` 503) → D1. El token no se guarda.
+  En el navegador, `amxTurnstile.useTurnstile(accion, activo)` monta el widget al votar
+  (reseña) o al empezar a escribir (denuncia), así el script de Cloudflare no se pide en
+  cada página. Sin token no se envía (decisión de Saulo: sin Turnstile no hay envío).
+- **Cola de reseñas llena → 503 `cola_llena`** (`Retry-After: 3600`): si la nueva no cabe
+  en los topes (1000 elementos o 512 KB), se rechaza y **no se borra ninguna pendiente**
+  (decisión de Saulo, 30-nov-2026). Las denuncias conservan el recorte de las más viejas.
   `suggestions` y `pending` («Sugerir cambios» y «Proponer arma») se retiraron el 13-sep-2026. Reproduce exactamente el shape que la app espera.
 
 ## Rendimiento: `/api/state` con caché por versión (nov-2026)

@@ -13,9 +13,13 @@
 // Los reportes sin cuenta (`issues`) tampoco: van a su tabla `reportes_web` y se publican
 // como issue de GitHub (_issues.js). Viven bajo /api/append/* para heredar la regla de
 // rate limit de la zona, que es la única que permite el plan gratis.
-import { json, APPEND_DOMAINS, MAX_BODY, normalizeReport, actualizarDominio, mergeAppend } from '../_lib.js';
+import { json, APPEND_DOMAINS, MAX_BODY, normalizeReport, normalizeReview, actualizarDominio, mergeAppend } from '../_lib.js';
 import { armaIdValido, registrarVisita } from '../_visitas.js';
 import { recibirReporte } from '../_issues.js';
+import { ACCIONES, verificarTurnstile } from '../_turnstile.js';
+
+// Acción de Turnstile de cada formulario: un token de la denuncia no vale para una reseña.
+const ACCION = { reviewsQueue: ACCIONES.resena, reports: ACCIONES.denuncia };
 
 export async function onRequestPost(context) {
   const { request, env, params } = context;
@@ -42,14 +46,32 @@ export async function onRequestPost(context) {
     }
     return json({ ok: true, domain });
   }
-  if (domain === 'reports') {
-    const normalized = normalizeReport(item);
-    if (!normalized.ok) return json({ error: normalized.error }, 400);
-    item = normalized.value;
-  }
+  // Lo inválido responde 400 con su motivo ANTES de leer D1. (Hasta el 30-nov-2026 una
+  // reseña inválida recibía 200 y mergeAppend la descartaba en silencio, reescribiendo
+  // la fila igual.)
+  const normalized = (domain === 'reports' ? normalizeReport : normalizeReview)(item);
+  if (!normalized.ok) return json({ error: normalized.error }, 400);
+  // Después de los campos (gratis) y antes de D1: el captcha, que es de un solo uso (#530).
+  const cap = await verificarTurnstile({
+    token: item.turnstile, ip: request.headers.get('CF-Connecting-IP'), secret: env.TURNSTILE_SECRET,
+    accion: ACCION[domain], fetchFn: context.fetchFn || fetch,
+  });
+  if (!cap.ok) return json({ error: cap.error }, cap.status);
+  item = normalized.value;   // el token no viaja a D1: el normalizador solo deja campos conocidos
 
-  const res = await actualizarDominio(env.DB, domain, (actual) => mergeAppend(domain, actual, item));
+  // Cola de reseñas llena (decisión de Saulo, 30-nov-2026): se rechaza la NUEVA y no se borra
+  // ninguna pendiente. Si mergeAppend tuvo que recortar (1000 elementos o 512 KB), no se escribe.
+  let llena = false;
+  const res = await actualizarDominio(env.DB, domain, (actual) => {
+    const next = mergeAppend(domain, actual, item);
+    if (domain === 'reviewsQueue' && next.length <= (Array.isArray(actual) ? actual.length : 0)) {
+      llena = true;
+      return undefined;
+    }
+    return next;
+  });
   if (res === 'ok') return json({ ok: true, domain });
+  if (llena) return json({ error: 'cola_llena' }, 503, { 'Retry-After': '3600' });
   // Contención sostenida: mejor un error visible que perder el envío en silencio.
   return json({ error: 'ocupado_reintenta' }, 503, { 'Retry-After': '1' });
 }

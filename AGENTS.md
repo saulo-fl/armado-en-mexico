@@ -569,14 +569,6 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   de 1200 caracteres por reseña (`RESENA_MAX` en `functions/api/_lib.js`). Si el
   volumen crece, la salida es una tabla en D1 con paginación por entidad, no subir
   el tope.
-- **CAPTCHA + rate limiting en `/api/append/*`.** No hay ninguno de los dos, ni
-  identidad. Con reseñas de texto libre, la cola de moderación se puede inundar.
-  Mitigación actual: nada se publica sin aprobación humana, así que el daño se queda
-  en el panel. La vía natural es **Cloudflare Turnstile** (el sitio ya vive en
-  Cloudflare Pages): widget en `OpinionBlock` y la denuncia de
-  `SoporteScreen`, y verificación del token dentro de la Function de `append` **antes**
-  de tocar D1 — mismo sitio donde ya se valida el mínimo de caracteres. Pedido
-  explícito de Saulo (26-ago-2026) al rediseñar el bloque de opinión.
 
 - **Engrosar la sección «Historia» de cada arma con investigación real.** Hoy
   `arma.historia` sale del builder de `data.js` y mide 58/118/982 caracteres
@@ -604,7 +596,7 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   hoja de aprobación; lo que falta es material. El estándar acordado es **lateral
   derecha sobre lienzo 1:1**.
 
-Ya hechas (no rehacer): precompilación de los `.jsx` con Babel CLI · React en builds de
+Ya hechas (no rehacer): Turnstile en reseñas, denuncias y reporte web (#530, 30-nov-2026; `functions/api/_turnstile.js`) · precompilación de los `.jsx` con Babel CLI · React en builds de
 producción · `imagenes/` a WebP · URLs legibles por tipo y modelo · prerender estático
 con `sitemap.xml` y `robots.txt` · iconos separados por tamaño de uso.
 
