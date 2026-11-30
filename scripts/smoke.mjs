@@ -15,6 +15,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { extname } from 'node:path';
 import puppeteer from 'puppeteer-core';
+import { cspDeHeaders } from './csp.mjs';
 
 const OUT = new URL('../out/', import.meta.url);
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -36,7 +37,11 @@ function buscarChrome() {
 
 // Sirve out/ con el mismo enrutado que Cloudflare Pages: /pistolas/glock-19
 // se resuelve a out/pistolas/glock-19/index.html.
-function servir() {
+// Y con la misma CSP que escribió el build en out/_headers (#533): cualquier cosa
+// que la política bloquee sale en consola como «Refused to…» y el smoke falla.
+async function servir() {
+  const csp = cspDeHeaders(await readFile(new URL('_headers', OUT), 'utf8'));
+  if (!csp || csp.includes('__CSP__')) throw new Error('out/_headers no trae la CSP: corre `npm run build` completo.');
   const server = createServer(async (req, res) => {
     const ruta = decodeURIComponent(req.url.split('?')[0]);
     const sinBarra = ruta.endsWith('/') ? ruta.slice(0, -1) : ruta;
@@ -44,7 +49,9 @@ function servir() {
     for (const t of intentos) {
       try {
         const cuerpo = await readFile(new URL('.' + t, OUT));
-        res.writeHead(200, { 'content-type': TIPOS[extname(t)] || 'application/octet-stream' });
+        const cab = { 'content-type': TIPOS[extname(t)] || 'application/octet-stream' };
+        if (extname(t) === '.html') cab['content-security-policy'] = csp;
+        res.writeHead(200, cab);
         return res.end(cuerpo);
       } catch { /* siguiente intento */ }
     }
@@ -77,6 +84,19 @@ async function urlsDelSitemap() {
   return [...porFamilia.values()].sort();
 }
 
+// Bloqueos de la CSP (#533) contados por el propio navegador. La consola no basta:
+// el aviso de un iframe bloqueado puede salir atribuido a la URL del iframe, y el
+// paso del video ignora los mensajes de YouTube.
+async function vigilarCsp(pagina) {
+  await pagina.evaluateOnNewDocument(() => {
+    window.__amxCsp = [];
+    document.addEventListener('securitypolicyviolation', (e) => {
+      window.__amxCsp.push(`CSP bloqueó ${e.blockedURI || 'inline'} (${e.effectiveDirective})`);
+    });
+  });
+}
+const bloqueosCsp = (pagina) => pagina.evaluate(() => window.__amxCsp || []).catch(() => []);
+
 const base = process.argv[2];
 const local = base ? null : await servir();
 const raiz = base ? base.replace(/\/$/, '') : `http://127.0.0.1:${local.puerto}`;
@@ -87,6 +107,7 @@ let revisadas = 0;
 try {
   for (const ruta of await urlsDelSitemap()) {
     const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
     const suyos = [];
     // `pageerror` es la excepción sin capturar que tumba React — el fallo que
     // nos ocupa. `console.error` recoge además lo que el boundary reporta.
@@ -105,6 +126,7 @@ try {
       // Una página que se queda sin texto es el síntoma clásico del árbol caído.
       const largo = await pagina.evaluate(() => document.body.innerText.trim().length);
       if (largo < 200) suyos.push(`se renderizó casi vacía (${largo} caracteres)`);
+      suyos.push(...await bloqueosCsp(pagina));
     } catch (e) {
       suyos.push('no cargó: ' + e.message.split('\n')[0]);
     }
@@ -125,6 +147,7 @@ try {
   for (const [ruta, boton, minimo] of [[ficha, '.amx-reportar-error .amx-reportar-error-boton', 9], ['/soporte', '.amx-soporte-fallo .amx-reportar-error-boton', 8]]) {
     if (!ruta) continue;
     const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
     const suyos = [];
     pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
     pagina.on('console', (m) => {
@@ -140,6 +163,8 @@ try {
       await pagina.waitForSelector('form.amx-reporte', { timeout: 10000 });
       const campos = await pagina.$$eval('form.amx-reporte .amx-reporte-campo, form.amx-reporte .amx-reporte-casillas', (xs) => xs.length);
       if (campos < minimo) suyos.push(`el formulario pintó ${campos} campos (esperaba ≥ ${minimo})`);
+      await new Promise((ok) => setTimeout(ok, 1500));   // Turnstile carga su script al abrir
+      suyos.push(...await bloqueosCsp(pagina));
     } catch (e) {
       suyos.push('formulario de reporte: ' + e.message.split('\n')[0]);
     }
@@ -147,6 +172,41 @@ try {
     revisadas++;
     const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
     if (reales.length) fallos.push({ ruta: ruta + ' (formulario de reporte)', motivos: [...new Set(reales)] });
+    process.stdout.write(reales.length ? 'x' : '.');
+  }
+
+  // Videos (#533): el iframe de YouTube solo existe tras pulsar «reproducir», así que
+  // cargar la página no prueba que la CSP lo deje entrar (frame-src). Se pulsa en la
+  // Glock 19, que tiene despiece de World of Guns, y se exige el iframe sin errores.
+  // Lo que pase DENTRO del iframe (anuncios, cookies de YouTube) no es nuestro.
+  // Ruta fija a propósito: `rutas` trae una ficha por familia, no todas. Si la Glock 19
+  // cambia de URL o pierde su video, este paso falla: cambia aquí la ficha.
+  const conVideo = '/pistolas/glock-19';
+  if (conVideo) {
+    const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
+    const suyos = [];
+    pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
+    pagina.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const donde = (m.location() && m.location().url) || '';
+      if (/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/.test(donde)) return;
+      suyos.push(m.text().split('\n')[0] + (donde ? ' ← ' + donde : ''));
+    });
+    try {
+      await pagina.goto(raiz + conVideo, { waitUntil: 'networkidle2', timeout: 30000 });
+      await pagina.waitForSelector('.amx-video-simple-boton', { timeout: 10000 });
+      await pagina.$eval('.amx-video-simple-boton', (b) => { b.scrollIntoView(); b.click(); });
+      await pagina.waitForSelector('.amx-video-simple-cuadro iframe[src*="youtube-nocookie.com/embed/"]', { timeout: 10000 });
+      await new Promise((ok) => setTimeout(ok, 1500));   // deja que el navegador decida si lo bloquea
+      suyos.push(...await bloqueosCsp(pagina));
+    } catch (e) {
+      suyos.push('video: ' + e.message.split('\n')[0]);
+    }
+    await pagina.close();
+    revisadas++;
+    const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
+    if (reales.length) fallos.push({ ruta: conVideo + ' (video)', motivos: [...new Set(reales)] });
     process.stdout.write(reales.length ? 'x' : '.');
   }
 } finally {

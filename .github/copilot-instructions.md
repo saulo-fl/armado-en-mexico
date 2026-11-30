@@ -33,6 +33,9 @@ Tras editar un `.jsx` hay que recompilar: **no hay bundler ni hot reload**.
   `public/_headers` listan esas rutas planas **una por una** (los comodines no funcionan
   en Pages). Si mueves algo dentro de `src/`, ajusta `scripts/copiar-estaticos.mjs`, no el HTML.
 - **`out/` no se commitea.** Lo genera el build en cada deploy.
+- **Hay CSP.** El build la escribe en `out/_headers` (`scripts/csp.mjs`). Nada de
+  `onclick=`/`onload=` en el HTML (rompe el build) y ningún script, iframe o fuente
+  de un dominio nuevo sin añadirlo a `FUENTES` en ese archivo: el navegador lo bloquea.
 - El prerender (`scripts/build-prerender.mjs`) emite un `.html` real por URL para los
   crawlers que no ejecutan JS. Falla ruidosamente si `index.html` cambia de forma: es a
   propósito.
