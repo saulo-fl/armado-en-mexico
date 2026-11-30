@@ -11,7 +11,7 @@
 // POST /api/append/issues (functions/api/_issues.js), que lo publica solo en GitHub.
 // Lo usan ReportarError (ui.jsx, al final de las fichas) y Soporte (fallos del sitio).
 // ══════════════════════════════════════════════════════════════
-const { useState: useStateRep, useEffect: useEffectRep, useRef: useRefRep, useId: useIdRep } = React;
+const { useState: useStateRep, useRef: useRefRep, useId: useIdRep } = React;
 
 // Mensajes para cada error del servidor. `campo` dice dónde pintarlo cuando no viene en la respuesta.
 const REPORTE_MENSAJES = {
@@ -30,6 +30,24 @@ const REPORTE_MENSAJES = {
 };
 const REPORTE_CAMPO_DE_ERROR = { firma_invalida: 'firma', github_invalido: 'github', email_invalido: 'email' };
 const REPORTE_FALLO_GENERAL = 'No pudimos enviar el reporte ahora. Lo que escribiste sigue aquí para que reintentes.';
+
+// Mensajes de la reseña y la denuncia (screens-2.jsx): los propios del formulario, luego estos
+// y luego los del reporte. Devuelve null si no hay uno específico.
+const ENVIO_MENSAJES = {
+  captcha_no_disponible: 'No pudimos comprobar la verificación anti-bots. Espera un momento y reintenta.',
+  captcha_no_configurado: 'La verificación anti-bots no está disponible ahora. Inténtalo más tarde.',
+  red_no_disponible: 'No hay conexión con el servidor. Revisa tu internet y reintenta.',
+  ocupado_reintenta: 'El servidor está ocupado. Reintenta en unos segundos.',
+  sin_backend: 'Los envíos no están disponibles en este momento.',
+};
+window.amxMensajeEnvio = (r, propios) => {
+  const clave = r.status === 429 ? 'http_429' : r.error;
+  return (propios && propios[clave]) || ENVIO_MENSAJES[clave] || REPORTE_MENSAJES[clave] || null;
+};
+// Lo que dice un formulario cuando no hay token para enviar.
+window.amxMensajeSinCaptcha = (estado) => (estado === 'falla'
+  ? 'No se pudo cargar la verificación anti-bots. Revisa tu conexión o tu bloqueador de anuncios y recarga la página.'
+  : 'Espera a que termine la verificación anti-bots y vuelve a intentarlo.');
 
 function reporteValoresIniciales(formato, inicial) {
   const campos = {};
@@ -127,27 +145,11 @@ function FormularioReporteCuerpo({ formatoId, formato, inicial, enlaceGitHub }) 
   const [github, setGithub] = useStateRep('');
   const [email, setEmail] = useStateRep('');
   const [conMeta, setConMeta] = useStateRep(false);
-  const [token, setToken] = useStateRep('');
-  const [captcha, setCaptcha] = useStateRep('cargando'); // cargando | listo | falla
+  const cap = window.amxTurnstile.useTurnstile('reporte', true);
+  const { token, estado: captcha } = cap; // captcha: inactivo | cargando | listo | falla
   const [errores, setErrores] = useStateRep({});
   const [estado, setEstado] = useStateRep({ kind: 'idle' });
-  const widgetRef = useRefRep(null);
-  const controlRef = useRefRep(null);
   const camposRef = useRefRep({});
-
-  useEffectRep(() => {
-    let vivo = true;
-    if (!window.amxTurnstile || !widgetRef.current) { setCaptcha('falla'); return undefined; }
-    window.amxTurnstile.montar(widgetRef.current, {
-      onToken: (t) => { if (vivo) setToken(t); },
-      onCaduca: () => { if (vivo) setToken(''); },
-    }).then((c) => {
-      if (!vivo) { c.quitar(); return; }
-      controlRef.current = c;
-      setCaptcha('listo');
-    }).catch(() => { if (vivo) setCaptcha('falla'); });
-    return () => { vivo = false; if (controlRef.current) controlRef.current.quitar(); };
-  }, []);
 
   const idDe = (campo) => `${base}-${campo}`;
   const registrar = (campo) => (el) => { camposRef.current[campo] = el; };
@@ -185,8 +187,7 @@ function FormularioReporteCuerpo({ formatoId, formato, inicial, enlaceGitHub }) 
     };
     const r = await window.amxEnviarReporte(window.AMX_REPORTE_URL, item);
     // El token es de un solo uso: pase lo que pase, se pide otro.
-    setToken('');
-    if (controlRef.current) controlRef.current.reset();
+    cap.gastar();
     if (r.ok) {
       const d = r.data || {};
       setEstado({ kind: 'exito', folio: d.folio, issue: d.issue || null });
@@ -279,7 +280,7 @@ function FormularioReporteCuerpo({ formatoId, formato, inicial, enlaceGitHub }) 
         )}
       </div>
 
-      <div className="amx-reporte-turnstile" ref={widgetRef} />
+      <div className="amx-reporte-turnstile" ref={cap.ref} />
       {captcha === 'cargando' && <p className="amx-renglon-ayuda">Cargando la verificación anti-bots…</p>}
 
       <p className="amx-reporte-aviso">

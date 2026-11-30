@@ -295,6 +295,8 @@ window.ProductScreen = ProductScreen;
 // goma y el formulario se escribe sobre renglones. La lógica no cambia.
 // ════════════════════════════════════════════════════════════════
 const RESENA_MIN = 100, RESENA_MAX = 1200;
+// Cola llena: decisión de Saulo (30-nov-2026), se rechaza la nueva y no se borra ninguna pendiente.
+const MENSAJES_RESENA = { cola_llena: 'La moderación va atrasada: vuelve a intentarlo mañana. Tu texto sigue aquí.' };
 
 function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onReportReview }) {
   const [, force] = useState2(0);
@@ -306,7 +308,11 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
   const [enviado, setEnviado] = useState2(yaOpino);
   const [rec, setRec] = useState2(null);          // null | true | false
   const [f, setF] = useState2({ texto: '', autor: '', email: '' });
+  const [envio, setEnvio] = useState2({ kind: 'idle', mensaje: '' }); // idle | enviando | error
   const set = (k, v) => setF((p) => Object.assign({}, p, { [k]: v }));
+  // Turnstile (#530) se monta al votar: antes no hay formulario, y así el script de
+  // Cloudflare no se pide en cada ficha.
+  const cap = window.amxTurnstile.useTurnstile('resena', rec !== null && !enviado);
 
   const op = window.Store ? window.Store.getOpiniones(tipo, entidadId) : { up: 0, down: 0, total: 0, lista: [] };
   const et = window.amxOpinionLabel(op.up, op.down);
@@ -316,13 +322,20 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
   const listo = rec !== null && largo >= RESENA_MIN && largo <= RESENA_MAX &&
     f.autor.trim().length >= 2 && correoOk;
 
-  const enviar = () => {
-    if (!listo || !window.Store) return;
-    const ok = window.Store.addReview({
+  const enviar = async () => {
+    if (!listo || !window.Store || envio.kind === 'enviando') return;
+    if (!cap.token) { setEnvio({ kind: 'error', mensaje: window.amxMensajeSinCaptcha(cap.estado) }); return; }
+    setEnvio({ kind: 'enviando', mensaje: '' });
+    const r = await window.Store.addReview({
       tipo, entidadId, entidadNombre, recomienda: rec,
-      texto: f.texto, autor: f.autor, email: f.email,
+      texto: f.texto, autor: f.autor, email: f.email, turnstile: cap.token,
     });
-    if (!ok) return;
+    cap.gastar();
+    if (!r.ok) {
+      setEnvio({ kind: 'error', mensaje: window.amxMensajeEnvio(r, MENSAJES_RESENA)
+        || 'No pudimos enviar tu opinión. Lo que escribiste sigue aquí para que reintentes.' });
+      return;
+    }
     try { localStorage.setItem('amx_op_' + tipo + '_' + entidadId, '1'); } catch (e) {}
     setEnviado(true);
   };
@@ -399,8 +412,13 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
                   Toda reseña se revisa antes de publicarse.{' '}
                   <button type="button" className="amx-enlace-tinta" onClick={irANormas}>Normas de la comunidad</button>
                 </p>
-                <button type="button" className="amx-boton-tinta" onClick={enviar} disabled={!listo}>Publicar opinión</button>
+                <button type="button" className="amx-boton-tinta" onClick={enviar}
+                  disabled={!listo || envio.kind === 'enviando'}>
+                  {envio.kind === 'enviando' ? 'Enviando…' : envio.kind === 'error' ? 'Reintentar' : 'Publicar opinión'}
+                </button>
               </div>
+              <div className="amx-reporte-turnstile" ref={cap.ref} />
+              {envio.kind === 'error' && <p className="amx-reporte-err amx-reporte-err--general" role="alert">{envio.mensaje}</p>}
             </React.Fragment>}
           </div>}
       </div>
@@ -712,11 +730,17 @@ function SoporteDenuncia({ reportContext }) {
   const [den, setDen] = useState2(() => Object.assign({}, VACIA, reportContext || {}));
   const [estado, setEstado] = useState2({ kind: 'idle', error: '' });
   const titleRef = useRef2(null);
+  // Turnstile (#530) se monta cuando alguien empieza a denunciar (o llega desde «Denunciar»
+  // en una reseña): el formulario está siempre a la vista en /soporte y así el script de
+  // Cloudflare no se pide en cada visita.
+  const [tocado, setTocado] = useState2(!!reportContext);
+  const cap = window.amxTurnstile.useTurnstile('denuncia', tocado && estado.kind !== 'success');
 
   useEffect2(() => {
     if (!reportContext) return;
     setDen(Object.assign({}, VACIA, reportContext));
     setEstado({ kind: 'idle', error: '' });
+    setTocado(true);
     requestAnimationFrame(() => titleRef.current && titleRef.current.focus());
   }, [reportContext]);
 
@@ -726,13 +750,16 @@ function SoporteDenuncia({ reportContext }) {
     e.preventDefault();
     const detalle = den.detalle.trim();
     if (detalle.length < 20 || detalle.length > 1200) return;
+    if (!cap.token) { setEstado({ kind: 'error', error: window.amxMensajeSinCaptcha(cap.estado) }); return; }
     setEstado({ kind: 'submitting', error: '' });
-    const result = await window.Store.addReport(Object.assign({}, den, { detalle }));
+    const result = await window.Store.addReport(Object.assign({}, den, { detalle, turnstile: cap.token }));
+    cap.gastar();
     if (result.ok) {
       setDen(VACIA);
       setEstado({ kind: 'success', error: '' });
     } else {
-      setEstado({ kind: 'error', error: 'No pudimos enviar el reporte. Tus datos siguen en este formulario para que puedas reintentar.' });
+      setEstado({ kind: 'error', error: window.amxMensajeEnvio(result)
+        || 'No pudimos enviar el reporte. Tus datos siguen en este formulario para que puedas reintentar.' });
     }
   };
 
@@ -753,7 +780,7 @@ function SoporteDenuncia({ reportContext }) {
           <p className="amx-soporte-exito-tit">✓ {contenido.denuncia.exito}</p>
         </div>
       ) : (
-        <form onSubmit={enviar} noValidate className="amx-soporte-formato">
+        <form onSubmit={enviar} onFocus={() => setTocado(true)} noValidate className="amx-soporte-formato">
           {reportContext && (
             <div className="amx-soporte-contexto">
               <div>
@@ -805,6 +832,7 @@ function SoporteDenuncia({ reportContext }) {
             </div>
           </div>
 
+          <div className="amx-reporte-turnstile" ref={cap.ref} />
           <button type="submit" disabled={estado.kind === 'submitting'} className="amx-soporte-enviar">
             {estado.kind === 'submitting' ? 'Enviando…' : estado.kind === 'error' ? 'Reintentar' : 'Enviar denuncia'}
           </button>

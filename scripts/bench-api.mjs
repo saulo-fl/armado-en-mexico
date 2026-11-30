@@ -105,20 +105,30 @@ console.log('\nPOST /api/append/visits');
 
 console.log('\nPOST /api/append/reviewsQueue y reports');
 {
-  // Peor caso: la cola ya cerca de su tope de bytes (512 KB) y textos al máximo, así cada
-  // envío lee, normaliza, recorta y reescribe el blob completo.
+  // Peor caso ACEPTADO: la cola cerca de su tope de bytes (512 KB) y textos al máximo, así cada
+  // envío lee, normaliza y reescribe el blob completo. 300 y no más: desde #530, una reseña que
+  // ya no cabe se rechaza (cola_llena) y eso no mide la escritura.
   const texto = 'Opinión con detalle suficiente para la moderación. '.repeat(23).slice(0, 1200);
   const resena = { tipo: 'arma', entidadId: 47, entidadNombre: 'Glock 19', recomienda: true, texto, autor: 'Banco', email: 'banco@example.com' };
   const denuncia = { reviewId: 'r_47', tipo: 'arma', entidadId: 47, entidadNombre: 'Glock 19', reviewExcerpt: texto.slice(0, 240), motivo: 'datos', detalle: texto, email: 'banco@example.com' };
-  const llena = (item, prefijo) => Array.from({ length: 340 }, (_, i) => ({ ...item, id: prefijo + i, submittedAt: '2026-11-30T00:00:00.000Z', status: 'pending' }));
+  const llena = (item, prefijo) => Array.from({ length: 300 }, (_, i) => ({ ...item, id: prefijo + i, submittedAt: '2026-11-30T00:00:00.000Z', status: 'pending' }));
   for (const [domain, item, prefijo, nombre] of [['reviewsQueue', resena, 'r_', 'una reseña con la cola casi llena'], ['reports', denuncia, 'd_', 'una denuncia con la cola casi llena']]) {
     const DB = sembrar({ ...estado, [domain]: llena(item, prefijo) });
-    const cuerpo = JSON.stringify(item);
+    // Cada vuelta parte de la misma cola: si no, las reseñas aceptadas la llenan y las
+    // siguientes vueltas medirían el rechazo. (Restaurarla cuesta algo de CPU y se suma.)
+    const inicial = JSON.stringify(llena(item, prefijo));
+    const restaurar = DB.sqlite.prepare("UPDATE state SET data = ? WHERE domain = ?");
+    const cuerpo = JSON.stringify({ ...item, turnstile: 'token' });
+    const accion = domain === 'reviewsQueue' ? 'resena' : 'denuncia';
+    const captcha = async () => Response.json({ success: true, action: accion, hostname: 'armado.mx' });
     await cpu(nombre, async () => {
+      restaurar.run(inicial, domain);
       const c = ctx(new Request('https://armado.mx/api/append/' + domain, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo,
       }), DB);
       c.params.domain = domain;
+      c.env = { DB, TURNSTILE_SECRET: 's' };
+      c.fetchFn = captcha;
       const r = await onRequestPost(c);
       if (!r.ok) throw new Error(`append ${domain} respondió ${r.status} ` + await r.text());
     });
