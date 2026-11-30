@@ -514,6 +514,12 @@ Las fichas de arma, de munición y de calibre, y la portada de la Guía de calib
 videos de YouTube dentro de una tele antigua **solo si tienen video**: sin video no se monta
 nada. Los elige Saulo **a mano** (18-oct-2026): reviews de Armas M&S, videos de calibre de
 M&S Army y, en el futuro, de creadores que lo hayan autorizado.
+- **World of Guns no va en la tele** (Saulo, 29-nov-2026). Los videos de despiece del canal
+  **oficial** del juego (Noble Empire, `@NobleEmpire`) van en `POR_ARMA_WOG` (`data-videos.js`),
+  uno por arma, y salen en su propia sección «Despiece» (`SeccionDespiece`/`VideoSimple`,
+  `ui.jsx`): una incrustación simple 16:9 que tampoco pide el iframe hasta el clic. Solo el arma
+  y el modelo **exactos**: ni variantes de acabado o calibre (la PX4 del juego es .40, así que la
+  ficha 9 mm no lo lleva), ni modelos parecidos (19X, 92A1, LCP Max).
 
 - **Se editan en `src/data/data-videos.js`**: por id de arma, por calibre (sirve a la ficha
   del calibre y a las municiones de ese calibre) y la lista de la guía. Las variantes que solo
@@ -529,6 +535,14 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
   hay que volver a medir el hueco y la perilla (`.amx-tele-perilla` en `estilo.css`).
 
 ## Mejoras futuras opcionales (NO hacer ahora)
+
+**El roadmap vive en GitHub** (29-nov-2026): issues con la etiqueta `roadmap` y el proyecto
+«Roadmap armado.mx» (<https://github.com/users/saulo-fl/projects/1>, campos Horizonte, Área,
+Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el detalle técnico.
+
+- **Despiece interactivo de cada arma (2027, #526).** Vista tipo *World of Guns: Gun
+  Disassembly*: el arma en 3D, despiezada, para ver cómo funciona y guiar el mantenimiento.
+  Pedido de un usuario (28-nov-2026); el anticipo son los videos de la sección «Despiece».
 
 - **Prefiltro de reseñas con IA.** Hoy toda reseña espera revisión humana en
   Admin → RESEÑAS. La evolución natural es que un modelo la contraste antes contra
