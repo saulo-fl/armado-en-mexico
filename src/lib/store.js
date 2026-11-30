@@ -367,10 +367,12 @@
     },
     // Envía a la cola de moderación. Devuelve false si no cumple el mínimo
     // (el servidor vuelve a comprobarlo: ver mergeAppend en functions/api/_lib.js).
-    addReview(rev) {
+    // Async desde el 30-nov-2026 (#530): espera al servidor y devuelve { ok, status, error }.
+    // Antes la pantalla decía «en revisión» aunque el servidor rechazara o no respondiera.
+    async addReview(rev) {
       const texto = String((rev && rev.texto) || '').trim();
-      if (texto.length < 100 || texto.length > 1200) return false;
-      if (typeof rev.recomienda !== 'boolean') return false;
+      if (texto.length < 100 || texto.length > 1200) return { ok: false, status: 0, error: 'texto_invalido' };
+      if (typeof rev.recomienda !== 'boolean') return { ok: false, status: 0, error: 'recomienda_invalido' };
       const item = {
         tipo: rev.tipo, entidadId: Number(rev.entidadId),
         entidadNombre: String(rev.entidadNombre || ''),
@@ -378,6 +380,13 @@
         autor: String(rev.autor || '').trim(),
         email: String(rev.email || '').trim(),
       };
+      if (!REMOTE.enabled || typeof window.amxEnviarReporte !== 'function') {
+        return { ok: false, status: 0, error: 'sin_backend' };
+      }
+      const result = await window.amxEnviarReporte(REMOTE.base + '/append/reviewsQueue',
+        Object.assign({ turnstile: String(rev.turnstile || '') }, item), fetch);
+      if (!result.ok) return result;
+      REMOTE.ok = true;
       // La copia local es solo para que el admin de ESTE navegador la vea sin
       // esperar a hidratar; la del servidor es la buena y lleva otro id.
       const cola = read(K.reviewsQueue, []);
@@ -386,8 +395,7 @@
       }, item));
       write(K.reviewsQueue, cola.slice(0, 500));
       Store._notify();
-      publicAppend('reviewsQueue', item);
-      return true;
+      return result;
     },
     getReviewQueue() { return read(K.reviewsQueue, []); },
     // Moderación (admin): el servidor mueve UNA reseña o denuncia con escritura
@@ -453,6 +461,7 @@
         motivo: String(rep.motivo || ''),
         detalle: String(rep.detalle || '').trim(),
         email: String(rep.email || '').trim(),
+        turnstile: String(rep.turnstile || ''),
       };
       if (!REMOTE.enabled || typeof window.amxEnviarReporte !== 'function') {
         return { ok: false, status: 0, error: 'sin_backend' };

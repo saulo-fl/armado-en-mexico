@@ -107,15 +107,30 @@ const enviar = (domain, item, DB, extra = {}) => onRequestPost({
   }),
   env: { DB, ...extra.env }, params: { domain }, ...extra.ctx,
 });
+// Acción de Turnstile de cada dominio público con texto.
+const ACCION_DE = { reviewsQueue: 'resena', reports: 'denuncia' };
+// Cloudflare simulado que responde `respuesta` y cuenta las consultas.
+function cloudflare(respuesta) {
+  const red = { llamadas: 0 };
+  red.fetchFn = async (url) => {
+    if (!String(url).startsWith('https://challenges.cloudflare.com/')) throw new Error('red no esperada: ' + url);
+    red.llamadas++;
+    return Response.json(respuesta);
+  };
+  return red;
+}
+const conToken = (item) => (item != null && typeof item === 'object' && !Array.isArray(item) ? { ...item, turnstile: 'token' } : item);
 const sinSello = ({ id, submittedAt, status, ...resto }) => resto;
 
 // ── Bug 1: una reseña inválida respondía 200 y se perdía en silencio ─────────
 for (const [domain, gen, normalizar] of [['reviewsQueue', genResena, normalizeReview], ['reports', genDenuncia, normalizeReport]]) {
   test(`${domain}: 200 ⇔ válido ⇔ la cola crece en 1, guardado = lo normalizado; 4xx no toca D1`, async () => {
     let validos = 0;
-    await propiedad(domain, gen, async (item) => {
+    await propiedad(domain, gen, async (crudo) => {
+      const item = conToken(crudo);
       const DB = dbContada();
-      const res = await enviar(domain, item, DB);
+      const red = cloudflare({ success: true, action: ACCION_DE[domain], hostname: 'armado.mx' });
+      const res = await enviar(domain, item, DB, { env: { TURNSTILE_SECRET: 'secreta-real' }, ctx: { fetchFn: red.fetchFn } });
       const cuerpo = await res.json();
       const recibido = JSON.parse(JSON.stringify(item) ?? 'null');   // lo que viaja por la red
       if (recibido == null || typeof recibido !== 'object') {
@@ -129,9 +144,11 @@ for (const [domain, gen, normalizar] of [['reviewsQueue', genResena, normalizeRe
         assert.equal(res.status, 400, 'lo inválido responde 400, nunca 200');
         assert.equal(cuerpo.error, n.error, 'con el motivo del normalizador');
         assert.equal(DB.toques, 0, 'y sin leer ni escribir D1');
+        assert.equal(red.llamadas, 0, 'ni gastar el captcha, que es de un solo uso');
         return;
       }
       validos++;
+      assert.equal(red.llamadas, 1, 'lo válido consulta el captcha una vez');
       assert.equal(res.status, 200);
       const cola = JSON.parse(DB.filas.get(domain).data);
       assert.equal(cola.length, 1, 'entra exactamente una');
@@ -266,4 +283,73 @@ test('reporte web: inválido no llama a Cloudflare; captcha que falla no toca D1
     assert.equal(DB.toques, 0, 'sin captcha válido no se lee ni escribe D1');
   });
   assert.ok(validos > CASOS * 0.05 && validos < CASOS * 0.95, `válidos generados: ${validos}/${CASOS}`);
+});
+
+// ── #530: sin captcha válido, la reseña y la denuncia no tocan D1 ─────────────
+test('reviewsQueue y reports: un captcha que no pasa (o es de otro formulario) no toca D1', async () => {
+  for (const [domain, gen, normalizar] of [['reviewsQueue', genResena, normalizeReview], ['reports', genDenuncia, normalizeReport]]) {
+    let probados = 0;
+    await propiedad(domain + ' captcha', (r) => ({
+      item: gen(r),
+      token: elegir(r, ['token', '', undefined, 'x'.repeat(3000), 5]),
+      respuesta: elegir(r, [
+        { success: false }, { success: true, action: ACCION_DE[domain], hostname: 'evil.example' },
+        { success: true, action: elegir(r, ['reporte', 'resena', 'denuncia'].filter((a) => a !== ACCION_DE[domain])), hostname: 'armado.mx' },
+        { success: 'true', action: ACCION_DE[domain], hostname: 'armado.mx' }, 'caida',
+      ]),
+    }), async ({ item, token, respuesta }) => {
+      if (item == null || typeof item !== 'object' || Array.isArray(item) || !normalizar(item).ok) return;
+      probados++;
+      const DB = dbContada();
+      const red = respuesta === 'caida'
+        ? { fetchFn: async () => { throw new TypeError('fetch failed'); } }
+        : cloudflare(respuesta);
+      const res = await enviar(domain, { ...item, turnstile: token }, DB, { env: { TURNSTILE_SECRET: 'secreta-real' }, ctx: { fetchFn: red.fetchFn } });
+      assert.ok(res.status === 400 || res.status === 503, `status ${res.status}`);
+      assert.match((await res.json()).error, /^captcha_/);
+      assert.equal(DB.toques, 0, 'sin captcha válido D1 no se toca');
+    });
+    assert.ok(probados > CASOS * 0.3, `${domain}: casos válidos probados ${probados}`);
+  }
+  // Sin la clave secreta configurada, falla cerrado.
+  const DB = dbContada();
+  const res = await enviar('reviewsQueue', { ...genResenaValida(), turnstile: 't' }, DB, { env: {} });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'captcha_no_configurado');
+  assert.equal(DB.toques, 0);
+});
+
+// ── #530, decisión de Saulo: con la cola llena se rechaza la nueva y NO se borra ninguna ──
+function genResenaValida(r = Math.random) {
+  return {
+    tipo: 'arma', entidadId: 1 + Math.floor(r() * 300), recomienda: r() < 0.5,
+    texto: textoDeLargo(r, 100 + Math.floor(r() * 1101)), autor: 'Ana', email: 'ana@example.com', entidadNombre: 'Glock 19',
+  };
+}
+test('reviewsQueue: ninguna reseña pendiente desaparece al llegar al tope', async () => {
+  const r = mulberry32(SEMILLA);
+  // Cola cerca del tope de bytes (512 KB): se llena con mergeAppend, como en producción.
+  let cola = [];
+  while (JSON.stringify(cola).length < 500 * 1024) cola = mergeAppend('reviewsQueue', cola, genResenaValida(r));
+  const DB = dbContada();
+  DB.filas.set('reviewsQueue', { data: JSON.stringify(cola), updated_at: '2026-11-30T00:00:00.000Z' });
+  const red = cloudflare({ success: true, action: 'resena', hostname: 'armado.mx' });
+  let rechazadas = 0;
+  await propiedad('cola llena', (rr) => genResenaValida(rr), async (item) => {
+    const antes = JSON.parse(DB.filas.get('reviewsQueue').data);
+    const res = await enviar('reviewsQueue', { ...item, turnstile: 't' }, DB, { env: { TURNSTILE_SECRET: 'secreta-real' }, ctx: { fetchFn: red.fetchFn } });
+    const despues = JSON.parse(DB.filas.get('reviewsQueue').data);
+    const ids = new Set(despues.map((e) => e.id));
+    for (const e of antes) assert.ok(ids.has(e.id), 'una pendiente desapareció');
+    if (res.status === 200) {
+      assert.equal(despues.length, antes.length + 1);
+    } else {
+      rechazadas++;
+      assert.equal(res.status, 503);
+      assert.equal((await res.json()).error, 'cola_llena');
+      assert.equal(res.headers.get('Retry-After'), '3600');
+      assert.deepEqual(despues, antes, 'rechazada: la cola queda igual');
+    }
+  }, { casos: Math.min(CASOS, 120) });
+  assert.ok(rechazadas > 0, 'la prueba tiene que llegar al tope');
 });
