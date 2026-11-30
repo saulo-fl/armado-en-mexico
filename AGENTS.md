@@ -416,6 +416,19 @@ cabecera de **`app.jsx`** (`amxSlug`, `amxSlugIndex`, `amxBuildPath`, `amxParseP
   en `screens-3.jsx`**: los cinco pasos para reactivarlas están en `docs/PLACEHOLDERS.md`.
   No produzcas las 12 fotos 16:9 de esas secciones mientras siga así.
 
+- **CSP (30-nov-2026, #533).** `public/_headers` lleva `Content-Security-Policy` con un
+  marcador; el build (`scripts/csp.mjs`, llamado al final de `build-prerender.mjs`) lo
+  sustituye en `out/_headers` por la política real, con la huella sha256 de cada
+  `<script>` inline de los HTML generados. Así que: **editar un script inline de
+  `index.html`/`admin.html`/`404.html` no rompe nada** (la huella se recalcula), pero
+  **un origen externo nuevo** (otro CDN, otro proveedor de video) se bloquea hasta que lo
+  añadas a `FUENTES` en `scripts/csp.mjs`, y **un manejador inline** (`onclick=`,
+  `onload=` en el HTML) rompe el build: usa `addEventListener` en un `.js`. El navegador
+  hashea el script con fin de línea LF (normaliza CRLF), y `huella()` hace lo mismo.
+  El nonce de la cabecera es solo para lo que inyecta Cloudflare (JavaScript Detections de
+  Bot Fight Mode). `npm run smoke` sirve `out/` con esa CSP y falla ante cualquier
+  bloqueo (incluye el video de la Glock 19 y el formulario con Turnstile).
+
 - **No cambies las rutas SERVIDAS.** La fuente vive en `src/`, pero el build la **aplana** en `out/`: `src/styles/estilo.css` se sirve como `/estilo.css`, y `src/screens/screens-1.jsx` como `/screens-1.js`. Eso no es un detalle cosmético: las páginas cargan esas URLs planas y las 20 reglas de `_headers` las listan **una por una con ruta literal** (los comodines no matchean en Pages), así que aplanar es lo que las mantiene válidas. Si mueves algo dentro de `src/`, ajusta `scripts/copiar-estaticos.mjs`, no el HTML. `data-precios.js` debe seguir cargándose antes que `store.js`, y los PDFs viven en `public/inventarios/`.
 - `.nojekyll` es un resto de la época de GitHub Pages; en Cloudflare no hace nada. Es inofensivo: déjalo.
 - **Los `.jsx` se precompilan** con `npm run build` (Babel CLI, `babel.config.json` con `runtime: "classic"` — obligatorio: React se carga como global UMD, y el runtime `automatic` que Babel 8 trae por defecto emite `import` y rompe la app). Tras editar un `.jsx`, recompila antes de probar.
@@ -581,7 +594,6 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   **Ojo con el atajo**: `overflowX: 'auto'` en el contenedor de enlaces quita el desborde
   pero **recorta el desplegable de «Más»**, que es `position: absolute` dentro de ese mismo
   div. Habría que sacarlo del flujo primero.
-- Añadir una CSP en `_headers` (ya es posible: no queda JS inline transpilado).
 - Servir imágenes en varios tamaños (`srcset`) para móvil; hoy son WebP uniformes de máx 1400px que las fichas muestran con `object-fit: contain`.
 - Revisar 3 municiones indistinguibles entre sí por calibre, marca, bala y grano
   (ids 2002/2034, 2048/2033, 2051/2029): puede ser el mismo producto en dos inventarios

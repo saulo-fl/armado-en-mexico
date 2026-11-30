@@ -1,6 +1,10 @@
 # Cabeceras para Cloudflare Pages — seguridad + caché
-# (sin CSP todavía: ya no hay Babel inline — los .jsx se precompilan —, así que
-#  añadir una CSP es posible; queda pendiente de definir las fuentes permitidas)
+#
+# CSP (#533): el valor de Content-Security-Policy de abajo es un marcador, no un
+# error. El build lo sustituye en out/_headers
+# por la política real (scripts/csp.mjs): las huellas sha256 de los <script>
+# inline solo se pueden calcular sobre el HTML que se va a servir. Para permitir
+# un origen externo nuevo, añádelo a FUENTES en scripts/csp.mjs, no aquí.
 #
 # ── DOS TRAMPAS YA PAGADAS · NO LAS REINTRODUZCAS ────────────────────────────
 #
@@ -31,6 +35,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(), camera=(), microphone=()
+  Content-Security-Policy: __CSP__
 
 # ── Código sin fingerprint: revalidar SIEMPRE ────────────────────────────────
 # Sin esto, un deploy tarda 4 h en llegar a quien ya visitó el sitio. Las

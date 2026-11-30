@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createContext, runInContext } from 'node:vm';
 import { renderSoporteHtml } from './prerender-soporte.mjs';
+import { aplicarCsp } from './csp.mjs';
 import { renderLegalHtml, renderEntrevistaHtml } from './prerender-legal.mjs';
 
 const SITIO = 'https://armado.mx';
@@ -641,11 +642,18 @@ if (sinVersion.length) {
   );
 }
 
+// ─── 7b. CSP (#533) ─────────────────────────────────────────────────────────
+// Va al final, con TODO el HTML ya escrito: autoriza los <script> inline por su
+// huella y una página que se escribiera después quedaría fuera. Ver scripts/csp.mjs.
+const csp = aplicarCsp(OUT);
+
 // ─── 8. Resumen ─────────────────────────────────────────────────────────────
 console.log(`prerender: ${paginas.length} páginas`
   + ` (${ARMAS.length} armas · ${ACCESORIOS.length} accesorios · ${MUNICIONES.length} municiones`
   + ` · ${listados.length} listados · ${FIJAS.length} fijas)`);
 const conFecha = enSitemap.filter((p) => p.lastmod).length;
 const distintas = new Set(enSitemap.map((p) => p.lastmod).filter(Boolean)).size;
+console.log(`csp:       ${csp.huellas} scripts inline autorizados por huella en ${csp.paginas} HTML`
+  + ` · cabecera de ${csp.largo} caracteres`);
 console.log(`sitemap:   ${enSitemap.length} URLs · ${conFecha} con lastmod`
   + ` · ${distintas} fechas distintas (de los inventarios, no de git)`);
