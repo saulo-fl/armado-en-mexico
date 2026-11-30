@@ -537,7 +537,8 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
 ## Mejoras futuras opcionales (NO hacer ahora)
 
 **El roadmap vive en GitHub** (29-nov-2026): issues con la etiqueta `roadmap` y el proyecto
-«Roadmap armado.mx». Al agregar o cerrar una mejora, hazlo ahí; esta lista es el detalle técnico.
+«Roadmap armado.mx» (<https://github.com/users/saulo-fl/projects/1>, campos Horizonte, Área,
+Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el detalle técnico.
 
 - **Despiece interactivo de cada arma (2027, #526).** Vista tipo *World of Guns: Gun
   Disassembly*: el arma en 3D, despiezada, para ver cómo funciona y guiar el mantenimiento.
