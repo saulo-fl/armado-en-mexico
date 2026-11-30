@@ -513,7 +513,10 @@ resiembra D1 y compruébalo como visitante, no por la API.
 Las fichas de arma, de munición y de calibre, y la portada de la Guía de calibres, muestran
 videos de YouTube dentro de una tele antigua **solo si tienen video**: sin video no se monta
 nada. Los elige Saulo **a mano** (18-oct-2026): reviews de Armas M&S, videos de calibre de
-M&S Army y, en el futuro, de creadores que lo hayan autorizado.
+M&S Army y, en el futuro, de creadores que lo hayan autorizado. Excepción (29-nov-2026): los
+videos de despiece del canal **oficial** de World of Guns (Noble Empire, `@NobleEmpire`), en su
+propio mapa `POR_ARMA_WOG` y siempre al final de la tele. Solo el mismo modelo y sus variantes;
+nunca un arma «parecida» (la LCP Max no hereda el de la LCP, ni la 92FS .22 LR el de la 92FS).
 
 - **Se editan en `src/data/data-videos.js`**: por id de arma, por calibre (sirve a la ficha
   del calibre y a las municiones de ese calibre) y la lista de la guía. Las variantes que solo
@@ -529,6 +532,15 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
   hay que volver a medir el hueco y la perilla (`.amx-tele-perilla` en `estilo.css`).
 
 ## Mejoras futuras opcionales (NO hacer ahora)
+
+- **Despiece interactivo de cada arma (roadmap 2027).** Vista tipo *World of Guns: Gun
+  Disassembly*: el arma en 3D que se explosiona por piezas para ver cómo funciona por dentro y
+  guiar el desarme y el mantenimiento preventivo. Pedido de un usuario por el formulario de
+  reportes (28-nov-2026, «Solicitud de Mejora»); Saulo lo aprobó como función para el año
+  próximo (29-nov-2026). El anticipo ya está hecho: los videos oficiales de World of Guns en la
+  tele de cada ficha que tenga uno (ver «Videos de la tele antigua»). Por resolver cuando se
+  aborde: de dónde salen los modelos 3D (licencia de Noble Empire, modelado propio o despieces
+  de fabricante) y su peso en móvil.
 
 - **Prefiltro de reseñas con IA.** Hoy toda reseña espera revisión humana en
   Admin → RESEÑAS. La evolución natural es que un modelo la contraste antes contra

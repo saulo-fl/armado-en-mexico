@@ -18,8 +18,8 @@ for (const f of ['data-precios.js', 'data.js', 'data-extra.js', 'data-municiones
   const archivo = fileURLToPath(new URL('../src/data/' + f, import.meta.url));
   vm.runInThisContext(readFileSync(archivo, 'utf8'), { filename: archivo });
 }
-const { POR_ARMA, POR_CALIBRE, GUIA_CALIBRES } = window.AMX_VIDEOS;
-const todos = [...Object.values(POR_ARMA), ...Object.values(POR_CALIBRE), GUIA_CALIBRES].flat();
+const { POR_ARMA, POR_ARMA_WOG, POR_CALIBRE, GUIA_CALIBRES, CANALES } = window.AMX_VIDEOS;
+const todos = [...Object.values(POR_ARMA), ...Object.values(POR_ARMA_WOG), ...Object.values(POR_CALIBRE), GUIA_CALIBRES].flat();
 
 test('cada id es un id de YouTube de 11 caracteres y lleva canal', () => {
   for (const x of todos) {
@@ -30,8 +30,23 @@ test('cada id es un id de YouTube de 11 caracteres y lleva canal', () => {
 
 test('cada arma con video existe en data.js', () => {
   const ids = new Set(window.DB.map((a) => a.id));
-  const faltan = Object.keys(POR_ARMA).map(Number).filter((id) => !ids.has(id));
+  const faltan = [...Object.keys(POR_ARMA), ...Object.keys(POR_ARMA_WOG)].map(Number).filter((id) => !ids.has(id));
   assert.deepEqual(faltan, [], 'armas con video que no están en el catálogo');
+});
+
+test('World of Guns: solo su canal oficial y siempre al final de la tele', () => {
+  for (const x of Object.values(POR_ARMA_WOG).flat()) {
+    assert.equal(x.canal, CANALES.wog, `video de World of Guns con otro canal: ${x.id}`);
+  }
+  // Buck Mark: la review de Armas M&S primero, el despiece después.
+  assert.deepEqual(window.amxVideos('arma', { id: 17 }).map((x) => x.canal.nombre), ['Armas M&S', 'World of Guns']);
+  // Detrás también del campo youtube del admin.
+  const conAdmin = window.amxVideos('arma', { id: 40, youtube: 'abcdefghijk' }).map((x) => x.id);
+  assert.deepEqual(conAdmin, ['abcdefghijk', 'iphNgToLXEc']);
+  // Las variantes comparten video y la LCP Max (otra pistola) no lo hereda.
+  assert.equal(window.amxVideos('arma', { id: 124 })[0].id, 'iphNgToLXEc', 'la 19X lleva el de la Glock 19');
+  assert.deepEqual(window.amxVideos('arma', { id: 6 }), [], 'la LCP Max no es la LCP');
+  assert.ok(!window.amxVideos('arma', { id: 134 }).some((x) => x.canal === CANALES.wog), 'la 92FS .22 LR no es la 92FS');
 });
 
 test('cada calibre con video tiene ficha de calibre o munición en el inventario', () => {
