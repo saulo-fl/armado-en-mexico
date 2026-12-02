@@ -25,7 +25,8 @@
     "202": 5,
     "301": 1,
     "401": 10,
-    "402": 5
+    "402": 5,
+    "105": 6
   },
   "precios": {
     "101": 686.49,
@@ -53,7 +54,8 @@
     "202": 25457.44,
     "301": 6239.64,
     "401": 5205.9,
-    "402": 779.96
+    "402": 779.96,
+    "105": 349.42
   },
   "factores": [
     1.000336,
@@ -69,17 +71,10 @@
   ],
   "revisarPrecio": [],
   "totalPdf": 440,
-  "totalMapped": 434,
+  "totalMapped": 440,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
-  "sinDueno": [
-    {
-      "idx": 3,
-      "name": "CARGADOR P/PIST. 0.380 GRAND POWER CP380",
-      "priceN": 349.42,
-      "qty": 6
-    }
-  ]
+  "sinDueno": []
 }
