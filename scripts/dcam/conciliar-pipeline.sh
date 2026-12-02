@@ -468,6 +468,17 @@ cerrar_exito() {
 # ═══════════════════════════════════════════════════════════════════════════════
 # STEP 4: AUDIT + CLOSE
 # ═══════════════════════════════════════════════════════════════════════════════
+# Un out/ de un build anterior hace que las suites que auditan el build
+# (csp, canonicos, sitemap) prueben un sitio viejo y fallen con datos correctos
+# (01-DIC-2026: out/ del 3-oct sin CSP). El pipeline nunca construye: lo borra.
+limpiar_build_viejo(){
+  if [ -e out ]; then
+    rm -rf out || { MOTIVO="no pude borrar out/ viejo"; return 1; }
+    log "  out/ viejo borrado antes de npm test"
+  fi
+  return 0
+}
+
 step_audit() {
   STEP="4-audit"
   log "paso 4: auditoría"
@@ -493,6 +504,7 @@ step_audit() {
 
   log "  auditoría ✔✔"
 
+  limpiar_build_viejo || { log "  $MOTIVO"; return 1; }
   TEST_OUT="$(npm test 2>&1)"
   if ! printf '%s' "$TEST_OUT" | grep -qE '^ℹ fail 0$'; then
     printf '%s\n' "$TEST_OUT" | tail -30 >>"$LOG"
