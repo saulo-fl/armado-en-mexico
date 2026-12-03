@@ -2,7 +2,6 @@
   "existencias": {
     "3": 24,
     "5": 1,
-    "8": 5,
     "10": 22,
     "11": 2,
     "15": 2,
@@ -47,9 +46,11 @@
     "91": 7,
     "92": 5,
     "94": 5,
+    "99": 20,
     "103": 6,
     "112": 3,
     "113": 1,
+    "122": 1,
     "124": 13,
     "126": 39,
     "128": 1,
@@ -71,14 +72,14 @@
     "148": 6,
     "149": 13,
     "150": 5,
-    "159": 3,
+    "159": 13,
     "162": 5,
     "165": 4,
     "166": 5,
     "167": 1,
     "169": 2,
     "173": 17,
-    "178": 5,
+    "178": 9,
     "180": 9,
     "181": 13,
     "184": 1,
@@ -135,12 +136,14 @@
     "276": 4,
     "279": 7,
     "280": 7,
-    "281": 4
+    "281": 4,
+    "282": 6,
+    "283": 5,
+    "284": 1
   },
   "precios": {
     "3": 17811.32,
     "5": 10394.81,
-    "8": 13058.92,
     "10": 36941.5,
     "11": 12370.71,
     "15": 18648.29,
@@ -185,9 +188,11 @@
     "91": 10956.75,
     "92": 12421.9,
     "94": 30997.87,
+    "99": 14332.96,
     "103": 15607.0,
     "112": 41804.47,
     "113": 32960.12,
+    "122": 28665.92,
     "124": 15214.55,
     "126": 10995.66,
     "128": 113753.66,
@@ -273,91 +278,16 @@
     "276": 13119.21,
     "279": 12991.35,
     "280": 9392.18,
-    "281": 27355.04
+    "281": 27355.04,
+    "282": 117450.65,
+    "283": 14077.02,
+    "284": 24525.29
   },
   "factores": [
     0.997934,
     0.993272
   ],
-  "sinFicha": [
-    {
-      "idx": 70,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.SPR.MAD.76",
-      "priceN": 78205.64,
-      "qty": 5,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO "
-    },
-    {
-      "idx": 71,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.SPR.MAD.81",
-      "priceN": 78205.64,
-      "qty": 5,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO "
-    },
-    {
-      "idx": 72,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.71",
-      "priceN": 117450.65,
-      "qty": 3,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (PRO SPORT), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMAN"
-    },
-    {
-      "idx": 73,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.76",
-      "priceN": 117450.65,
-      "qty": 3,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (PRO SPORT), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMAN"
-    },
-    {
-      "idx": 74,
-      "name": "RIF.SEMI.,CAL.0.22\" L.R.,1CÑN,WINCHESTER",
-      "priceN": 14077.02,
-      "qty": 5,
-      "desc": "RIFLE SEMIAUTOMATICO, CALIBRE 0.22\" L.R., DE UN CAÑON, MARCA WINCHESTER, MODELO WILDCAT, VERSION SINTETICO, 2 CARGADORES"
-    },
-    {
-      "idx": 96,
-      "name": "ESCOPETA CAL. 12 DERYA MR-300 C. 28\"",
-      "priceN": 28665.92,
-      "qty": 1,
-      "desc": "ESCOPETA SOBREPUESTA MARCA DERYA, MODELO MR-300, CALIBRE 12, CAÑÓN DE 28\" , RECÁMARA 3\" , CAPACIDAD 1+1, 5 CHOKES Y LLAV"
-    },
-    {
-      "idx": 105,
-      "name": "ESCP.2C.OPTIMUM.ARMS.OPTN212.CAL12,28\"NT",
-      "priceN": 24525.29,
-      "qty": 1,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES, MARCA OPTIMUM ARMS, MODELO OPT N 212, CALIBRE 12 GA, CAÑÓN DE 28\", CON LA LEYENDA G"
-    },
-    {
-      "idx": 114,
-      "name": "ESCOPETA SEMI CAL. 12 HUGLU RENOVA VBN",
-      "priceN": 18632.85,
-      "qty": 4,
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA HUGLU, MODELO RENOVA, VERSIÓN CULATA Y GUARDAMANO DE MADERA CALIBRE 12, LONGI"
-    },
-    {
-      "idx": 118,
-      "name": "ESCOPETA BOMBA 12 HUGLU ATROX C. 28\"",
-      "priceN": 15129.24,
-      "qty": 5,
-      "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. ("
-    },
-    {
-      "idx": 119,
-      "name": "ESCOPETA BOMBA 12 HUGLU ATROX MAD 28\"",
-      "priceN": 15129.24,
-      "qty": 5,
-      "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, L"
-    },
-    {
-      "idx": 120,
-      "name": "ESCOPETA BOMBA 12 HUGLU ATROX SB 26\"",
-      "priceN": 14332.96,
-      "qty": 5,
-      "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN SPORT BLACK, CULATA Y GUARDAMANO SINTETICOS,"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 55,
@@ -390,6 +320,11 @@
       "refPrice": 11284.92
     },
     {
+      "fichaId": 8,
+      "refName": "PISTOLA CESKA Z. CZ P-07 CAL. 0.380\"",
+      "refPrice": 13051.76
+    },
+    {
       "fichaId": 9,
       "refName": "PISTOLA CESKA Z. CZ P-10 C CAL. 0.380\"",
       "refPrice": 13365.23
@@ -406,7 +341,7 @@
     }
   ],
   "totalPdf": 1175,
-  "totalMapped": 1133,
+  "totalMapped": 1175,
   "excluidos": [],
   "regresos": [
     {
@@ -418,7 +353,7 @@
       "antes": 25685.15,
       "razon": 0.995367,
       "motivo": "aumento general",
-      "apoyos": 120,
+      "apoyos": 121,
       "general": 0.995366,
       "tramo": 0
     },
@@ -431,21 +366,8 @@
       "antes": 28122.43,
       "razon": 1.023371,
       "motivo": "aumento general",
-      "apoyos": 117,
+      "apoyos": 118,
       "general": 1.023371,
-      "tramo": 0
-    },
-    {
-      "idx": 115,
-      "name": "ESCOPETA SEMI CAL. 12 HUGLU RENOVA VBN",
-      "priceN": 18218.79,
-      "fichaId": 178,
-      "fechaAntes": "2026-11-27",
-      "antes": 18318.74,
-      "razon": 0.994544,
-      "motivo": "aumento general",
-      "apoyos": 121,
-      "general": 0.994544,
       "tramo": 0
     },
     {
@@ -457,26 +379,12 @@
       "antes": 19179.31,
       "razon": 1.054543,
       "motivo": "aumento general",
-      "apoyos": 117,
+      "apoyos": 118,
       "general": 1.054543,
       "tramo": 0
     }
   ],
-  "regresosRechazados": [
-    {
-      "idx": 114,
-      "name": "ESCOPETA SEMI CAL. 12 HUGLU RENOVA VBN",
-      "priceN": 18632.85,
-      "fichaId": 178,
-      "fechaAntes": "2026-11-27",
-      "antes": 18318.74,
-      "razon": 1.017147,
-      "motivo": "el precio no cuadra con el aumento general ni con un tramo",
-      "apoyos": 121,
-      "general": 0.994544,
-      "tramo": 0
-    }
-  ],
+  "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []
 }

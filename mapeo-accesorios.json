@@ -1,8 +1,12 @@
 {
   "existencias": {
+    "101": 2,
+    "102": 42,
+    "103": 18,
     "105": 6,
     "106": 15,
     "107": 18,
+    "108": 59,
     "111": 8,
     "112": 14,
     "114": 36,
@@ -25,9 +29,13 @@
     "402": 5
   },
   "precios": {
+    "101": 682.52,
+    "102": 341.26,
+    "103": 142.19,
     "105": 346.19,
     "106": 568.77,
     "107": 568.77,
+    "108": 568.77,
     "111": 1080.66,
     "112": 710.96,
     "114": 368.86,
@@ -53,40 +61,11 @@
     0.997942,
     0.993268
   ],
-  "sinFicha": [
-    {
-      "idx": 0,
-      "name": "CARGADOR 22 LR NORDIC COMPONENTS C. 25 C",
-      "priceN": 682.52,
-      "qty": 2,
-      "desc": ""
-    },
-    {
-      "idx": 1,
-      "name": "CARGADOR CAL.22 LR MOSSBERG P/RIFLE 10CA",
-      "priceN": 341.26,
-      "qty": 42,
-      "desc": "CARGADOR PARA RIFLE CAL. 0.22\" L.R. MCA. MOSSBERG, CAP. DE 10 CARTUCHOS, COD. 95702"
-    },
-    {
-      "idx": 2,
-      "name": "CARG. P/RIFLE 5.56X45 CESKA CZ805 BA1/A2",
-      "priceN": 142.19,
-      "qty": 18,
-      "desc": "CARGADOR PARA RIFLE DE ASALTO CAL. 5.56 X 45 mm. MARCA CESKA ZBROJOVKA MOD. CZ 805 BREN A1/A2, CON CAPACIDAD DE 30 CARTU"
-    },
-    {
-      "idx": 6,
-      "name": "CARGADOR SPRINGFIELD CAL. 9 mm XD-M ELIT",
-      "priceN": 568.77,
-      "qty": 59,
-      "desc": "CARGADOR MARCA SPRINGFIELD ARMORY PARA PISTOLA XD-M ELITE CALIBRE 9 MM CON CAPACIDAD DE 22 CARTUCHOS (19+3)"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [],
   "revisarPrecio": [],
   "totalPdf": 438,
-  "totalMapped": 317,
+  "totalMapped": 438,
   "excluidos": [],
   "regresos": [
     {
@@ -98,8 +77,8 @@
       "antes": 572.08,
       "razon": 0.994214,
       "motivo": "aumento general",
-      "apoyos": 19,
-      "general": 0.994216,
+      "apoyos": 23,
+      "general": 0.994215,
       "tramo": 0
     },
     {
@@ -111,8 +90,8 @@
       "antes": 1086.95,
       "razon": 0.994213,
       "motivo": "aumento general",
-      "apoyos": 19,
-      "general": 0.994216,
+      "apoyos": 23,
+      "general": 0.994215,
       "tramo": 0
     },
     {
@@ -124,8 +103,8 @@
       "antes": 30034.05,
       "razon": 0.994216,
       "motivo": "aumento general",
-      "apoyos": 19,
-      "general": 0.994216,
+      "apoyos": 23,
+      "general": 0.994215,
       "tramo": 0
     },
     {
@@ -137,8 +116,8 @@
       "antes": 25457.44,
       "razon": 0.994216,
       "motivo": "aumento general",
-      "apoyos": 19,
-      "general": 0.994216,
+      "apoyos": 23,
+      "general": 0.994215,
       "tramo": 0
     }
   ],
