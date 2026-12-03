@@ -1,19 +1,12 @@
 {
   "existencias": {
-    "101": 2,
-    "102": 42,
-    "103": 18,
-    "106": 15,
-    "107": 18,
-    "108": 59,
-    "111": 8,
     "112": 14,
     "114": 36,
     "115": 16,
     "116": 5,
     "119": 13,
     "120": 10,
-    "121": 21,
+    "121": 19,
     "122": 38,
     "123": 18,
     "125": 27,
@@ -21,57 +14,89 @@
     "127": 6,
     "130": 3,
     "133": 15,
-    "201": 9,
-    "202": 5,
     "301": 1,
     "401": 10,
-    "402": 5,
-    "105": 6
+    "402": 5
   },
   "precios": {
-    "101": 686.49,
-    "102": 343.25,
-    "103": 143.02,
-    "106": 572.08,
-    "107": 572.08,
-    "108": 572.08,
-    "111": 1086.95,
-    "112": 715.1,
+    "112": 712.43,
     "114": 368.86,
     "115": 546.2,
-    "116": 9725.31,
-    "119": 240.27,
-    "120": 536.38,
-    "121": 536.38,
-    "122": 536.38,
-    "123": 622.47,
-    "125": 715.1,
-    "126": 1121.27,
-    "127": 1121.27,
-    "130": 715.1,
-    "133": 772.3,
-    "201": 30034.05,
-    "202": 25457.44,
-    "301": 6239.64,
-    "401": 5205.9,
-    "402": 779.96,
-    "105": 349.42
+    "116": 9689.08,
+    "119": 239.38,
+    "120": 534.38,
+    "121": 534.38,
+    "122": 534.38,
+    "123": 620.89,
+    "125": 712.43,
+    "126": 1117.09,
+    "127": 1117.09,
+    "130": 712.43,
+    "133": 769.43,
+    "301": 6223.81,
+    "401": 5186.51,
+    "402": 777.98
   },
   "factores": [
-    1.000336,
-    0.994224
+    0.996271,
+    0.997462
   ],
   "sinFicha": [],
   "sinPrecio": [
     {
-      "fichaId": 132,
-      "refName": "CARGADOR 0.380\" TANFOGLIO FT-9-FS CAR SP",
-      "refPrice": 2.97
+      "fichaId": 101,
+      "refName": "CARGADOR 22 LR NORDIC COMPONENTS C. 25 C",
+      "refPrice": 686.49
+    },
+    {
+      "fichaId": 102,
+      "refName": "CARGADOR CAL.22 LR MOSSBERG P/RIFLE 10CA",
+      "refPrice": 343.25
+    },
+    {
+      "fichaId": 103,
+      "refName": "CARG. P/RIFLE 5.56X45 CESKA CZ805 BA1/A2",
+      "refPrice": 143.02
+    },
+    {
+      "fichaId": 105,
+      "refName": "CARGADOR P/PIST. 0.380 GRAND POWER CP380",
+      "refPrice": 349.42
+    },
+    {
+      "fichaId": 106,
+      "refName": "CARGADOR PPISTOLA IWI M JERICHO II 9mm",
+      "refPrice": 572.08
+    },
+    {
+      "fichaId": 107,
+      "refName": "CARGADOR PPISTOLA IWI M MASADA 9mm",
+      "refPrice": 572.08
+    },
+    {
+      "fichaId": 108,
+      "refName": "CARGADOR SPRINGFIELD CAL. 9 mm XD-M ELIT",
+      "refPrice": 572.08
+    },
+    {
+      "fichaId": 111,
+      "refName": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
+      "refPrice": 1086.95
+    },
+    {
+      "fichaId": 201,
+      "refName": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
+      "refPrice": 30034.05
+    },
+    {
+      "fichaId": 202,
+      "refName": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
+      "refPrice": 25457.44
     }
   ],
   "revisarPrecio": [],
-  "totalPdf": 440,
-  "totalMapped": 440,
+  "totalPdf": 256,
+  "totalMapped": 256,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],
