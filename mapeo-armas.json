@@ -76,6 +76,7 @@
     "148": 8,
     "149": 13,
     "150": 5,
+    "159": 5,
     "162": 5,
     "165": 4,
     "166": 5,
@@ -116,7 +117,7 @@
     "237": 5,
     "238": 4,
     "241": 6,
-    "244": 13,
+    "244": 21,
     "245": 7,
     "246": 9,
     "247": 5,
@@ -216,6 +217,7 @@
     "148": 42745.93,
     "149": 33056.85,
     "150": 32771.88,
+    "159": 78367.53,
     "162": 38276.41,
     "165": 20107.68,
     "166": 22341.87,
@@ -283,22 +285,7 @@
     0.996274,
     0.997462
   ],
-  "sinFicha": [
-    {
-      "idx": 32,
-      "name": "ESC.SEMI.MOD.EVO.CAL.12.CAÑ.71CM(28\")",
-      "priceN": 23183.68,
-      "qty": 8,
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO EVO, VERSION BASCULA NIQUELADA, CULATA Y GUARDAMANO DE MADERA, "
-    },
-    {
-      "idx": 72,
-      "name": "ESC.SB.2C.CAL.12.BROWNING.825.SPR.MAD.71",
-      "priceN": 78367.53,
-      "qty": 5,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO "
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 206,
@@ -317,7 +304,7 @@
     }
   ],
   "totalPdf": 1173,
-  "totalMapped": 1158,
+  "totalMapped": 1171,
   "excluidos": [
     {
       "idx": 64,
