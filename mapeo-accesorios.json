@@ -1,5 +1,13 @@
 {
   "existencias": {
+    "101": 2,
+    "102": 42,
+    "103": 18,
+    "105": 6,
+    "106": 15,
+    "107": 18,
+    "108": 59,
+    "111": 8,
     "112": 14,
     "114": 36,
     "115": 16,
@@ -14,91 +22,105 @@
     "127": 6,
     "130": 3,
     "133": 15,
+    "201": 9,
+    "202": 5,
     "301": 1,
     "401": 10,
     "402": 5
   },
   "precios": {
-    "112": 712.43,
+    "101": 682.52,
+    "102": 341.26,
+    "103": 142.19,
+    "105": 346.19,
+    "106": 568.77,
+    "107": 568.77,
+    "108": 568.77,
+    "111": 1080.66,
+    "112": 710.96,
     "114": 368.86,
     "115": 546.2,
-    "116": 9689.08,
-    "119": 239.38,
-    "120": 534.38,
-    "121": 534.38,
-    "122": 534.38,
-    "123": 620.89,
-    "125": 712.43,
-    "126": 1117.09,
-    "127": 1117.09,
-    "130": 712.43,
-    "133": 769.43,
-    "301": 6223.81,
-    "401": 5186.51,
-    "402": 777.98
+    "116": 9669.06,
+    "119": 238.88,
+    "120": 533.28,
+    "121": 533.28,
+    "122": 533.28,
+    "123": 616.71,
+    "125": 710.96,
+    "126": 1114.79,
+    "127": 1114.79,
+    "130": 710.96,
+    "133": 767.84,
+    "201": 29860.34,
+    "202": 25310.19,
+    "301": 6181.93,
+    "401": 5175.79,
+    "402": 772.74
   },
   "factores": [
-    0.996271,
-    0.997462
+    0.997942,
+    0.993268
   ],
   "sinFicha": [],
-  "sinPrecio": [
+  "sinPrecio": [],
+  "revisarPrecio": [],
+  "totalPdf": 438,
+  "totalMapped": 438,
+  "excluidos": [],
+  "regresos": [
     {
-      "fichaId": 101,
-      "refName": "CARGADOR 22 LR NORDIC COMPONENTS C. 25 C",
-      "refPrice": 686.49
-    },
-    {
-      "fichaId": 102,
-      "refName": "CARGADOR CAL.22 LR MOSSBERG P/RIFLE 10CA",
-      "refPrice": 343.25
-    },
-    {
-      "fichaId": 103,
-      "refName": "CARG. P/RIFLE 5.56X45 CESKA CZ805 BA1/A2",
-      "refPrice": 143.02
-    },
-    {
-      "fichaId": 105,
-      "refName": "CARGADOR P/PIST. 0.380 GRAND POWER CP380",
-      "refPrice": 349.42
-    },
-    {
-      "fichaId": 106,
-      "refName": "CARGADOR PPISTOLA IWI M JERICHO II 9mm",
-      "refPrice": 572.08
-    },
-    {
+      "idx": 5,
+      "name": "CARGADOR PPISTOLA IWI M MASADA 9mm",
+      "priceN": 568.77,
       "fichaId": 107,
-      "refName": "CARGADOR PPISTOLA IWI M MASADA 9mm",
-      "refPrice": 572.08
+      "fechaAntes": "2026-12-01",
+      "antes": 572.08,
+      "razon": 0.994214,
+      "motivo": "aumento general",
+      "apoyos": 23,
+      "general": 0.994215,
+      "tramo": 0
     },
     {
-      "fichaId": 108,
-      "refName": "CARGADOR SPRINGFIELD CAL. 9 mm XD-M ELIT",
-      "refPrice": 572.08
-    },
-    {
+      "idx": 7,
+      "name": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
+      "priceN": 1080.66,
       "fichaId": 111,
-      "refName": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
-      "refPrice": 1086.95
+      "fechaAntes": "2026-12-01",
+      "antes": 1086.95,
+      "razon": 0.994213,
+      "motivo": "aumento general",
+      "apoyos": 23,
+      "general": 0.994215,
+      "tramo": 0
     },
     {
+      "idx": 8,
+      "name": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
+      "priceN": 29860.34,
       "fichaId": 201,
-      "refName": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
-      "refPrice": 30034.05
+      "fechaAntes": "2026-12-01",
+      "antes": 30034.05,
+      "razon": 0.994216,
+      "motivo": "aumento general",
+      "apoyos": 23,
+      "general": 0.994215,
+      "tramo": 0
     },
     {
+      "idx": 9,
+      "name": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
+      "priceN": 25310.19,
       "fichaId": 202,
-      "refName": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
-      "refPrice": 25457.44
+      "fechaAntes": "2026-12-01",
+      "antes": 25457.44,
+      "razon": 0.994216,
+      "motivo": "aumento general",
+      "apoyos": 23,
+      "general": 0.994215,
+      "tramo": 0
     }
   ],
-  "revisarPrecio": [],
-  "totalPdf": 256,
-  "totalMapped": 256,
-  "excluidos": [],
-  "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []
