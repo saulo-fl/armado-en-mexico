@@ -181,7 +181,7 @@ window.DB = [
 
   mk(9, "CZ P-10 C", "Ceska Zbrojovka", "pistola", "Rep. Checa", ".380 ACP", "15+1", "740g", "185mm", "Semi-auto, striker-fired", 2017, "dcam", "PISTOLA CAL .380 CESKA CZ P-10 C 15C", "imagenes/009_CZ_P-10_C.webp?v=3", "Compact striker-fired checa con uno de los mejores gatillos de fábrica del mercado. Versión .380 para el mercado mexicano."),
 
-  mk(10, "CZ Shadow 2", "Ceska Zbrojovka", "pistola", "Rep. Checa", ".380 ACP", "17+1", "1270g", "206mm", "Semi-auto, DA/SA armazón metálico", 2016, "dcam", "PISTOLA CAL .380 CESKA CZ SHADOW 2", "imagenes/010_CZ_Shadow_2.webp?v=2", "Pistola de competición premium. Armazón de aluminio, cañón de acero inoxidable. Elección de campeones de IPSC. Versión .380 hecha para el mercado mexicano."),
+  mk(10, "CZ Shadow 2", "Ceska Zbrojovka", "pistola", "Rep. Checa", ".380 ACP", "17+1", "1270g", "206mm", "Semi-auto, DA/SA armazón metálico", 2016, "dcam", "PISTOLA CAL .380 CESKA CZ SHADOW 2", "imagenes/010_CZ_Shadow_2.webp?v=2", "Pistola de competición premium, toda de acero: armazón, corredera y cañón forjado en frío; solo las cachas son de duraluminio (aleación de aluminio). Elección de campeones de IPSC. Versión .380 hecha para el mercado mexicano."),
 
   mk(11, "Glock 25", "Glock", "pistola", "Austria", ".380 ACP", "15+1", "560g", "172mm", "Semi-auto, Safe Action striker", 1995, "dcam", "PISTOLA CAL .380 GLOCK MOD. 25", "imagenes/011_Glock_25.webp?v=2", "Diseñada específicamente para mercados como México y Brasil donde el 9mm tiene restricciones. Internamente similar a una Glock 19 pero en calibre civil."),
 
