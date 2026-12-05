@@ -196,6 +196,56 @@ export function revisarLegal(corpus, opciones = {}) {
     }
   }
 
+  // 4b · En la práctica: lo que la ventanilla pide aunque no esté escrito. No es ley,
+  //      así que se cita a quien lo reportó (`testimonios`, fuera de `fuentes`, que solo
+  //      admite *.gob.mx) y SIEMPRE se contrasta con la norma, con su fuente oficial.
+  const testimonios = corpus.testimonios || {};
+  for (const [id, t] of Object.entries(testimonios)) {
+    const d = `testimonio:${id}`;
+    for (const campo of ['autor', 'medio', 'plataforma', 'fecha', 'url', 'fechaConsulta']) {
+      if (!t[campo]) err(d, `sin \`${campo}\`: quién, dónde, cuándo y el enlace son la cita`);
+    }
+    if (t.url) {
+      let u = null;
+      try { u = new URL(t.url); } catch (e) { err(d, `\`url\` no es una URL válida: ${t.url}`); }
+      if (u && u.protocol !== 'https:') err(d, `\`url\` no es https: ${t.url}`);
+      if (u && u.search) err(d, `\`url\` lleva parámetros de rastreo (${u.search}): enlaza la publicación limpia`);
+    }
+    for (const campo of ['fecha', 'fechaConsulta']) {
+      if (t[campo] && (!/^\d{4}-\d{2}-\d{2}$/.test(t[campo]) || isNaN(new Date(t[campo])))) {
+        err(d, `\`${campo}\` no es AAAA-MM-DD: ${t[campo]}`);
+      }
+    }
+  }
+  const ESTADOS_PRACTICA = ['vigente', 'en-la-norma'];
+  const vistasPractica = new Set();
+  for (const p of corpus.practica || []) {
+    const d = `practica:${p.id || '(sin id)'}`;
+    if (!p.id) err(d, 'sin `id`');
+    else if (vistasPractica.has(p.id)) err(d, 'id repetido');
+    else vistasPractica.add(p.id);
+    if (!p.tramite) err(d, 'sin `tramite`: no se sabe en qué ficha va');
+    else refResuelve(err, d, 'tramite', p.tramite, tramites);
+    if (!ESTADOS_PRACTICA.includes(p.estado)) err(d, `\`estado\` debe ser ${ESTADOS_PRACTICA.join(' o ')}`);
+    if (p.revisar === true) {
+      if (!p.nota) err(d, 'marcada `revisar` y sin `nota`');
+      continue;
+    }
+    for (const campo of ['titulo', 'piden', 'norma']) {
+      if (!p[campo]) err(d, `sin \`${campo}\`: van las dos caras, lo que piden y lo que dice la norma`);
+    }
+    const citas = [...String(p.norma || '').matchAll(/{{([a-z0-9-]+)}}/g)].map((m) => m[1]);
+    if (p.norma && !citas.length) err(d, '`norma` sin nota {{fuente}}: lo escrito también se cita');
+    for (const c of citas) refResuelve(err, d, 'norma', c, fuentes);
+    if (/{{/.test(p.piden || '') || /{{/.test(p.recomendacion || '')) {
+      err(d, 'las notas {{fuente}} van solo en `norma`: lo que piden lo respalda un testimonio, no una fuente oficial');
+    }
+    if (!Array.isArray(p.testimonios) || !p.testimonios.length) {
+      err(d, 'sin `testimonios`: una práctica sin quien la reporte es un rumor');
+    }
+    for (const tid of p.testimonios || []) refResuelve(err, d, 'testimonios', tid, testimonios);
+  }
+
   // 5 · Las 32 entidades. Ni 31 ni 33: si falta una, alguien se queda sin su portal.
   const ents = corpus.entidades || [];
   if (ents.length !== ENTIDADES_MX) {

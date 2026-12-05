@@ -29,7 +29,7 @@
 (function () {
   window.AMX_LEGAL = {
     version: 1,
-    actualizado: '2026-11-20',
+    actualizado: '2026-12-05',
     advertencia: 'La información mostrada es de carácter informativo. Consulta siempre la normativa y fuente oficial vigente.',
     // El aviso de transparencia, en UN solo sitio. Estaba escrito TRES veces con
     // redacciones distintas —FAQ, Legalidad y Acerca— y esa es exactamente la duplicación
@@ -1322,6 +1322,46 @@
         },
         fundamento: 'LFAFE, artículo 10, penúltimo párrafo (adicionado DOF 29-05-2025) y artículo 26, fracción I, último párrafo; ficha oficial del trámite DEFENSA-02-045',
         fuente: 'ficha-02-045',
+      },
+    ],
+    // En la práctica (5-dic-2026, decisión de Saulo): lo que la ventanilla pide o deja
+    // de pedir aunque no coincida con la norma escrita. NO es ley: cada entrada dice qué
+    // piden, qué dice la norma (con su fuente oficial numerada) y quién lo reportó. Los
+    // testimonios viven en su propio catálogo porque `fuentes` solo admite dominios
+    // oficiales (*.gob.mx) y aquí se cita a divulgadores. Nunca se incrusta su video: se
+    // explica el dato y se enlaza la publicación original. Cuando una práctica pase a la
+    // norma (como los exámenes toxicológicos con el Reglamento de 2026), se marca
+    // `estado: 'en-la-norma'` en vez de borrarla. Lo vigila scripts/check-legal.mjs.
+    testimonios: {
+      'adf360-2026-12-03': {
+        autor: 'Tom Simio Chaney',
+        medio: 'Armas de Fuego a 360° en México',
+        cuenta: '@armas_de_fuego_adf360mx',
+        plataforma: 'Instagram',
+        fecha: '2026-12-03',
+        url: 'https://www.instagram.com/reel/DgfWUjHhULw/',
+        fechaConsulta: '2026-12-05',
+      },
+    },
+    practica: [
+      {
+        id: 'pr-pago-anticipado',
+        tramite: 'permiso-adquisicion',
+        estado: 'vigente',
+        titulo: 'Lleva el pago de $490 desde que entregas la solicitud',
+        piden: 'Desde principios de diciembre de 2026, en la ventanilla del Registro Federal de Armas, en el Campo Militar 1‑D, piden que el expediente del permiso de compra se entregue con el pago de $490 ya hecho. Lo piden en todas las modalidades (protección del domicilio, tiro deportivo y caza) y también al pedir cartuchos, y a quien llega sin el pago lo regresan. La razón que dan en ventanilla: a mucha gente le autorizan el permiso y nunca va a recogerlo, porque el aviso por correo electrónico no le llega. Ojo con la fecha: la hoja de pago cambia el 1 de enero con las cuotas nuevas, así que un pago hecho en diciembre no sirve si entregas el expediente en enero.',
+        norma: 'La ficha oficial del trámite dice que el pago se hace por e5cinco después de que te notifican la autorización, nunca al presentar la solicitud {{ficha-02-040}}.',
+        testimonios: ['adf360-2026-12-03'],
+      },
+      {
+        id: 'pr-antecedentes-una-constancia',
+        tramite: 'permiso-adquisicion',
+        estado: 'vigente',
+        titulo: 'Por ahora reciben el expediente con una sola constancia de antecedentes',
+        piden: 'A principios de diciembre de 2026 la ventanilla todavía no exige las dos constancias de antecedentes penales: está recibiendo el expediente con la constancia del estado donde vives.',
+        norma: 'Desde el 21 de noviembre de 2026 el Reglamento pide dos constancias, la federal y la de tu estado {{reglamento-lfafe-2026}}.',
+        recomendacion: 'Como la norma ya las exige, pueden empezar a pedir las dos en cualquier momento: si puedes, lleva las dos.',
+        testimonios: ['adf360-2026-12-03'],
       },
     ],
     requisitos: [
