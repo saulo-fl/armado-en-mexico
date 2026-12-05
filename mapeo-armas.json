@@ -7,9 +7,7 @@
     "9": 24,
     "10": 50,
     "11": 2,
-    "14": 30,
     "15": 2,
-    "16": 40,
     "18": 89,
     "19": 33,
     "20": 15,
@@ -143,7 +141,10 @@
     "282": 3,
     "283": 4,
     "284": 1,
-    "285": 15
+    "285": 15,
+    "286": 30,
+    "287": 20,
+    "288": 20
   },
   "precios": {
     "2": 11298.65,
@@ -153,9 +154,7 @@
     "9": 13381.48,
     "10": 37062.99,
     "11": 12411.39,
-    "14": 21070.9,
     "15": 18648.29,
-    "16": 18021.17,
     "18": 12635.31,
     "19": 11031.36,
     "20": 10615.94,
@@ -221,7 +220,7 @@
     "148": 42797.91,
     "149": 33097.05,
     "150": 32811.73,
-    "159": 78205.64,
+    "159": 87878.38,
     "162": 38010.67,
     "165": 20132.14,
     "166": 22369.04,
@@ -286,10 +285,13 @@
     "279": 13034.07,
     "280": 9423.07,
     "281": 27349.14,
-    "282": 117450.65,
+    "282": 131977.34,
     "283": 15818.11,
     "284": 24605.95,
-    "285": 13952.12
+    "285": 13952.12,
+    "286": 25724.4,
+    "287": 22848.38,
+    "288": 21090.81
   },
   "factores": [
     1.003289,
@@ -321,38 +323,6 @@
       "precio": 12148.58,
       "ultimo": 11600.74,
       "motivo": "encadenado"
-    },
-    {
-      "fichaId": 159,
-      "dcamRef": "ESC. SOB. BROWNING 825 SPORTER",
-      "renglon": "ESC.SB.2C.CAL.12.BROWNING.825.SPR.MAD.71",
-      "precio": 87878.38,
-      "ultimo": 78205.64,
-      "motivo": "encadenado"
-    },
-    {
-      "fichaId": 282,
-      "dcamRef": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.71",
-      "renglon": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.71",
-      "precio": 131977.34,
-      "ultimo": 117450.65,
-      "motivo": "nombre exacto"
-    },
-    {
-      "fichaId": 16,
-      "dcamRef": "PIST. SEMIA. CAL .22 L.R. BROWNING 1911",
-      "renglon": "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME",
-      "precio": 21090.81,
-      "ultimo": 18021.17,
-      "motivo": "encadenado"
-    },
-    {
-      "fichaId": 14,
-      "dcamRef": "PISTOLA 380 ACP BROWNING 1911-380",
-      "renglon": "PISTOLA 380\" BROWNING 1911-380 BLACK LAB",
-      "precio": 25724.4,
-      "ultimo": 21070.9,
-      "motivo": "liga de versión (Black Label Medallion) que no encadena: x1.2209 sobre el registro del 2025-10-03; se conserva el último precio (C4/C18)"
     }
   ],
   "totalPdf": 1380,
