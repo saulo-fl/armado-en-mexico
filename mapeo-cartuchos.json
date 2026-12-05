@@ -1,6 +1,7 @@
 {
   "existencias": {
     "2004": 16,
+    "2011": 250,
     "2015": 1875,
     "2019": 11400,
     "2021": 380,
@@ -33,14 +34,19 @@
     "2106": 3000,
     "2111": 600,
     "2120": 2175,
-    "2123": 3000,
+    "2123": 3450,
     "2127": 3000,
     "2129": 7250,
     "2130": 3000,
-    "2132": 3000
+    "2132": 3000,
+    "2134": 3000,
+    "2135": 3000,
+    "2136": 3000,
+    "2137": 3000
   },
   "precios": {
     "2004": 8.96,
+    "2011": 10.38,
     "2015": 10.88,
     "2019": 8.96,
     "2021": 27.62,
@@ -77,56 +83,17 @@
     "2127": 12.36,
     "2129": 13.24,
     "2130": 10.88,
-    "2132": 11.37
+    "2132": 11.37,
+    "2134": 13.7,
+    "2135": 10.88,
+    "2136": 16.32,
+    "2137": 10.38
   },
   "factores": [
     1.0,
     1.003564
   ],
-  "sinFicha": [
-    {
-      "idx": 0,
-      "name": "CART CAL12 ELEY OLYMPIC BLUES 7.5 DE 28G",
-      "priceN": 9.89,
-      "qty": 450,
-      "desc": "CARTUCHO CALIBRE 12, MARCA ELEY, ELEY OLYMPIC BLUES 28, 28 GRAMOS, MUNICION 7.5"
-    },
-    {
-      "idx": 4,
-      "name": "CART. CAL. 12 ELEY SELECT, 28G, MUN. 7.5",
-      "priceN": 10.38,
-      "qty": 250,
-      "desc": "CARTUCHO CALIBRE 12, MARCA ELEY, ELEY SELECT 28G, 28 GRAMOS, MUNICIÓN 7.5"
-    },
-    {
-      "idx": 21,
-      "name": "CART.STERLINGCAL.12GA.,32GR.AMOS,8",
-      "priceN": 13.7,
-      "qty": 3000,
-      "desc": "CARTUCHO MARCA STERLING CAL. 12 GA., DE 32 GRAMOS, 8."
-    },
-    {
-      "idx": 22,
-      "name": "CART CAL12 BORNAGHI SUMMA N9 24GR T4",
-      "priceN": 10.88,
-      "qty": 3000,
-      "desc": "CARTUCHO MARCA BORNAGHI SUMMA CALIBRE 12 N. 9 24 GR. T4 CAT. CEBUL B424 09"
-    },
-    {
-      "idx": 25,
-      "name": "CART CAL12 BORNAGHI PIG/PAPER 36GR N71/2",
-      "priceN": 16.32,
-      "qty": 3000,
-      "desc": "CARTUCHO MARCA BORNAGHI CALIBRE 12GA. PIGEON PAPER 36 GR N.7 ½ CAT. CEBUL B436P 75"
-    },
-    {
-      "idx": 26,
-      "name": "CART. CAL. 12 EXCOPESA 24GR M7.5 110-75",
-      "priceN": 10.38,
-      "qty": 3000,
-      "desc": "CARTUCHO MARCA J&G EXCOPESA CALIBRE 12 ALTA COMPETICION MUN. 7.5 24GR CATALOGO 110 – 75"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2131,
@@ -136,7 +103,7 @@
   ],
   "revisarPrecio": [],
   "totalPdf": 129423,
-  "totalMapped": 116723,
+  "totalMapped": 129423,
   "excluidos": [],
   "regresos": [
     {

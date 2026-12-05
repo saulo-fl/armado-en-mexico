@@ -7,7 +7,9 @@
     "9": 24,
     "10": 50,
     "11": 2,
+    "14": 30,
     "15": 2,
+    "16": 40,
     "18": 89,
     "19": 33,
     "20": 15,
@@ -32,7 +34,6 @@
     "54": 8,
     "57": 19,
     "60": 1,
-    "67": 20,
     "73": 1,
     "74": 4,
     "75": 4,
@@ -141,7 +142,8 @@
     "281": 4,
     "282": 3,
     "283": 4,
-    "284": 1
+    "284": 1,
+    "285": 15
   },
   "precios": {
     "2": 11298.65,
@@ -151,7 +153,9 @@
     "9": 13381.48,
     "10": 37062.99,
     "11": 12411.39,
+    "14": 21070.9,
     "15": 18648.29,
+    "16": 18021.17,
     "18": 12635.31,
     "19": 11031.36,
     "20": 10615.94,
@@ -176,7 +180,6 @@
     "54": 11863.1,
     "57": 14808.08,
     "60": 20334.16,
-    "67": 22848.38,
     "73": 39944.72,
     "74": 39944.72,
     "75": 45708.17,
@@ -285,40 +288,24 @@
     "281": 27349.14,
     "282": 117450.65,
     "283": 15818.11,
-    "284": 24605.95
+    "284": 24605.95,
+    "285": 13952.12
   },
   "factores": [
     1.003289,
     0.999784
   ],
-  "sinFicha": [
-    {
-      "idx": 132,
-      "name": "PIS. 9mm CESK ZB. MOD. CZP-09 NOCTU 15 C",
-      "priceN": 13952.12,
-      "qty": 15,
-      "desc": "PISTOLA SEMIAUTOMATICA, MARCA CZ, MODELO CZ P-09C NOCTURNE, CALIBRE 9X19 MM, LONGITUD DE CAÑON DE 95 MM, CON SEGURO MANU"
-    },
-    {
-      "idx": 181,
-      "name": "PISTOLA 380\" BROWNING 1911-380 BLACK LAB",
-      "priceN": 25724.4,
-      "qty": 30,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.380\" ACP, MARCA BROWNING, MODELO 1911-380, VERSION BLACK LABEL MEDALLION, 2 CARGADORES "
-    },
-    {
-      "idx": 183,
-      "name": "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME",
-      "priceN": 21090.81,
-      "qty": 20,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\"L.R., MARCA BROWNING, MODELO 1911-22, VERSION BLACK LABEL MEDALLION, 2 CARGADORES DE"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 76,
       "refName": "FUSIL 5.56X45 mm IWI MOD X95 CA 13\"",
       "refPrice": 54630.2
+    },
+    {
+      "fichaId": 67,
+      "refName": "RIFLE.WINCHESTER.XPR.V.SINT.CAL.308.WIN",
+      "refPrice": 22750.73
     },
     {
       "fichaId": 203,
@@ -350,10 +337,26 @@
       "precio": 131977.34,
       "ultimo": 117450.65,
       "motivo": "nombre exacto"
+    },
+    {
+      "fichaId": 16,
+      "dcamRef": "PIST. SEMIA. CAL .22 L.R. BROWNING 1911",
+      "renglon": "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME",
+      "precio": 21090.81,
+      "ultimo": 18021.17,
+      "motivo": "encadenado"
+    },
+    {
+      "fichaId": 14,
+      "dcamRef": "PISTOLA 380 ACP BROWNING 1911-380",
+      "renglon": "PISTOLA 380\" BROWNING 1911-380 BLACK LAB",
+      "precio": 25724.4,
+      "ultimo": 21070.9,
+      "motivo": "liga de versión (Black Label Medallion) que no encadena: x1.2209 sobre el registro del 2025-10-03; se conserva el último precio (C4/C18)"
     }
   ],
   "totalPdf": 1380,
-  "totalMapped": 1315,
+  "totalMapped": 1380,
   "excluidos": [],
   "regresos": [
     {
@@ -365,7 +368,7 @@
       "antes": 13365.23,
       "razon": 1.001216,
       "motivo": "aumento general",
-      "apoyos": 131,
+      "apoyos": 130,
       "general": 1.001216,
       "tramo": 0
     },
@@ -378,7 +381,7 @@
       "antes": 13793,
       "razon": 1.079913,
       "motivo": "mismo aumento que 22 fichas de su tramo",
-      "apoyos": 98,
+      "apoyos": 97,
       "general": 1.159378,
       "tramo": 22
     }
