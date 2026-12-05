@@ -413,6 +413,8 @@ function EntrevistaCuerpo({ modoPortada = false }) {
     </fieldset>
   ) : null;
 
+  const practicas = final && window.AMX_LEGAL && window.amxPracticaDe
+    ? window.amxPracticaDe(window.AMX_LEGAL, 'permiso-adquisicion') : [];
   const dictamen = final ? (
     <section className="amx-ent-dictamen" data-tipo={d.dictamen} tabIndex="-1" ref={dictamenRef}>
       <p className="amx-ent-sello" aria-label={d.dictamen === 'reune-requisitos'
@@ -460,6 +462,43 @@ function EntrevistaCuerpo({ modoPortada = false }) {
           return <li key={docId}>{amxEntrevistaNombreDocumento(docId)}</li>;
         })}
       </ul>
+      {/* En ventanilla (5-dic-2026): lo que piden en la práctica para el permiso de
+          compra, que es el trámite del dictamen. Aquí no hay lista de fuentes, así que
+          la norma va sin su [n] y el detalle completo queda en Legalidad. */}
+      {practicas.length > 0 && (
+        <section className="amx-leg-practica amx-ent-practica" aria-labelledby="ent-practica">
+          <h2 id="ent-practica">En ventanilla · lo que piden aunque no esté escrito</h2>
+          {practicas.map(function (p) {
+            return (
+              <div key={p.id} className="amx-leg-practica-item">
+                <p className="amx-leg-practica-titulo">
+                  <span className="amx-errata-signo" aria-hidden="true">{'⚠︎'}</span> {p.titulo}
+                </p>
+                <dl>
+                  <dt>Lo que piden</dt>
+                  <dd>{p.piden}</dd>
+                  <dt>Lo que dice la norma</dt>
+                  <dd>{window.amxSinCitas(p.norma)}</dd>
+                </dl>
+                {p.recomendacion && <p className="amx-leg-practica-consejo">{p.recomendacion}</p>}
+                {(p.testimonios || []).map(function (id) {
+                  const cita = window.amxTestimonioCita(window.AMX_LEGAL, id);
+                  if (!cita) return null;
+                  return (
+                    <p key={id} className="amx-leg-practica-fuente">
+                      {cita.texto}{' '}
+                      <a href={cita.url} target="_blank" rel="noopener noreferrer"
+                        aria-label={'Publicación original de ' + cita.autor + ' (se abre en una pestaña nueva)'}>
+                        Publicación original
+                      </a>
+                    </p>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </section>
+      )}
       <p className="amx-ent-pie-dictamen">{AMX_ENTREVISTA_PIE}</p>
     </section>
   ) : null;
