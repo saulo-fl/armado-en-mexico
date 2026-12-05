@@ -203,6 +203,47 @@ function LegalidadRequisito({ r, C, refs }) {
   );
 }
 
+// «En ventanilla» (5-dic-2026, decisión de Saulo): lo que piden en la práctica aunque
+// no coincida con lo escrito. Van las dos caras, cada una con su respaldo: lo que
+// piden, con quién lo reportó y el enlace a su publicación (sin incrustar el video), y
+// lo que dice la norma, con su nota [n] a la fuente oficial.
+function LegalidadPractica({ t, C, refs }) {
+  const practicas = window.amxPracticaDe(C, t.id);
+  if (!practicas.length) return null;
+  return (
+    <section className="amx-leg-practica" aria-label={'En ventanilla: ' + (t.llano || t.nombre)}>
+      <p className="amx-leg-checklist-rotulo">En ventanilla · lo que piden aunque no esté escrito</p>
+      {practicas.map((p) => (
+        <div key={p.id} className="amx-leg-practica-item" id={'leg-practica-' + p.id}>
+          <p className="amx-leg-practica-titulo">
+            <span className="amx-errata-signo" aria-hidden="true">{'⚠︎'}</span> {p.titulo}
+          </p>
+          <dl>
+            <dt>Lo que piden</dt>
+            <dd>{p.piden}</dd>
+            <dt>Lo que dice la norma</dt>
+            <dd><LegalidadCitado texto={p.norma} refs={refs} /></dd>
+          </dl>
+          {p.recomendacion && <p className="amx-leg-practica-consejo">{p.recomendacion}</p>}
+          {(p.testimonios || []).map((id) => {
+            const cita = window.amxTestimonioCita(C, id);
+            if (!cita) return null;
+            return (
+              <p key={id} className="amx-leg-practica-fuente">
+                {cita.texto}{' '}
+                <a href={cita.url} target="_blank" rel="noopener noreferrer"
+                  aria-label={'Publicación original de ' + cita.autor + ' (se abre en una pestaña nueva)'}>
+                  Publicación original
+                </a>
+              </p>
+            );
+          })}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 // Un trámite plegado: en el rótulo, su nombre llano y su cuota; la clave oficial va
 // en chico. Dentro, el nombre oficial (el que se pide en ventanilla), qué habilita,
 // cuánto cuesta y de qué año es la cuota (hilo 7) y su checklist. Los seis van en el
@@ -264,6 +305,7 @@ function LegalidadTramite({ t, C, refs, abierto }) {
             </ol>
           </section>
         )}
+        <LegalidadPractica t={t} C={C} refs={refs} />
       </article>
     </details>
   );

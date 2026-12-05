@@ -7338,6 +7338,51 @@
   margin: 14px 0;
   color: var(--ficha-tinta);
 }
+/* «En ventanilla» (5-dic-2026): lo que piden en la práctica aunque no esté escrito.
+   Va en el trámite y en el dictamen de la entrevista, con el filete rojo de papelería
+   de «Qué NO habilita»: es una advertencia, no una norma más. */
+.amx-v2 .amx-leg-practica { margin-top: 18px; text-align: left; }
+.amx-v2 .amx-ent-practica h2 { font-size: 17px; text-align: left; margin: 20px 0 6px; }
+.amx-v2 .amx-leg-practica-item {
+  border-left: 3px solid var(--sello-restr);
+  padding: 4px 0 4px 12px;
+  margin: 10px 0 14px;
+}
+.amx-v2 .amx-leg-practica-titulo {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ficha-tinta);
+  margin: 0;
+}
+.amx-v2 .amx-leg-practica-titulo .amx-errata-signo { color: var(--sello-restr); }
+.amx-v2 .amx-leg-practica dl { margin: 0; }
+.amx-v2 .amx-leg-practica dt {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--manila-tinta);
+  margin-top: 10px;
+}
+.amx-v2 .amx-leg-practica dd,
+.amx-v2 .amx-leg-practica-consejo {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ficha-tinta);
+  margin: 4px 0 0;
+}
+.amx-v2 .amx-leg-practica-consejo { font-weight: 600; margin-top: 10px; }
+.amx-v2 .amx-leg-practica-fuente {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ficha-tinta-2);
+  margin: 10px 0 0;
+}
+.amx-v2 .amx-leg-practica-fuente a { color: inherit; }
 .amx-v2 .amx-leg-ficha h2 {
   font-family: var(--sans);
   font-size: 17px;

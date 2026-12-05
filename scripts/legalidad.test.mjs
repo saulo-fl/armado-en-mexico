@@ -224,6 +224,49 @@ test('amxReferencias numera por primera aparición y descarta ids inexistentes',
   assert.deepEqual(amxReferencias(corpus), ['b', 'a', 'c']);
 });
 
+// En la práctica (5-dic-2026): lo que piden en ventanilla va con su trámite, la norma
+// con la que se contrasta suma su fuente a la numeración, y lo que ya pasó a la norma
+// deja de avisarse.
+test('amxPracticaDe filtra por trámite, sin revisiones ni lo que ya está en la norma', function () {
+  var corpus = {
+    practica: [
+      { id: 'p1', tramite: 't1', estado: 'vigente' },
+      { id: 'p2', tramite: 't2', estado: 'vigente' },
+      { id: 'p3', tramite: 't1', estado: 'en-la-norma' },
+      { id: 'p4', tramite: 't1', estado: 'vigente', revisar: true },
+      { id: 'p5', tramite: 't1', estado: 'vigente' },
+    ],
+  };
+  assert.deepEqual(amxPracticaDe(corpus, 't1').map(function (p) { return p.id; }), ['p1', 'p5']);
+  assert.deepEqual(amxPracticaDe({}, 't1'), []);
+});
+
+test('amxReferencias numera también la norma de lo que piden en ventanilla, tras los requisitos', function () {
+  var corpus = {
+    fuentes: { a: {}, b: {}, c: {} },
+    explicado: { ley: [{ texto: '{{a}}' }], estado: '', tramites: '' },
+    tramites: [{ id: 't1', fuente: 'a', requisitos: ['r1'] }],
+    requisitos: [{ id: 'r1', tramite: 't1', orden: 1, escenarios: ['*'], fuente: 'b' }],
+    practica: [
+      { id: 'p1', tramite: 't1', estado: 'vigente', norma: 'dice otra cosa {{c}}' },
+      { id: 'p2', tramite: 't1', estado: 'en-la-norma', norma: '{{nada}}' },
+    ],
+    escenarios: [],
+  };
+  assert.deepEqual(amxReferencias(corpus), ['a', 'b', 'c']);
+});
+
+test('amxTestimonioCita dice quién, dónde y cuándo; amxSinCitas quita las notas sin dejar huecos', function () {
+  var corpus = { testimonios: { x: { autor: 'Tom Simio Chaney', medio: 'ADF360MX', cuenta: '@adf',
+    plataforma: 'Instagram', fecha: '2026-12-03', url: 'https://www.instagram.com/reel/abc/' } } };
+  var c = amxTestimonioCita(corpus, 'x');
+  assert.equal(c.texto, 'Lo reportó Tom Simio Chaney, de ADF360MX (@adf), en Instagram el 03-DIC-2026.');
+  assert.equal(c.url, 'https://www.instagram.com/reel/abc/');
+  assert.equal(amxTestimonioCita(corpus, 'nadie'), null);
+  assert.equal(amxSinCitas('Se paga después {{ficha}}.'), 'Se paga después.');
+  assert.equal(amxSinCitas('Dos constancias {{a}}{{b}}, la federal'), 'Dos constancias, la federal');
+});
+
 test('amxVigenciaCuota dice solo el año de la cuota (lo único que el corpus respalda), y calla sin año', function () {
   assert.equal(amxVigenciaCuota({ monto: 490, moneda: 'MXN', anio: 2026 }), 'Cuota vigente 2026');
   assert.equal(amxImporte(15804.77), '$15,804.77');

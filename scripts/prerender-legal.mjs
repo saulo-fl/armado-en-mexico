@@ -110,6 +110,29 @@ function requisitosLista(corpus, tramite, refs) {
   return { n: filtrados.length, html: '<ol class="amx-leg-checklist">' + itemsHtml + '</ol>' };
 }
 
+// «En ventanilla»: el mismo recuadro que pinta LegalidadPractica en la pantalla.
+function practicaHtml(corpus, tramite, refs) {
+  var practicas = helpers && helpers.amxPracticaDe ? helpers.amxPracticaDe(corpus, tramite.id) : [];
+  if (!practicas.length) return '';
+  return '<section class="amx-leg-practica" aria-label="' + esc('En ventanilla: ' + (tramite.llano || tramite.nombre)) + '">' +
+    '<p class="amx-leg-checklist-rotulo">En ventanilla · lo que piden aunque no esté escrito</p>' +
+    practicas.map(function(p) {
+      var citas = (p.testimonios || []).map(function(id) {
+        var c = helpers.amxTestimonioCita(corpus, id);
+        if (!c) return '';
+        return '<p class="amx-leg-practica-fuente">' + esc(c.texto) + ' <a href="' + esc(c.url) +
+          '" target="_blank" rel="noopener noreferrer" aria-label="' +
+          esc('Publicación original de ' + c.autor + ' (se abre en una pestaña nueva)') + '">Publicación original</a></p>';
+      }).join('');
+      return '<div class="amx-leg-practica-item" id="leg-practica-' + esc(p.id) + '">' +
+        '<p class="amx-leg-practica-titulo">' + esc(p.titulo) + '</p>' +
+        '<dl><dt>Lo que piden</dt><dd>' + esc(p.piden) + '</dd>' +
+        '<dt>Lo que dice la norma</dt><dd>' + citado(p.norma, refs) + '</dd></dl>' +
+        (p.recomendacion ? '<p class="amx-leg-practica-consejo">' + esc(p.recomendacion) + '</p>' : '') +
+        citas + '</div>';
+    }).join('') + '</section>';
+}
+
 // El modulo de la cita necesita el formateador de fecha, y esta escrito como funcion
 // suelta. Se guarda el juego de helpers en una variable del modulo, DECLARADA: un ESM va
 // en modo estricto y una asignacion a variable no declarada revienta el build entero.
@@ -235,7 +258,7 @@ export function renderLegalHtml(corpus, seccion, h) {
         '<h2>' + esc((t.llano || t.nombre) + (t.costo && helpers.amxImporte ? ' · ' + helpers.amxImporte(t.costo.monto) : '')) + '</h2>' +
         '<p class="amx-leg-oficial">Nombre oficial: ' + esc(t.nombre) + '</p>' +
         (t.notaHomoclave ? '<p class="amx-leg-vigencia">' + esc(t.notaHomoclave) + '</p>' : '') +
-        '<dl>' + filas + '</dl>' + costo + checklist +
+        '<dl>' + filas + '</dl>' + costo + checklist + practicaHtml(corpus, t, refs) +
         '</article>';
     }).join('');
 
