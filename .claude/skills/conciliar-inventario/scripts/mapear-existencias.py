@@ -389,6 +389,24 @@ console.log(JSON.stringify(out));
     return json.loads(r.stdout)
 
 
+def _cuadra_desde_ultimo(fid, precio, ficha_prices, historial):
+    """¿precio / último registro DCAM de la ficha cuadra con lo que se movió el
+    resto del catálogo desde esa fecha (`cuadra_regreso`)? Sin registro previo, sí."""
+    regs = (historial.get(str(fid)) or {}).get("regs") or []
+    if not regs or precio <= 0:
+        return True
+    fecha, antes = regs[-1]
+    razones = []
+    for f, p in ficha_prices.items():
+        if str(f) == str(fid) or not p or p <= 0:
+            continue
+        pd = dict((historial.get(str(f)) or {}).get("regs") or []).get(fecha)
+        if pd:
+            razones.append(p / pd)
+    ok, _, _ = cuadra_regreso(precio / antes, razones)
+    return ok
+
+
 def detectar_regresos(new_items, candidatos, ficha_prices, historial):
     """Renglones sin emparejar que son una ficha existente que vuelve tras agotarse.
 
@@ -605,7 +623,11 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
             dref = info.get("dcamRef") or ""
             libres = [r for r in por_nombre.get(_norm_nombre(dref), []) if r["priceN"] > 0]
             cands = ficha_rows[fid] + libres
-            if len(cands) < 2:
+            # Renglón único: si llegó por la cadena, encadena por construcción y
+            # no hay nada que elegir. Si llegó por liga, nadie comprobó su precio:
+            # pasa por la misma guardia (04-dic-2026: la liga de versión Black
+            # Label → 14 publicaba x1.22 y solo la atajó verificar-cierre).
+            if not cands or (len(cands) == 1 and id(cands[0]) in ref_de):
                 continue
             elegido, motivo, ok = elegir_representante(cands, dref, info.get("ultimo"), factors)
             # Un renglón emparejado por la cadena de precios encadena por
@@ -616,6 +638,11 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
             # de variante ELI/WO publicó +7.2 % saltándose la guardia.
             if era_representante(ref_de.get(id(elegido)), dref, info.get("ultimo")):
                 ok = True
+            # Renglón único por liga que vuelve tras faltar días: su salto se mide
+            # contra lo que se movió el catálogo desde su último registro, igual
+            # que un regreso (222/271 Winchester SX4 el 02-dic: x1.0255 acumulado).
+            if not ok and len(cands) == 1 and historial:
+                ok = _cuadra_desde_ultimo(fid, elegido["priceN"], ficha_prices, historial)
             if elegido in libres:
                 existencias[fid] += elegido["qty"]
                 ficha_rows[fid].append(elegido)

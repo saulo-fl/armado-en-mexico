@@ -302,3 +302,20 @@ Lo que sobrevive es alta nueva.
 - **Si vuelve a pasar**: re-mapeo + `aplicar-mecanico --rehacer` con los PDFs correctos; re-registrar
   el día real con su fecha (copiar los registros del commit anterior, renombrar el manualId y
   publicar sus PDFs) y justificar saltos contra el último registro real.
+
+### C20. Liga de versión con salto en una ficha de renglón único (04-dic-2026)
+
+- **Qué pasó**: vinieron tres renglones Browning «Black Label» (1911-380 y 1911-22) sin la versión
+  base. El renglón de la 1911-22 Black Label encadenó por casualidad de precio con la 67 (XPR .308,
+  ausente ese día) y le dio un registro y 20 existencias ajenas; el solucionador lo ligó a la 16 y
+  la 1911-380 Black Label a la 14. La 14 tenía un solo renglón, así que la guardia del paso 3b (que
+  solo miraba fichas con 2+ renglones) publicaba x1.22 y solo la atajó `verificar-cierre`.
+- **Decisión de Saulo**: cada versión Black Label es ficha propia (286, 287, 288); la 14 y la 16 se
+  quedan como estaban. El tramo x1.1237 del grupo Browning 825 / Wildcat (159, 282, 283) se publica.
+- **Ya corregido en código**: un renglón único que llega por liga pasa por la misma guardia; si
+  vuelve tras faltar días, su salto se mide contra el catálogo desde su último registro
+  (`cuadra_regreso`, como un regreso). Prueba: `test_guardia_liga_unica.py`.
+- **Si vuelve a pasar**: una ficha que recibe un registro cuyo renglón de hoy tiene otro texto y otra
+  descripción = encadenado por casualidad: liga el renglón a su ficha real. Un tramo de una línea de
+  producto (varias fichas con la misma razón) que la guardia retiene se justifica en `saltos` y se
+  propone publicar a Saulo.
