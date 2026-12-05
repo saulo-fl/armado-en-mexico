@@ -178,6 +178,27 @@ test('el checklist de cada trámite cuenta lo mismo en pantalla y en el prerende
   assert.deepEqual(cuenta(t2), cuenta(html));
 });
 
+// En ventanilla (5-dic-2026): cada práctica sale en la ficha de su trámite, en pantalla y
+// en el prerender, con las dos caras y con quien la reportó; nunca un video incrustado.
+test('lo que piden en ventanilla sale en su trámite, en pantalla y en el prerender', () => {
+  const C = win.AMX_LEGAL;
+  const vigentes = (C.practica || []).filter((p) => p.estado === 'vigente' && !p.revisar);
+  assert.ok(vigentes.length >= 1, 'el corpus no trae ninguna práctica');
+  const t2 = texto(win.LegalidadTramites({ onNav: () => {} })).replace(/\s+/g, ' ');
+  const html = renderLegalHtml(C, 'tramites', helpers);
+  for (const p of vigentes) {
+    for (const s of [t2, html]) {
+      assert.ok(s.includes(p.titulo), 'falta «' + p.titulo + '»');
+      assert.ok(s.includes(p.piden.slice(0, 80)), 'falta lo que piden en «' + p.id + '»');
+      assert.ok(s.includes('Lo que dice la norma'), 'falta la cara de la norma');
+      for (const id of p.testimonios) assert.ok(s.includes(C.testimonios[id].autor), 'falta quien reportó «' + p.id + '»');
+    }
+  }
+  assert.doesNotMatch(t2, /\{\{/, 'una nota al pie salió cruda');
+  assert.doesNotMatch(html, /<(iframe|video|embed)\b/, 'se incrustó un video: se enlaza, no se incrusta');
+  for (const id of Object.keys(C.testimonios || {})) assert.ok(html.includes(C.testimonios[id].url), 'falta el enlace a la publicación original');
+});
+
 test('Lo que permite la ley responde cada pregunta en llano, sin publicar huecos', (t) => {
   if (!win.LegalidadFederal) return t.skip('pantalla aún no escrita');
   const t2 = texto(win.LegalidadFederal({ onNav: () => {} }));
@@ -359,6 +380,7 @@ const helpers = {
   amxRequisitosDe: win.amxRequisitosDe, amxLegalFecha: win.amxLegalFecha,
   amxPartirCitas: win.amxPartirCitas, amxReferencias: win.amxReferencias, amxVigenciaCuota: win.amxVigenciaCuota,
   amxImporte: win.amxImporte, amxRotuloEscenarios: win.amxRotuloEscenarios,
+  amxPracticaDe: win.amxPracticaDe, amxTestimonioCita: win.amxTestimonioCita,
 };
 
 test('el prerender sirve contenido de verdad, no un esqueleto', () => {

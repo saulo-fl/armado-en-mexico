@@ -86,6 +86,62 @@ test('el corpus sano solo se queja de las entidades que faltan', () => {
   assert.match(textos(r), /hay 2 y México tiene 32/);
 });
 
+// En la práctica: dos caras (lo que piden y lo que dice la norma), la norma con fuente
+// oficial y lo que piden con quien lo reportó.
+const conPractica = () => {
+  const c = sano();
+  c.testimonios = { t1: { autor: 'Tom Simio Chaney', medio: 'ADF360MX', plataforma: 'Instagram',
+    fecha: '2026-09-18', url: 'https://www.instagram.com/reel/abc/', fechaConsulta: '2026-09-19' } };
+  c.practica = [{ id: 'pr1', tramite: 'permiso', estado: 'vigente', titulo: 'Lleva el pago',
+    piden: 'Piden el pago al entregar.', norma: 'Se paga después {{formato-040}}.', testimonios: ['t1'] }];
+  return c;
+};
+
+test('práctica sana · no añade errores', () => {
+  const r = revisar(conPractica());
+  assert.equal(r.errores.length, ESPERADO_BASE, 'errores inesperados:\n' + textos(r));
+});
+
+test('práctica · sin quien la reporte es un rumor', () => {
+  const c = conPractica();
+  c.practica[0].testimonios = [];
+  assert.match(textos(revisar(c)), /practica:pr1 — sin `testimonios`/);
+  c.practica[0].testimonios = ['nadie'];
+  assert.match(textos(revisar(c)), /practica:pr1 — `testimonios` apunta a "nadie", que no existe/);
+});
+
+test('práctica · la norma sin fuente oficial, o sin la cara de la norma', () => {
+  const c = conPractica();
+  c.practica[0].norma = 'Se paga después.';
+  assert.match(textos(revisar(c)), /practica:pr1 — `norma` sin nota/);
+  c.practica[0].norma = 'Se paga después {{wikipedia}}.';
+  assert.match(textos(revisar(c)), /practica:pr1 — `norma` apunta a "wikipedia", que no existe/);
+  delete c.practica[0].norma;
+  assert.match(textos(revisar(c)), /practica:pr1 — sin `norma`/);
+});
+
+test('práctica · trámite inexistente, estado raro, nota oficial en lo que piden', () => {
+  const c = conPractica();
+  c.practica[0].tramite = 'otro';
+  c.practica[0].estado = 'quizas';
+  c.practica[0].piden = 'Piden el pago {{formato-040}}.';
+  const t = textos(revisar(c));
+  assert.match(t, /practica:pr1 — `tramite` apunta a "otro", que no existe/);
+  assert.match(t, /practica:pr1 — `estado` debe ser/);
+  assert.match(t, /practica:pr1 — las notas \{\{fuente\}\} van solo en `norma`/);
+});
+
+test('testimonio · sin autor, URL con rastreo o fecha mal escrita', () => {
+  const c = conPractica();
+  delete c.testimonios.t1.autor;
+  c.testimonios.t1.url = 'https://www.instagram.com/reel/abc/?utm_source=ig_web_copy_link';
+  c.testimonios.t1.fecha = '3/12/2026';
+  const t = textos(revisar(c));
+  assert.match(t, /testimonio:t1 — sin `autor`/);
+  assert.match(t, /testimonio:t1 — `url` lleva parámetros de rastreo/);
+  assert.match(t, /testimonio:t1 — `fecha` no es AAAA-MM-DD/);
+});
+
 test('defecto 1 · afirmación sin fuente', () => {
   const c = sano();
   delete c.normas[0].fuente;

@@ -211,6 +211,7 @@
     (corpus.tramites || []).forEach(function (t) {
       if (!t.revisar) anota(t.fuente);
       amxRequisitosDe(corpus, t.id, {}).forEach(function (r) { if (!r.revisar) anota(r.fuente); });
+      amxPracticaDe(corpus, t.id).forEach(function (p) { delTexto(p.norma); });
     });
     return orden;
   }
@@ -278,6 +279,37 @@
     return dia + '-' + meses[mesNum - 1] + '-' + anio;
   }
 
+  /**
+   * Lo que la ventanilla pide en la práctica para un trámite (`practica`), en el orden
+   * del corpus. Fuera lo que está en revisión y lo que ya pasó a la norma: eso se queda
+   * en el corpus como historia, pero ya no es un aviso.
+   */
+  function amxPracticaDe(corpus, tramiteId) {
+    return (corpus.practica || []).filter(function (p) {
+      return p.tramite === tramiteId && p.revisar !== true && p.estado !== 'en-la-norma';
+    });
+  }
+
+  /**
+   * La cita de un testimonio: quién lo dijo, dónde y cuándo, y el enlace a la
+   * publicación original. No es una fuente oficial y no lleva número [n].
+   */
+  function amxTestimonioCita(corpus, id) {
+    var t = corpus.testimonios && corpus.testimonios[id];
+    if (!t) return null;
+    return {
+      texto: 'Lo reportó ' + t.autor + ', de ' + t.medio + (t.cuenta ? ' (' + t.cuenta + ')' : '') +
+        ', en ' + t.plataforma + ' el ' + amxLegalFecha(t.fecha) + '.',
+      url: t.url,
+      autor: t.autor,
+    };
+  }
+
+  /** El texto de una cita sin sus notas {{id}}: para donde no hay lista de fuentes. */
+  function amxSinCitas(texto) {
+    return amxPartirCitas(texto).map(function (x) { return x.texto || ''; }).join('').replace(/\s+([.,;:])/g, '$1');
+  }
+
   // Colgar todas las funciones de window, a nivel de módulo
   window.amxLegalPublicado = amxLegalPublicado;
   window.amxLegalFuente = amxLegalFuente;
@@ -290,4 +322,7 @@
   window.amxVigenciaCuota = amxVigenciaCuota;
   window.amxImporte = amxImporte;
   window.amxRotuloEscenarios = amxRotuloEscenarios;
+  window.amxPracticaDe = amxPracticaDe;
+  window.amxTestimonioCita = amxTestimonioCita;
+  window.amxSinCitas = amxSinCitas;
 })();
