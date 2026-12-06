@@ -314,8 +314,13 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
   // Cloudflare no se pide en cada ficha.
   const cap = window.amxTurnstile.useTurnstile('resena', rec !== null && !enviado);
 
+  // Las reseñas de la ficha llegan de GET /api/resenas de 5 en 5 (#529); hasta entonces,
+  // o si la API falla, Store.getOpiniones usa las del snapshot.
+  useEffect(() => { if (window.Store) window.Store.cargarOpiniones(tipo, entidadId); }, [tipo, entidadId]);
   const op = window.Store ? window.Store.getOpiniones(tipo, entidadId) : { up: 0, down: 0, total: 0, lista: [] };
   const et = window.amxOpinionLabel(op.up, op.down);
+  // Del snapshot se muestran las mismas 5 que daría la primera página.
+  const visibles = op.remota ? op.lista : op.lista.slice(0, 5);
 
   const largo = f.texto.trim().length;
   const correoOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.trim());
@@ -427,7 +432,7 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
         <div style={{ marginTop: 18 }}>
           <window.Disclosure title={`Leer opiniones (${op.total})`}>
             <ul className="amx-tarjetitas">
-              {op.lista.slice(0, 20).map((r, i) =>
+              {visibles.map((r, i) =>
                 <li key={r.id || i} className="amx-tarjetita">
                   <div className="amx-tarjetita-cab">
                     <span className={'amx-sello amx-sello--' + (r.recomienda ? 'civil' : 'restr')}>
@@ -447,6 +452,16 @@ function OpinionBlock({ tipo, entidadId, entidadNombre, nombreTipo, onNav, onRep
                 </li>
               )}
             </ul>
+            {op.siguiente &&
+              <div className="amx-opiniones-mas">
+                <button type="button" className="amx-boton-tinta" disabled={op.cargando}
+                  onClick={() => window.Store.cargarOpiniones(tipo, entidadId, true)}>
+                  {op.cargando ? 'Cargando…' : 'Ver más reseñas'}
+                </button>
+                <p role="status">
+                  {op.error ? 'No se pudieron cargar más reseñas. Inténtalo de nuevo.' : `${visibles.length} de ${op.total}`}
+                </p>
+              </div>}
           </window.Disclosure>
         </div>}
 

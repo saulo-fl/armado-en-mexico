@@ -6,11 +6,10 @@
 // Tabla `resenas`: una fila por reseña APROBADA (#529). Plan completo en
 // «Documentos de Proyecto/2026-12-06-resenas-tabla-d1-plan.md».
 //
-// FASE 1 (este archivo hoy): la tabla es un ESPEJO del dominio `reviews`, que sigue
-// siendo la fuente de verdad y lo que leen las fichas. moderar.js refleja cada
-// aprobación y cada retiro; si la tabla falla (p. ej. aún no existe en D1 remoto),
-// se registra y la moderación sigue. `sqlSincronizar` repara cualquier desfase y es
-// la migración de las reseñas que ya existían.
+// FASE 2 (hoy): la tabla es lo que leen las fichas (GET /api/resenas, paginado por
+// cursor). moderar.js escribe en ella y, si falla, responde 503 sin dar la acción por
+// hecha. El dominio `reviews` se sigue escribiendo hasta la fase 3, como respaldo del
+// cliente si la API no responde. `sqlSincronizar` repara un desfase y fue la migración.
 //
 // Sin correo: la reseña llega aquí ya sin `email` ni `status` (los quita moderar).
 
@@ -37,26 +36,54 @@ export function deFila(f) {
 
 const INSERTAR = `INSERT OR IGNORE INTO resenas (${COLUMNAS.join(', ')}) VALUES (${COLUMNAS.map(() => '?').join(', ')})`;
 
-// Refleja en la tabla. Nunca lanza: devuelve true si escribió, false si falló.
-export async function reflejarAprobada(db, resena) {
-  try {
-    const f = aFila(resena);
-    await db.prepare(INSERTAR).bind(...COLUMNAS.map((c) => f[c])).run();
-    return true;
-  } catch (e) {
-    console.error('resenas: no se reflejó la aprobación de', resena && resena.id, '-', e && e.message);
-    return false;
-  }
+// Escritura en la tabla. Lanza si falla: el llamador decide (moderar responde 503).
+// INSERT OR IGNORE: aprobar dos veces no duplica.
+export async function guardarAprobada(db, resena) {
+  const f = aFila(resena);
+  await db.prepare(INSERTAR).bind(...COLUMNAS.map((c) => f[c])).run();
 }
 
-export async function reflejarRetirada(db, id) {
-  try {
-    await db.prepare('DELETE FROM resenas WHERE id = ?').bind(id).run();
-    return true;
-  } catch (e) {
-    console.error('resenas: no se reflejó el retiro de', id, '-', e && e.message);
-    return false;
-  }
+// Devuelve cuántas filas borró (0 si ya no estaba).
+export async function borrarResena(db, id) {
+  const res = await db.prepare('DELETE FROM resenas WHERE id = ?').bind(id).run();
+  return Number((res && res.meta && res.meta.changes) || 0);
+}
+
+// ── Lectura paginada ───────────────────────────────────────────────────
+// Por cursor y no por número de página: «antes» es la última reseña vista
+// (`enviada|id`). Una reseña aprobada mientras se lee la página 1 no hace que la
+// página 2 repita ni salte ninguna. Orden: más reciente primero; empate por id.
+// El índice resenas_ficha (tipo, entidad_id, enviada DESC, id) sirve esta consulta tal cual.
+export const RESENAS_POR_PAGINA = 5;
+export const RESENAS_MAX_PAGINA = 20;
+
+const CURSOR = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z)\|([^|]{1,100})$/;
+export const cursorDe = (f) => f.enviada + '|' + f.id;
+export function leerCursor(s) {
+  if (s == null) return null;
+  const m = String(s).length <= 140 ? CURSOR.exec(String(s)) : null;
+  return m ? { enviada: m[1], id: m[2] } : undefined; // undefined = inválido
+}
+
+const SELECT = `SELECT ${COLUMNAS.join(', ')} FROM resenas WHERE tipo = ? AND entidad_id = ?`;
+
+export async function paginaResenas(db, { tipo, entidadId, n = RESENAS_POR_PAGINA, antes = null }) {
+  const conteo = await db.prepare(
+    'SELECT COUNT(*) AS total, COALESCE(SUM(recomienda), 0) AS up FROM resenas WHERE tipo = ? AND entidad_id = ?'
+  ).bind(tipo, entidadId).first();
+  const pagina = antes
+    ? db.prepare(SELECT + ' AND (enviada < ? OR (enviada = ? AND id > ?)) ORDER BY enviada DESC, id ASC LIMIT ?')
+      .bind(tipo, entidadId, antes.enviada, antes.enviada, antes.id, n + 1)
+    : db.prepare(SELECT + ' ORDER BY enviada DESC, id ASC LIMIT ?').bind(tipo, entidadId, n + 1);
+  const { results } = await pagina.all();
+  const filas = (results || []).slice(0, n);
+  const total = Number((conteo && conteo.total) || 0);
+  const up = Number((conteo && conteo.up) || 0);
+  return {
+    up, down: total - up, total,
+    lista: filas.map(deFila),
+    siguiente: (results || []).length > n ? cursorDe(filas[filas.length - 1]) : null,
+  };
 }
 
 // ── Migración / reparación ─────────────────────────────────────────────
