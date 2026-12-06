@@ -6,16 +6,16 @@
 // Tabla `resenas`: una fila por reseña APROBADA (#529). Plan completo en
 // «Documentos de Proyecto/2026-12-06-resenas-tabla-d1-plan.md».
 //
-// FASE 2 (hoy): la tabla es lo que leen las fichas (GET /api/resenas, paginado por
-// cursor). moderar.js escribe en ella y, si falla, responde 503 sin dar la acción por
-// hecha. El dominio `reviews` se sigue escribiendo hasta la fase 3, como respaldo del
-// cliente si la API no responde. `sqlSincronizar` repara un desfase y fue la migración.
+// Desde la fase 3 la tabla es la ÚNICA copia de las reseñas publicadas: las fichas la
+// leen paginada (GET /api/resenas), el panel entera (GET /api/admin/resenas) y moderar.js
+// es lo único que escribe en ella. El dominio `reviews` de `state` ya no existe: dejó de
+// viajar en cada GET /api/state.
 //
 // Sin correo: la reseña llega aquí ya sin `email` ni `status` (los quita moderar).
 
 const COLUMNAS = ['id', 'tipo', 'entidad_id', 'entidad_nombre', 'recomienda', 'texto', 'autor', 'enviada', 'aprobada'];
 
-// Reseña publicada (forma del dominio `reviews`) → fila de la tabla.
+// Reseña publicada (la forma que usa el cliente) → fila de la tabla.
 export function aFila(r) {
   return {
     id: String(r.id), tipo: String(r.tipo), entidad_id: Number(r.entidadId),
@@ -25,7 +25,7 @@ export function aFila(r) {
   };
 }
 
-// Fila → reseña publicada, con las mismas claves y el mismo orden que el dominio.
+// Fila → reseña publicada, con las mismas claves y el mismo orden que tenía el dominio `reviews`.
 export function deFila(f) {
   return {
     tipo: f.tipo, entidadId: Number(f.entidad_id), recomienda: f.recomienda === 1,
@@ -41,6 +41,11 @@ const INSERTAR = `INSERT OR IGNORE INTO resenas (${COLUMNAS.join(', ')}) VALUES 
 export async function guardarAprobada(db, resena) {
   const f = aFila(resena);
   await db.prepare(INSERTAR).bind(...COLUMNAS.map((c) => f[c])).run();
+}
+
+// ¿Ya está publicada? Lo usa moderar para dar por terminado un reintento.
+export async function existeResena(db, id) {
+  return !!(await db.prepare('SELECT 1 AS hay FROM resenas WHERE id = ?').bind(id).first());
 }
 
 // Devuelve cuántas filas borró (0 si ya no estaba).
@@ -86,44 +91,14 @@ export async function paginaResenas(db, { tipo, entidadId, n = RESENAS_POR_PAGIN
   };
 }
 
-// ── Migración / reparación ─────────────────────────────────────────────
-// SQL que deja la tabla idéntica a `publicadas` (el dominio `reviews`): borra las filas
-// cuyo id ya no está y vuelve a escribir todas. Idempotente. Para D1 remoto se aplica con
-// `wrangler d1 execute --remote --file=` (lo genera scripts/migrar-resenas.mjs).
-// Los textos van como literales SQL: comilla simple doblada; nada más se escapa en SQLite.
-const lit = (v) => (typeof v === 'number' ? String(v) : "'" + String(v).replace(/'/g, "''") + "'");
+// ── Lista completa para el panel ─────────────────────────────────────
+// Todas las publicadas, la última aprobada primero. Con tope: el panel modera a mano y no
+// necesita más; si algún día se acerca, toca paginar también aquí.
+export const RESENAS_MAX_ADMIN = 2000;
 
-// Ids que el dominio trae más de una vez. Pasó en producción: el 29-oct-2026 una reseña
-// se aprobó dos veces (antes de que moderar comprobara el id) y la ficha la contaba doble.
-export function duplicados(publicadas) {
-  const vistos = new Set();
-  const repetidos = new Set();
-  for (const r of publicadas || []) {
-    if (vistos.has(r.id)) repetidos.add(r.id);
-    vistos.add(r.id);
-  }
-  return [...repetidos];
-}
-
-export function sqlSincronizar(publicadas) {
-  const vistos = new Set();
-  const lista = [];
-  for (const r of Array.isArray(publicadas) ? publicadas : []) {
-    if (!r || !r.id) throw new Error('reseña sin id: no se puede sincronizar');
-    if ('email' in r) throw new Error(`la reseña ${r.id} trae correo: no se publica`);
-    // Un id repetido se guarda una sola vez: la primera copia, que es la que el dominio
-    // muestra primero (el más reciente va delante).
-    if (vistos.has(r.id)) continue;
-    vistos.add(r.id);
-    lista.push(r);
-  }
-  const ids = lista.map((r) => lit(String(r.id)));
-  const lineas = [ids.length
-    ? `DELETE FROM resenas WHERE id NOT IN (${ids.join(', ')});`
-    : 'DELETE FROM resenas;'];
-  for (const r of lista) {
-    const f = aFila(r);
-    lineas.push(`INSERT OR REPLACE INTO resenas (${COLUMNAS.join(', ')}) VALUES (${COLUMNAS.map((c) => lit(f[c])).join(', ')});`);
-  }
-  return lineas.join('\n') + '\n';
+export async function listarTodas(db, limite = RESENAS_MAX_ADMIN) {
+  const { results } = await db.prepare(
+    `SELECT ${COLUMNAS.join(', ')} FROM resenas ORDER BY aprobada DESC, id ASC LIMIT ?`
+  ).bind(limite).all();
+  return (results || []).map(deFila);
 }

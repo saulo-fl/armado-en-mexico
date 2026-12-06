@@ -168,23 +168,24 @@ console.log('\nPOST /api/append/issues');
   });
 }
 
-// GET /api/resenas (#529): una ficha con las reseñas de hoy y otra con 200 (volumen futuro).
+// GET /api/resenas (#529): una ficha con 2 reseñas (lo típico hoy) y otra con 200 (volumen futuro).
+// Desde la fase 3 /api/state ya no trae reseñas, así que todas son sintéticas.
 {
   const { onRequestGet: resenas } = await import('../functions/api/resenas.js');
-  const { sqlSincronizar } = await import('../functions/api/_resenas.js');
+  const { aFila } = await import('../functions/api/_resenas.js');
   const DB = sembrar(estado);
-  const hoy = [];
-  const vistos = new Set();
-  for (const r of estado.reviews || []) if (!vistos.has(r.id)) { vistos.add(r.id); hoy.push(r); }
-  const muchas = Array.from({ length: 200 }, (_, i) => ({
-    tipo: 'arma', entidadId: 999999, recomienda: i % 4 !== 0, texto: 'r'.repeat(1200), autor: 'Autor ' + i,
-    entidadNombre: 'Ficha de prueba', id: 'r_b' + i, submittedAt: new Date(Date.UTC(2026, 0, 1) + i * 6e4).toISOString(), approvedAt: '2026-12-01T00:00:00.000Z',
-  }));
-  DB.sqlite.exec(sqlSincronizar(hoy.concat(muchas)));
-  const con = hoy[0] || { tipo: 'arma', entidadId: 1 };
-  console.log(`\nGET /api/resenas (${hoy.length} reseñas reales + 200 en una ficha)`);
+  const resena = (entidadId, i) => ({
+    tipo: 'arma', entidadId, recomienda: i % 4 !== 0, texto: 'r'.repeat(1200), autor: 'Autor ' + i,
+    entidadNombre: 'Ficha de prueba', id: 'r_' + entidadId + '_' + i,
+    submittedAt: new Date(Date.UTC(2026, 0, 1) + i * 6e4).toISOString(), approvedAt: '2026-12-01T00:00:00.000Z',
+  });
+  const ins = DB.sqlite.prepare('INSERT INTO resenas (id, tipo, entidad_id, entidad_nombre, recomienda, texto, autor, enviada, aprobada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  const todas = [resena(10, 0), resena(10, 1)].concat(Array.from({ length: 200 }, (_, i) => resena(999999, i)));
+  for (const r of todas) { const f = aFila(r); ins.run(f.id, f.tipo, f.entidad_id, f.entidad_nombre, f.recomienda, f.texto, f.autor, f.enviada, f.aprobada); }
+  const con = { tipo: 'arma', entidadId: 10 };
+  console.log('\nGET /api/resenas (una ficha con 2 reseñas y otra con 200)');
   const pedir = (qs) => resenas({ request: new Request('https://armado.mx/api/resenas?' + qs), env: { DB } });
-  await cpu('ficha real, primera página', async () => {
+  await cpu('ficha con 2, primera página', async () => {
     const r = await pedir(`tipo=${con.tipo}&id=${con.entidadId}`);
     if (!r.ok) throw new Error('resenas respondió ' + r.status);
     await r.text();

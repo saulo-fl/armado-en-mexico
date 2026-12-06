@@ -11,26 +11,26 @@
 // 'visits' es el blob histórico de marcas de tiempo: desde nov-2026 las visitas viven en la
 // tabla `visitas_dia` (ver _visitas.js) y el blob ya no viaja en ningún snapshot (state.js).
 // 'masVisitadas' es el ranking que el servidor recalcula una vez al día a partir de esa tabla.
+// 'reviews' (las reseñas aprobadas) salió el 6-dic-2026: viven en la tabla `resenas`
+// (ver _resenas.js, #529) y ya no viajan en cada GET /api/state.
 export const ALL_DOMAINS = [
   'armas', 'pages', 'promos', 'favorites', 'appConfig', 'manuales',
   'priceHist', 'rejected', 'visits', 'masVisitadas',
-  'reviews', 'reviewsQueue', 'reports',
+  'reviewsQueue', 'reports',
 ];
 
 // Dominios con escritura PÚBLICA por "append" (el servidor hace el merge atómico;
 // 'visits' no hace merge: suma un contador en `visitas_dia`, ver _visitas.js).
-// 'reviews' NO está: las reseñas aprobadas solo las escribe el admin al moderar.
-// Si estuviera aquí, cualquiera publicaría texto sin pasar por la cola.
+// Las reseñas aprobadas NO están: solo las escribe el admin al moderar (tabla `resenas`).
+// Si se pudieran escribir por aquí, cualquiera publicaría texto sin pasar por la cola.
 // 'suggestions' y 'pending' (Sugerir cambios / Proponer arma) salieron el
 // 13-sep-2026: el catálogo sale de los inventarios oficiales, no de envíos.
 export const APPEND_DOMAINS = ['visits', 'reviewsQueue', 'reports'];
 
 // Una reseña sin cuerpo no puede influir en el agregado: el texto es lo que el
-// moderador juzga. El máximo es MUY inferior a los 5000 del saneador genérico
-// porque el dominio 'reviews' viaja entero en cada GET /api/state, en cada carga
-// de página, a todos los visitantes.
-// ponytail: agregado en cliente sobre el blob completo. Si esto crece, la salida
-// es una tabla fila-por-reseña con COUNT, no subir el tope.
+// moderador juzga. El tope de 1200 nació porque todas las reseñas viajaban en cada
+// GET /api/state; desde #529 viven en su tabla y se piden de 5 en 5, y el tope se
+// quedó por decisión editorial (6-dic-2026), no técnica.
 export const RESENA_MIN = 100;
 export const RESENA_MAX = 1200;
 export const REPORT_MIN = 20;
@@ -150,7 +150,7 @@ export async function writeDomainIf(db, domain, value, prevUpdatedAt) {
 // ranking que calcula el propio servidor. El PUT de admin los rechaza: reemplazarlos con
 // la copia del navegador borra lo que llegó después de abrir el panel. Solo cambian por
 // /api/append, /api/admin/moderar y el mantenimiento diario de _visitas.js.
-export const DOMINIOS_MODERADOS = ['reviews', 'reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas'];
+export const DOMINIOS_MODERADOS = ['reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas'];
 
 // Con 8 intentos y espera aleatoria creciente, una ráfaga de 20 envíos en el
 // mismo instante entra entera en la prueba (functions-append.test.mjs).

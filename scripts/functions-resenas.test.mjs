@@ -1,17 +1,17 @@
 // Armado en México — Copyright (C) 2026 Saulo Flores León
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Prueba de la tabla `resenas` (#529). Fase 1: moderar escribe cada aprobación y cada
-// retiro en la tabla y `sqlSincronizar` la deja idéntica al dominio `reviews` (la
-// migración). Fase 2: la tabla es lo que leen las fichas (GET /api/resenas, paginado),
-// así que moderar ya no puede seguir si la tabla falla.
+// Prueba de la tabla `resenas` (#529). Es la única copia de las reseñas publicadas: moderar
+// escribe en ella, las fichas la leen paginada (GET /api/resenas) y el panel entera
+// (GET /api/admin/resenas). El dominio `reviews` de `state` ya no existe (fase 3).
 // Corre sobre SQLite real (d1-sqlite.mjs), con el esquema de scripts/sql/schema.sql.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/admin/moderar.js';
 import { onRequestGet as listar } from '../functions/api/resenas.js';
-import { aFila, deFila, sqlSincronizar, duplicados } from '../functions/api/_resenas.js';
+import { onRequestGet as listarAdmin } from '../functions/api/admin/resenas.js';
+import { aFila, deFila, guardarAprobada } from '../functions/api/_resenas.js';
 import { d1Sqlite } from './d1-sqlite.mjs';
 
 const TS = '2026-10-28T00:00:00.000Z';
@@ -23,6 +23,7 @@ const moderar = (DB, body) => onRequestPost({
 });
 const filas = (DB) => DB.sqlite.prepare('SELECT * FROM resenas ORDER BY id').all().map((f) => ({ ...f }));
 const dominio = (DB, d) => JSON.parse(DB.sqlite.prepare('SELECT data FROM state WHERE domain = ?').get(d).data);
+const hayDominio = (DB, d) => !!DB.sqlite.prepare('SELECT 1 FROM state WHERE domain = ?').get(d);
 
 const pendiente = (id, extra = {}) => ({
   id, tipo: 'arma', entidadId: 47, entidadNombre: 'Glock 19', recomienda: true,
@@ -46,8 +47,8 @@ test('aprobar refleja la reseña en la tabla, sin correo ni estado', async () =>
   assert.equal(f.enviada, TS);
   assert.ok(Number.isFinite(Date.parse(f.aprobada)));
   assert.ok(!Object.values(f).includes('ana@correo.mx'), 'el correo nunca llega a la tabla');
-  // La fila y el dominio dicen lo mismo.
-  assert.deepEqual(deFila(f), dominio(DB, 'reviews')[0]);
+  assert.equal(deFila(f).texto, pendiente('r1').texto);
+  assert.ok(!hayDominio(DB, 'reviews'), 'el dominio `reviews` ya no se escribe');
 });
 
 test('aprobar dos veces no duplica la fila', async () => {
@@ -91,7 +92,6 @@ test('si la tabla falla, aprobar responde 503 y la reseña sigue en la cola', as
   DB.sqlite.exec('ALTER TABLE resenas_fuera RENAME TO resenas');
   assert.equal((await moderar(DB, { accion: 'aprobar', id: 'r1' })).status, 200);
   assert.deepEqual(filas(DB).map((f) => f.id), ['r1']);
-  assert.deepEqual(dominio(DB, 'reviews').map((x) => x.id), ['r1']);
   assert.deepEqual(dominio(DB, 'reviewsQueue'), []);
 });
 
@@ -107,14 +107,12 @@ test('si la tabla falla, retirar responde 503', async () => {
   assert.equal(res.status, 503);
 });
 
-test('retirar una reseña que solo está en la tabla la borra', async () => {
-  // Caso de la reseña duplicada de producción: el dominio y la tabla pueden discrepar.
+test('retirar dos veces: la segunda responde 404', async () => {
   const DB = d1Sqlite();
-  DB.sqlite.exec(sqlSincronizar([PUBLICADAS[0]]));
-  DB.sembrar('reviews', []);
+  await guardarAprobada(DB, PUBLICADAS[0]);
   assert.equal((await moderar(DB, { accion: 'retirar', id: 'r_1' })).status, 200);
   assert.equal(filas(DB).length, 0);
-  assert.equal((await moderar(DB, { accion: 'retirar', id: 'r_1' })).status, 404, 'ya no está en ningún lado');
+  assert.equal((await moderar(DB, { accion: 'retirar', id: 'r_1' })).status, 404, 'ya no está');
 });
 
 test('aFila y deFila son inversas', () => {
@@ -132,39 +130,50 @@ const PUBLICADAS = [
   { tipo: 'accesorio', entidadId: 5, recomienda: true, texto: 'Ñandú, acentos áéíóú y emoji 👍🏽 ' + 'c'.repeat(90), autor: '', entidadNombre: '', id: 'r_3', submittedAt: '2026-10-29T03:59:10.011Z', approvedAt: '2026-10-29T04:00:00.000Z' },
 ];
 
-test('sqlSincronizar deja la tabla idéntica al dominio, texto byte a byte', () => {
+test('el texto difícil (comillas, inyección, emoji) sale igual que entró', async () => {
   const DB = d1Sqlite();
-  DB.sqlite.exec(sqlSincronizar(PUBLICADAS));
-  assert.deepEqual(filas(DB).map(deFila), PUBLICADAS.slice().sort((a, b) => a.id.localeCompare(b.id)));
+  for (const r of PUBLICADAS) await guardarAprobada(DB, r);
+  const j = await (await admin(DB)).json();
+  assert.deepEqual(j.lista.slice().sort((a, b) => a.id.localeCompare(b.id)), PUBLICADAS);
 });
 
-test('sqlSincronizar es idempotente y quita lo que ya no está publicado', () => {
-  const DB = d1Sqlite();
-  DB.sqlite.exec(sqlSincronizar(PUBLICADAS));
-  DB.sqlite.exec(sqlSincronizar(PUBLICADAS));
-  assert.equal(filas(DB).length, 3);
-  // r_2 se retiró del dominio mientras tanto: la siguiente sincronización la borra.
-  DB.sqlite.exec(sqlSincronizar([PUBLICADAS[0], PUBLICADAS[2]]));
-  assert.deepEqual(filas(DB).map((f) => f.id), ['r_1', 'r_3']);
-  // Un dominio vacío deja la tabla vacía.
-  DB.sqlite.exec(sqlSincronizar([]));
-  assert.equal(filas(DB).length, 0);
+// ── GET /api/admin/resenas (fase 3) ───────────────────────────────────
+const admin = (DB, env = { ALLOW_INSECURE_ADMIN: '1' }) => listarAdmin({
+  request: new Request('http://localhost/api/admin/resenas'), env: { DB, ...env },
 });
 
-test('sqlSincronizar guarda una sola vez un id repetido: la primera copia', () => {
-  // Caso real de producción (29-oct-2026): la misma reseña aprobada dos veces.
-  const segunda = { ...PUBLICADAS[0], approvedAt: '2026-12-04T20:34:48.000Z' };
-  const conDoble = [segunda, PUBLICADAS[0], PUBLICADAS[1]];
-  assert.deepEqual(duplicados(conDoble), ['r_1']);
-  assert.deepEqual(duplicados(PUBLICADAS), []);
+test('GET /api/admin/resenas da todas, la última aprobada primero, sin correo', async () => {
   const DB = d1Sqlite();
-  DB.sqlite.exec(sqlSincronizar(conDoble));
-  assert.deepEqual(filas(DB).map((f) => [f.id, f.aprobada]), [['r_1', segunda.approvedAt], ['r_2', PUBLICADAS[1].approvedAt]]);
+  for (const r of PUBLICADAS) await guardarAprobada(DB, r);
+  const res = await admin(DB);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  const j = await res.json();
+  assert.equal(j.total, 3);
+  assert.deepEqual(j.lista.map((r) => r.id), ['r_1', 'r_2', 'r_3']);
+  assert.ok(j.lista.every((r) => !('email' in r)));
 });
 
-test('sqlSincronizar rechaza una reseña sin id o con correo', () => {
-  assert.throws(() => sqlSincronizar([{ ...PUBLICADAS[0], id: '' }]), /sin id/);
-  assert.throws(() => sqlSincronizar([{ ...PUBLICADAS[0], email: 'a@b.mx' }]), /correo/);
+test('GET /api/admin/resenas sin sesión de Access responde 401 y no toca D1', async () => {
+  let llamadas = 0;
+  const DB = { prepare() { llamadas++; throw new Error('D1 no debe tocarse'); } };
+  const res = await listarAdmin({
+    request: new Request('https://armado.mx/api/admin/resenas'),
+    env: { DB, CF_ACCESS_TEAM_DOMAIN: 'x.cloudflareaccess.com', CF_ACCESS_AUD: 'aud' },
+  });
+  assert.equal(res.status, 401);
+  assert.equal(llamadas, 0);
+});
+
+test('GET /api/admin/resenas sin la tabla responde 503 sin_tabla', async () => {
+  const DB = d1Sqlite();
+  DB.sqlite.exec('DROP TABLE resenas');
+  const original = console.error;
+  console.error = () => {};
+  let res;
+  try { res = await admin(DB); } finally { console.error = original; }
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'sin_tabla');
 });
 
 test('resenas.sql y schema.sql definen la misma tabla', () => {
@@ -205,7 +214,7 @@ test('GET /api/resenas da 5 por página, de la más reciente a la más antigua, 
   assert.equal(j.up, lista.filter((r) => r.recomienda).length);
   assert.equal(j.down, 12 - j.up);
   assert.deepEqual(j.lista.map((r) => r.id), ['r_11', 'r_10', 'r_09', 'r_08', 'r_07']);
-  assert.deepEqual(j.lista[0], lista[11], 'misma forma que el dominio reviews');
+  assert.deepEqual(j.lista[0], lista[11], 'misma forma que la reseña que se guardó');
   assert.equal(typeof j.siguiente, 'string');
 });
 

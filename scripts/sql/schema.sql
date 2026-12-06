@@ -13,7 +13,7 @@
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS state (
-  domain     TEXT PRIMARY KEY,   -- 'pages' | 'promos' | 'armas' | 'reviews' | ...
+  domain     TEXT PRIMARY KEY,   -- 'pages' | 'promos' | 'armas' | 'reviewsQueue' | ... (las reseñas aprobadas: tabla resenas)
   data       TEXT NOT NULL,      -- JSON serializado del dominio (mismo shape que localStorage)
   updated_at TEXT NOT NULL       -- ISO timestamp del último cambio
 );
@@ -54,8 +54,8 @@ CREATE TABLE IF NOT EXISTS reportes_web (
 );
 CREATE INDEX IF NOT EXISTS reportes_web_estado ON reportes_web (estado, creado);
 
--- Reseñas APROBADAS, una fila por reseña (#529, dic-2026). Hasta la fase 3 el dominio
--- `reviews` de `state` sigue siendo la fuente y esta tabla es su espejo (functions/api/_resenas.js).
+-- Reseñas APROBADAS, una fila por reseña (#529, dic-2026). Desde la fase 3 es la única copia:
+-- el dominio `reviews` de `state` ya no existe (functions/api/_resenas.js).
 -- Sin correo: se retira al aprobar. Tabla sola en scripts/sql/resenas.sql.
 -- Plan: Documentos de Proyecto/2026-12-06-resenas-tabla-d1-plan.md.
 CREATE TABLE IF NOT EXISTS resenas (

@@ -1020,7 +1020,7 @@ window.AdminApp = AdminApp;
 
 // ════════════════════════════════════════════════════════════════
 // RESEÑAS — moderación previa. NADA se publica sin pasar por aquí.
-// Aprobar mueve la reseña al dominio público `reviews` RETIRANDO el correo;
+// Aprobar mueve la reseña a la tabla pública `resenas` RETIRANDO el correo;
 // rechazar la archiva en `rejected` con su motivo — no se borra, para poder
 // revisar una apelación después. Todo lo hace el servidor (POST /admin/moderar,
 // vía Store.moderar): el panel solo manda {accion, id}, nunca la lista entera.
@@ -1031,10 +1031,18 @@ const avisarModeracion = (res) => {
 
 function ReviewsTab() {
   const [cola, setCola] = useState(window.Store.getReviewQueue());
-  const [publicadas, setPublicadas] = useState(window.Store.getReviews());
+  // Las publicadas viven en la tabla `resenas` (#529): se piden a /api/admin/resenas.
+  // null = aún no llegan; { error } = no se pudieron leer.
+  const [publicadas, setPublicadas] = useState(null);
   const [verPub, setVerPub] = useState(false);
-  const refresh = () => { setCola(window.Store.getReviewQueue()); setPublicadas(window.Store.getReviews()); };
-  useEffect(() => window.Store.onChange(refresh), []);
+  const cargarPublicadas = async () => {
+    const res = await window.Store.resenasPublicadas();
+    setPublicadas(res.ok ? res.lista : { error: res.error });
+  };
+  const refresh = () => { setCola(window.Store.getReviewQueue()); cargarPublicadas(); };
+  useEffect(() => window.Store.onChange(() => setCola(window.Store.getReviewQueue())), []);
+  useEffect(() => { cargarPublicadas(); }, []);
+  const lista = Array.isArray(publicadas) ? publicadas : [];
 
   const aprobar = async (r) => {
     if (!confirm(`¿Publicar la reseña de ${r.autor || 'anónimo'}?`)) return;
@@ -1095,7 +1103,7 @@ function ReviewsTab() {
     <div>
       <SectionHead title="Reseñas por revisar" sub={`${cola.length} esperando · nada se publica sin aprobarse aquí`} action={
         <button onClick={() => setVerPub((v) => !v)} style={btnGhost}>
-          {verPub ? '▼ Ocultar publicadas' : `▶ Ver publicadas (${publicadas.length})`}
+          {verPub ? '▼ Ocultar publicadas' : `▶ Ver publicadas (${Array.isArray(publicadas) ? lista.length : '…'})`}
         </button>
       }/>
       <p style={txtMuted}>
@@ -1115,10 +1123,17 @@ function ReviewsTab() {
 
       {verPub &&
         <div style={{ marginTop: 22 }}>
-          <SectionHead title="Publicadas" sub={`${publicadas.length} visibles en las fichas`} />
-          {publicadas.length === 0
+          <SectionHead title="Publicadas" sub={`${lista.length} visibles en las fichas`} />
+          {publicadas === null
+            ? <p style={txtMuted}>Cargando…</p>
+            : !Array.isArray(publicadas)
+            ? <p style={txtMuted}>
+                No se pudieron leer las publicadas ({publicadas.error}).{' '}
+                <button onClick={cargarPublicadas} style={btnGhost}>Reintentar</button>
+              </p>
+            : lista.length === 0
             ? <p style={txtMuted}>Todavía no hay ninguna publicada.</p>
-            : publicadas.map((r) =>
+            : lista.map((r) =>
                 <Ficha key={r.id} r={r} acciones={
                   <button onClick={() => retirar(r)} style={btnDanger}>Retirar</button>
                 } />)}
