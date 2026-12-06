@@ -72,7 +72,7 @@ export function huella(texto) {
 export function analizarHtml(html) {
   const huellas = [];
   const externos = [];
-  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attrs = m[1] || '';
     const src = /\ssrc\s*=\s*["']([^"']+)["']/i.exec(attrs);
     if (src) {
