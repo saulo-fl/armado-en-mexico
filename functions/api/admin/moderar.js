@@ -16,6 +16,7 @@
 // SEGURIDAD: igual que /api/admin/state: bajo /api/admin/* (Access) y con
 // requireAdmin como defensa en profundidad.
 import { json, MAX_BODY, requireAdmin, readDomainVersion, actualizarDominio } from '../_lib.js';
+import { reflejarAprobada, reflejarRetirada } from '../_resenas.js';
 
 const ACCIONES = ['aprobar', 'rechazar', 'retirar', 'resolver'];
 
@@ -60,6 +61,8 @@ export async function onRequestPost({ request, env }) {
     const dominio = accion === 'retirar' ? 'reviews' : 'reports';
     const res = await actualizarDominio(db, dominio, quitar(id), []);
     if (res === 'ocupado') return ocupado();
+    // Espejo en la tabla `resenas` (#529, fase 1): no bloquea si falla.
+    if (res === 'ok' && accion === 'retirar') await reflejarRetirada(db, id);
     return res === 'ok' ? ok() : noEncontrada();
   }
 
@@ -82,6 +85,9 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (await actualizarDominio(db, destino, anadir(item), []) === 'ocupado') return ocupado();
+  // Espejo en la tabla `resenas` (#529, fase 1): después del dominio, que es la fuente,
+  // y sin bloquear si falla (scripts/migrar-resenas.mjs repara cualquier desfase).
+  if (accion === 'aprobar') await reflejarAprobada(db, item);
   if (await actualizarDominio(db, 'reviewsQueue', quitar(id), []) === 'ocupado') return ocupado();
   return ok();
 }
