@@ -1,9 +1,10 @@
 // Armado en México — Copyright (C) 2026 Saulo Flores León
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Store.getOpiniones / cargarOpiniones (#529, fase 2): la ficha pide sus reseñas a
-// GET /api/resenas, de 5 en 5. Mientras llega la respuesta, o si la API falla, usa el
-// dominio `reviews` del snapshot (respaldo hasta la fase 3), sin contar dos veces un id.
+// Store.getOpiniones / cargarOpiniones (#529): la ficha pide sus reseñas a GET /api/resenas,
+// de 5 en 5. Es la única fuente desde la fase 3: mientras llega la primera página no hay
+// conteo (`cargada: false`) y si falla se marca el error para que la ficha deje reintentar.
+// También Store.resenasPublicadas (el panel) y que moderar olvide lo ya leído.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -19,8 +20,8 @@ const resena = (id, extra = {}) => ({
 });
 
 // `responder(url)` decide la respuesta de cada GET /api/resenas.
-function cargarStore(responder, { reviews = [], protocolo = 'https:' } = {}) {
-  const mapa = new Map([['amx_reviews_v1', JSON.stringify(reviews)]]);
+function cargarStore(responder, { protocolo = 'https:' } = {}) {
+  const mapa = new Map();
   const localStorage = {
     getItem: (k) => (mapa.has(k) ? mapa.get(k) : null),
     setItem: (k, v) => mapa.set(k, String(v)),
@@ -29,6 +30,7 @@ function cargarStore(responder, { reviews = [], protocolo = 'https:' } = {}) {
   const pedidos = [];
   const fetch = async (url) => {
     if (String(url).endsWith('/state')) return { ok: true, status: 200, json: async () => ({}), headers: { get: () => null } };
+    if (String(url).endsWith('/admin/moderar')) return { ok: true, status: 200, json: async () => ({ ok: true }) };
     pedidos.push(String(url));
     return responder(String(url), pedidos.length);
   };
@@ -46,28 +48,22 @@ function cargarStore(responder, { reviews = [], protocolo = 'https:' } = {}) {
 const ok = (cuerpo) => ({ ok: true, status: 200, json: async () => cuerpo });
 const plano = (x) => JSON.parse(JSON.stringify(x));
 
-test('sin cargar todavía, usa el snapshot y cuenta una sola vez un id repetido', () => {
-  // El caso real de producción: la misma reseña aprobada dos veces el 29-oct-2026.
-  const { Store } = cargarStore(() => ok({}), { reviews: [resena('r_1'), resena('r_1', { approvedAt: 'x' }), resena('r_2', { recomienda: false })] });
-  const op = plano(Store.getOpiniones('arma', 134));
-  assert.equal(op.total, 2);
-  assert.equal(op.up, 1);
-  assert.equal(op.down, 1);
-  assert.deepEqual(op.lista.map((r) => r.id).sort(), ['r_1', 'r_2']);
-  assert.equal(op.siguiente, null);
-  assert.equal(op.remota, false);
+test('sin cargar todavía no hay conteo ni lista', () => {
+  const { Store } = cargarStore(() => ok({}));
+  assert.deepEqual(plano(Store.getOpiniones('arma', 134)),
+    { up: 0, down: 0, total: 0, lista: [], siguiente: null, cargada: false, error: false, cargando: false });
 });
 
 test('cargarOpiniones pide la primera página y la ficha pasa a usarla', async () => {
   const pagina = { up: 4, down: 2, total: 6, lista: [resena('r_6'), resena('r_5')], siguiente: 'c1' };
-  const { Store, pedidos } = cargarStore(() => ok(pagina), { reviews: [resena('r_1')] });
+  const { Store, pedidos } = cargarStore(() => ok(pagina));
   let avisos = 0;
   Store.onChange(() => avisos++);
   await Store.cargarOpiniones('arma', 134);
   assert.deepEqual(pedidos, ['https://armado.mx/api/resenas?tipo=arma&id=134&n=5']);
   const op = plano(Store.getOpiniones('arma', 134));
-  assert.deepEqual({ up: op.up, down: op.down, total: op.total, siguiente: op.siguiente, remota: op.remota },
-    { up: 4, down: 2, total: 6, siguiente: 'c1', remota: true });
+  assert.deepEqual({ up: op.up, down: op.down, total: op.total, siguiente: op.siguiente, cargada: op.cargada },
+    { up: 4, down: 2, total: 6, siguiente: 'c1', cargada: true });
   assert.deepEqual(op.lista.map((r) => r.id), ['r_6', 'r_5']);
   assert.ok(avisos >= 1, 'avisa para que la ficha se vuelva a pintar');
   // Ya cargada: otra llamada sin «más» no vuelve a pedir.
@@ -103,18 +99,25 @@ test('dos llamadas simultáneas hacen una sola petición', async () => {
   assert.equal(pedidos.length, 1);
 });
 
-test('si la API falla, la ficha sigue con el snapshot y marca el error', async () => {
-  for (const responder of [
+test('si la primera página falla, marca el error y el reintento la carga', async () => {
+  for (const fallo of [
     () => ({ ok: false, status: 503, json: async () => ({ error: 'sin_tabla' }) }),
     () => { throw new Error('sin red'); },
     () => ok({ lista: 'no es una lista' }),
   ]) {
-    const { Store } = cargarStore(responder, { reviews: [resena('r_1')] });
+    let n = 0;
+    const { Store, pedidos } = cargarStore(() => (++n === 1 ? fallo() : ok({ up: 1, down: 0, total: 1, lista: [resena('r_1')], siguiente: null })));
     await Store.cargarOpiniones('arma', 134);
-    const op = plano(Store.getOpiniones('arma', 134));
-    assert.equal(op.remota, false);
-    assert.equal(op.total, 1);
+    let op = plano(Store.getOpiniones('arma', 134));
+    assert.equal(op.cargada, false);
+    assert.equal(op.total, 0);
     assert.equal(op.error, true);
+    await Store.cargarOpiniones('arma', 134);
+    op = plano(Store.getOpiniones('arma', 134));
+    assert.equal(op.cargada, true);
+    assert.equal(op.total, 1);
+    assert.equal(op.error, false);
+    assert.equal(pedidos.length, 2);
   }
 });
 
@@ -126,7 +129,7 @@ test('si falla «ver más», conserva lo ya cargado y deja reintentar', async ()
   await Store.cargarOpiniones('arma', 134);
   await Store.cargarOpiniones('arma', 134, true);
   let op = plano(Store.getOpiniones('arma', 134));
-  assert.equal(op.remota, true);
+  assert.equal(op.cargada, true);
   assert.equal(op.lista.length, 1);
   assert.equal(op.siguiente, 'c');
   assert.equal(op.error, true);
@@ -138,10 +141,34 @@ test('si falla «ver más», conserva lo ya cargado y deja reintentar', async ()
 });
 
 test('sin backend (file://) no pide nada', async () => {
-  const { Store, pedidos } = cargarStore(() => ok({}), { protocolo: 'file:', reviews: [resena('r_1')] });
+  const { Store, pedidos } = cargarStore(() => ok({}), { protocolo: 'file:' });
   await Store.cargarOpiniones('arma', 134);
   assert.equal(pedidos.length, 0);
+  assert.equal(Store.getOpiniones('arma', 134).total, 0);
+  assert.equal((await Store.resenasPublicadas()).error, 'sin_backend');
+});
+
+test('resenasPublicadas lee /api/admin/resenas y avisa del error', async () => {
+  let { Store, pedidos } = cargarStore(() => ok({ lista: [resena('r_1')], total: 1 }));
+  assert.deepEqual(plano(await Store.resenasPublicadas()), { ok: true, lista: [resena('r_1')] });
+  assert.deepEqual(pedidos, ['https://armado.mx/api/admin/resenas']);
+  ({ Store } = cargarStore(() => ({ ok: false, status: 401, json: async () => ({ error: 'no_autenticado' }) })));
+  assert.deepEqual(plano(await Store.resenasPublicadas()), { ok: false, status: 401, error: 'no_autenticado' });
+  ({ Store } = cargarStore(() => { throw new Error('sin red'); }));
+  assert.equal((await Store.resenasPublicadas()).error, 'sin_conexion_o_sesion');
+});
+
+test('moderar olvida las reseñas ya leídas de las fichas', async () => {
+  let total = 1;
+  const { Store, pedidos } = cargarStore(() => ok({ up: total, down: 0, total, lista: [], siguiente: null }));
+  await Store.cargarOpiniones('arma', 134);
   assert.equal(Store.getOpiniones('arma', 134).total, 1);
+  total = 2;
+  assert.equal((await Store.moderar('aprobar', 'r_9')).ok, true);
+  assert.equal(Store.getOpiniones('arma', 134).cargada, false);
+  await Store.cargarOpiniones('arma', 134);
+  assert.equal(Store.getOpiniones('arma', 134).total, 2);
+  assert.equal(pedidos.length, 2, 'la ficha se vuelve a pedir tras moderar');
 });
 
 test('una ficha no ve las reseñas de otra', async () => {

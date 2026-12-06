@@ -50,7 +50,7 @@ se migró con `scripts/migrar-visitas.mjs` y quedó renombrado como `visits_resp
 - **Escritura admin** (`PUT /api/admin/state/:domain`): reemplaza el blob del dominio.
   La usa el panel para editar páginas/promos/catálogo/favoritos/branding/inventarios.
   **Los dominios que escribe el servidor** (el público por `/append`, la moderación por
-  `/admin/moderar`; `DOMINIOS_MODERADOS` en `_lib.js`: `reviews`,
+  `/admin/moderar`; `DOMINIOS_MODERADOS` en `_lib.js`:
   `reviewsQueue`, `rejected`, `reports`, `visits`, `masVisitadas`) **responden 409 `dominio_moderado`**: un
   reemplazo con la copia del navegador borraría lo que llegó después de abrir el panel.
 - **Moderación admin** (`POST /api/admin/moderar`, cuerpo `{accion, id, motivo?}` con `accion` =
@@ -58,6 +58,10 @@ se migró con `scripts/migrar-visitas.mjs` y quedó renombrado como `visits_resp
   único elemento con la misma escritura condicional (`actualizarDominio`, con reintentos) del
   formulario público. Primero añade al destino y luego quita del origen, así un corte a medias
   deja un duplicado, nunca una pérdida, y repetir la acción lo termina. Aprobar quita el correo.
+- **Reseñas publicadas (#529, dic-2026):** viven en la tabla `resenas` (una fila por reseña), no
+  en `state`. Las fichas las piden de 5 en 5 a `GET /api/resenas?tipo=&id=&n=&antes=` (cursor,
+  caché de 60 s) y el panel entera a `GET /api/admin/resenas`. Aprobar es `INSERT OR IGNORE` en la
+  tabla y luego quitar de la cola; retirar es `DELETE`. `/api/state` ya no lleva reseñas.
   Errores: 400 cuerpo/acción/id inválidos, 404 `no_encontrada`, 503 `ocupado_reintenta`
   (con `Retry-After`). El navegador la llama con `Store.moderar` y se re-hidrata; si falla
   (sesión de Access caducada, red) el panel avisa y no cambia su copia local.
@@ -238,8 +242,8 @@ Sin `wrangler` (solo estático, ej. `python3 -m http.server`): la app corre en m
   arrays con tope, visitas solo para ids 1–5000 (la tabla guarda 60 días), reseñas de 100 a
   1200 caracteres (`RESENA_MIN`/`RESENA_MAX`) que esperan moderación en `reviewsQueue`.
 - Concurrencia: el *append* de reseñas y denuncias hace read-modify-write por petición
-  (suficiente para este tráfico). Las visitas ya están en su tabla; si crecen las reseñas,
-  migrar `reviews`/colas a tablas fila-por-item es la evolución natural.
+  (suficiente para este tráfico). Las visitas y las reseñas publicadas ya están en su tabla;
+  si crecen las colas, pasarlas también a tablas fila-por-item es la evolución natural.
 - "Última escritura gana" en los `PUT` de admin (sin control de versiones) **para los demás
   dominios**: reseñas, denuncias y visitas ya no (ver arriba). El admin re-hidrata
   al enfocar la pestaña.

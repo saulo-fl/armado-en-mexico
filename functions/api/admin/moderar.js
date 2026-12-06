@@ -9,6 +9,9 @@
 // solo ese elemento, con la escritura condicional del formulario público
 // (actualizarDominio). Así una reseña que llegó después de abrir el panel no se pierde.
 //
+// Las reseñas aprobadas viven en la tabla `resenas` (#529); la cola, los rechazos y las
+// denuncias siguen siendo dominios de `state`.
+//
 // ORDEN: primero se AÑADE al destino y después se QUITA del origen. Un corte a
 // medias deja el elemento duplicado, nunca perdido, y repetir la acción lo termina
 // (añadir no duplica por id; quitar de algo ya quitado no escribe).
@@ -16,7 +19,7 @@
 // SEGURIDAD: igual que /api/admin/state: bajo /api/admin/* (Access) y con
 // requireAdmin como defensa en profundidad.
 import { json, MAX_BODY, requireAdmin, readDomainVersion, actualizarDominio } from '../_lib.js';
-import { guardarAprobada, borrarResena } from '../_resenas.js';
+import { guardarAprobada, borrarResena, existeResena } from '../_resenas.js';
 
 const ACCIONES = ['aprobar', 'rechazar', 'retirar', 'resolver'];
 
@@ -63,27 +66,25 @@ export async function onRequestPost({ request, env }) {
     return res === 'ok' ? ok() : noEncontrada();
   }
 
-  // Retirar: de la tabla `resenas` (lo que leen las fichas desde #529) y del dominio
-  // `reviews` (respaldo hasta la fase 3). Basta con que estuviera en uno de los dos:
-  // pueden discrepar (una reseña aprobada dos veces solo tiene una fila).
+  // Retirar: borra la fila de la tabla `resenas`.
   if (accion === 'retirar') {
     let borradas;
     try { borradas = await borrarResena(db, id); } catch (e) {
       console.error('moderar: no se pudo retirar', id, 'de la tabla resenas -', e && e.message);
       return ocupado();
     }
-    const res = await actualizarDominio(db, 'reviews', quitar(id), []);
-    if (res === 'ocupado') return ocupado();
-    return res === 'ok' || borradas > 0 ? ok() : noEncontrada();
+    return borradas > 0 ? ok() : noEncontrada();
   }
 
-  // aprobar / rechazar: de la cola al destino.
-  const destino = accion === 'aprobar' ? 'reviews' : 'rejected';
+  // aprobar / rechazar: de la cola a la tabla `resenas` o al dominio `rejected`.
   const { data: cola } = await readDomainVersion(db, 'reviewsQueue');
   const resena = Array.isArray(cola) ? cola.find((x) => x && x.id === id) : undefined;
   if (!resena) {
     // Ya salió de la cola: si está en el destino, un reintento o un doble clic previo la terminó.
-    const { data } = await readDomainVersion(db, destino);
+    if (accion === 'aprobar') {
+      try { return (await existeResena(db, id)) ? ok() : noEncontrada(); } catch (e) { return ocupado(); }
+    }
+    const { data } = await readDomainVersion(db, 'rejected');
     return tiene(data, id) ? ok() : noEncontrada();
   }
 
@@ -95,14 +96,15 @@ export async function onRequestPost({ request, env }) {
     item = { ...resena, status: 'rejected', rejectionReason: motivo, rejectedAt: new Date().toISOString() };
   }
 
-  if (await actualizarDominio(db, destino, anadir(item), []) === 'ocupado') return ocupado();
-  // La tabla `resenas` es lo que leen las fichas (#529): si no se escribe, la reseña se
-  // queda en la cola y el panel pide reintentar. Todo es idempotente.
+  // Si el destino no se escribe, la reseña se queda en la cola y el panel pide reintentar.
+  // Todo es idempotente: INSERT OR IGNORE en la tabla, `anadir` no duplica por id.
   if (accion === 'aprobar') {
     try { await guardarAprobada(db, item); } catch (e) {
       console.error('moderar: no se pudo publicar', id, 'en la tabla resenas -', e && e.message);
       return ocupado();
     }
+  } else if (await actualizarDominio(db, 'rejected', anadir(item), []) === 'ocupado') {
+    return ocupado();
   }
   if (await actualizarDominio(db, 'reviewsQueue', quitar(id), []) === 'ocupado') return ocupado();
   return ok();
