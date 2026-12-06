@@ -51,7 +51,17 @@ test('la política no abre la puerta a scripts inline ni a plugins', () => {
     assert.ok(p.includes(d), 'falta ' + d);
   }
   assert.ok(p.includes('frame-src https://www.youtube-nocookie.com'), 'los videos de las fichas');
-  assert.ok(FUENTES.script.includes('https://challenges.cloudflare.com'), 'Turnstile del reporte web');
+  assert.ok(FUENTES.script.some((o) => new URL(o).host === 'challenges.cloudflare.com'), 'Turnstile del reporte web');
+});
+
+test('analizarHtml reconoce cierres </script> con espacios, saltos o mayúsculas', () => {
+  // El navegador cierra el script en `</script >`, `</SCRIPT\n>` o `</script\t>`.
+  // Si el análisis no lo ve, junta dos scripts en uno y la huella sale mal.
+  const cierres = ['</script>', '</script >', '</SCRIPT\n>', '</script\t\t>', '</Script\r\n >'];
+  for (const c of cierres) {
+    const r = analizarHtml('<script>a()' + c + '<p>x</p><script>b()</script>');
+    assert.deepEqual(r.huellas, [huella('a()'), huella('b()')], 'cierre ' + JSON.stringify(c));
+  }
 });
 
 test('aplicarCsp escribe la política con las huellas de todas las páginas', () => {
