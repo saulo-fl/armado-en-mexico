@@ -457,8 +457,13 @@ Lo editado en el admin ya puede compartirse entre visitantes mediante un backend
   `reviewsQueue`/`reports`/`visits` con merge atómico y
   **validación** en el server) y
   `PUT /api/admin/state/:domain` (reemplazo de un dominio, **solo admin**; responde 409 en
-  `reviews`/`reviewsQueue`/`rejected`/`reports`/`visits`) y `POST /api/admin/moderar`
+  `reviewsQueue`/`rejected`/`reports`/`visits`) y `POST /api/admin/moderar`
   (aprobar/rechazar/retirar una reseña o resolver una denuncia, **de una en una**).
+- **Reseñas publicadas (#529, 6-dic-2026):** viven en la tabla `resenas` de D1, una fila por
+  reseña, y **no** viajan en `/api/state`. Las fichas las piden de 5 en 5 a
+  `GET /api/resenas?tipo=&id=&n=&antes=` (cursor) y el panel entera a `GET /api/admin/resenas`.
+  Moderar es lo único que escribe en la tabla (`functions/api/_resenas.js`). El tope de 1200
+  caracteres (`RESENA_MAX`) se quedó por decisión editorial, no técnica.
 - **D1** guarda un *document store* por dominio: una fila `state(domain, data, updated_at)`
   con el mismo JSON que `localStorage` (esquema en `scripts/sql/schema.sql`, binding `env.DB` en `wrangler.toml`).
 - `store.js` **hidrata** al arrancar (`GET /api/state`) y empuja cada cambio. El render sigue
@@ -483,7 +488,8 @@ datos a `/api/state` o trabajo por petición a una Function, corre `npm run benc
 **Limitación restante:** "última escritura gana" en los `PUT` de admin (sin versionado; ya no
 aplica a reseñas, denuncias ni visitas, que solo cambian por `/append` y `/admin/moderar`) y el
 *append* de reseñas y denuncias hace read-modify-write por petición (suficiente para este
-tráfico). Migrar `reviews`/colas a tablas fila-por-item es la evolución natural si crece.
+tráfico). Las reseñas publicadas ya están en su tabla; pasar también las colas a tablas
+fila-por-item es la evolución natural si crecen.
 
 ## RESUELTO (27-ago-2026) — «DCAM Monterrey» y por qué tardó dos días
 
@@ -564,11 +570,6 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   API de Claude dentro de la Function de `append`, o como tarea programada sobre la
   cola. **La decisión de publicar sigue siendo humana**: la IA ordena la cola, no la
   sustituye. Pedido explícito de Saulo (25-ago-2026).
-- **Reseñas a tabla fila-por-reseña.** El dominio `reviews` viaja ENTERO en cada
-  `GET /api/state`, o sea en cada carga de página de cada visitante. Por eso el tope
-  de 1200 caracteres por reseña (`RESENA_MAX` en `functions/api/_lib.js`). Si el
-  volumen crece, la salida es una tabla en D1 con paginación por entidad, no subir
-  el tope.
 
 - **Engrosar la sección «Historia» de cada arma con investigación real.** Hoy
   `arma.historia` sale del builder de `data.js` y mide 58/118/982 caracteres
@@ -596,7 +597,7 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   hoja de aprobación; lo que falta es material. El estándar acordado es **lateral
   derecha sobre lienzo 1:1**.
 
-Ya hechas (no rehacer): Turnstile en reseñas, denuncias y reporte web (#530, 30-nov-2026; `functions/api/_turnstile.js`) · precompilación de los `.jsx` con Babel CLI · React en builds de
+Ya hechas (no rehacer): reseñas en su propia tabla de D1 con «Ver más reseñas» de 5 en 5 (#529, 6-dic-2026; `functions/api/_resenas.js`) · Turnstile en reseñas, denuncias y reporte web (#530, 30-nov-2026; `functions/api/_turnstile.js`) · precompilación de los `.jsx` con Babel CLI · React en builds de
 producción · `imagenes/` a WebP · URLs legibles por tipo y modelo · prerender estático
 con `sitemap.xml` y `robots.txt` · iconos separados por tamaño de uso.
 
