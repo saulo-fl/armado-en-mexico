@@ -20,7 +20,6 @@
     priceHist:   'amx_priceHist_v2',
     promos:      'amx_promos_v2',
     favorites:   'amx_favorites_v2',
-    reviews:     'amx_reviews_v1',
     reviewsQueue:'amx_reviewsq_v1',
     reports:     'amx_reports_v1',
     appConfig:   'amx_appconfig_v2',
@@ -38,7 +37,9 @@
   try {
     // amx_admin_v2 guardaba la contraseña local del admin, retirada el
     // 19-oct-2026: se borra para que no quede en ningún navegador.
-    ['amx_armas_v1','amx_pending_v1','amx_pages_v1','amx_admin_v1','amx_rejected_v1','amx_visits_v1','amx_priceHist_v1','amx_promos_v1','amx_suggestions_v1',
+    // amx_reviews_v1 era la copia de las reseñas aprobadas que traía /api/state; desde el
+    // 6-dic-2026 (#529) se piden por ficha a /api/resenas y no se guardan.
+    ['amx_reviews_v1', 'amx_armas_v1','amx_pending_v1','amx_pages_v1','amx_admin_v1','amx_rejected_v1','amx_visits_v1','amx_priceHist_v1','amx_promos_v1','amx_suggestions_v1',
      'amx_pending_v2','amx_suggestions_v2','amx_admin_v2','amx_visits_v2']
       .forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
   } catch(e) {}
@@ -176,13 +177,13 @@
     appConfig: K.appConfig, manuales: K.manuales, priceHist: K.priceHist,
     rejected: K.rejected,
     visits: K.visits, masVisitadas: K.masVisitadas,
-    reviews: K.reviews, reviewsQueue: K.reviewsQueue, reports: K.reports,
+    reviewsQueue: K.reviewsQueue, reports: K.reports,
   };
   const SYNCABLE = Object.keys(DOMAIN_K);
   // Dominios que el servidor escribe (público por /append, admin por /admin/moderar).
   // El navegador nunca los sube ni los ignora vacíos: manda el servidor.
   // Espejo de DOMINIOS_MODERADOS en functions/api/_lib.js (lo vigila store-moderar.test.mjs).
-  const DEL_SERVIDOR = ['reviews', 'reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas'];
+  const DEL_SERVIDOR = ['reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas'];
   // Versión (ETag) del último snapshot público aplicado entero. Si /api/state responde con la
   // misma, no se vuelve a parsear ni a reescribir localStorage (~360 KB en cada carga). El
   // snapshot del admin no trae ETag: siempre se aplica y borra esta marca.
@@ -190,7 +191,7 @@
 
   // Reseñas de cada ficha leídas de GET /api/resenas (#529), por 'tipo:id':
   // { up, down, total, lista, siguiente, error, cargando }. Vive solo en memoria: la API
-  // ya responde con caché de 60 s y la ficha se pinta antes con el snapshot.
+  // ya responde con caché de 60 s. Es la única fuente: /api/state ya no trae reseñas.
   const _opiniones = {};
   const OPINIONES_POR_PAGINA = 5;
 
@@ -296,7 +297,6 @@
       if (!localStorage.getItem(K.priceHist)) write(K.priceHist, {});
       if (!localStorage.getItem(K.promos)) write(K.promos, DEFAULT_PROMOS);
       if (!localStorage.getItem(K.favorites)) write(K.favorites, []);
-      if (!localStorage.getItem(K.reviews)) write(K.reviews, []);
       if (!localStorage.getItem(K.reviewsQueue)) write(K.reviewsQueue, []);
       if (!localStorage.getItem(K.reports)) write(K.reports, []);
       if (!localStorage.getItem(K.appConfig)) write(K.appConfig, DEFAULT_APP_CONFIG);
@@ -353,33 +353,36 @@
     // SIN reseña no existe: el texto es lo que el moderador juzga y lo que da
     // derecho a contar en el agregado.
     //
-    // Dos dominios a propósito:
-    //   reviews       → aprobadas. PÚBLICO, sin correo. De aquí sale el agregado.
-    //   reviewsQueue  → pendientes. PRIVADO (ver functions/api/state.js).
-    // Un solo dominio con un flag `approved` filtrado en cliente publicaría el
+    // Dos sitios a propósito:
+    //   tabla `resenas`  → aprobadas. PÚBLICO, sin correo. De aquí sale el agregado
+    //                      (GET /api/resenas, por ficha; GET /api/admin/resenas, el panel).
+    //   reviewsQueue     → pendientes. PRIVADO (ver functions/api/state.js).
+    // Un solo sitio con un flag `approved` filtrado en cliente publicaría el
     // texto sin moderar en una URL abierta.
-    getReviews() { return read(K.reviews, []); },
-    getReviewsFor(tipo, entidadId) {
-      const id = Number(entidadId);
-      return read(K.reviews, []).filter((r) => r.tipo === tipo && Number(r.entidadId) === id);
-    },
-    // { up, down, total, lista, siguiente, remota, error, cargando } — lista de más reciente a
-    // más antigua. Desde #529 sale de GET /api/resenas, de 5 en 5 (`remota: true`). Hasta que
-    // llega, o si la API falla, sale del dominio `reviews` del snapshot (`remota: false`),
-    // contando una sola vez cada id: una reseña se aprobó dos veces el 29-oct-2026.
+    //
+    // { up, down, total, lista, siguiente, cargada, error, cargando } — lista de más reciente a
+    // más antigua, de 5 en 5. `cargada` es false hasta que llega la primera página: entonces
+    // no hay conteo que enseñar (mejor nada que «0 opiniones» mientras carga).
     getOpiniones(tipo, entidadId) {
       const c = _opiniones[tipo + ':' + Number(entidadId)];
       if (c && c.lista) {
         return { up: c.up, down: c.down, total: c.total, lista: c.lista, siguiente: c.siguiente,
-          remota: true, error: !!c.error, cargando: !!c.cargando };
+          cargada: true, error: !!c.error, cargando: !!c.cargando };
       }
-      const vistos = new Set();
-      const lista = this.getReviewsFor(tipo, entidadId)
-        .filter((r) => { if (vistos.has(r.id)) return false; vistos.add(r.id); return true; })
-        .sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
-      const up = lista.filter((r) => r.recomienda === true).length;
-      return { up, down: lista.length - up, total: lista.length, lista, siguiente: null,
-        remota: false, error: !!(c && c.error), cargando: !!(c && c.cargando) };
+      return { up: 0, down: 0, total: 0, lista: [], siguiente: null,
+        cargada: false, error: !!(c && c.error), cargando: !!(c && c.cargando) };
+    },
+    // Panel: todas las publicadas (GET /api/admin/resenas). { ok, lista } o { ok: false, error }.
+    async resenasPublicadas() {
+      if (!REMOTE.enabled) return { ok: false, status: 0, error: 'sin_backend' };
+      try {
+        const res = await fetch(REMOTE.base + '/admin/resenas', { credentials: 'include' });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        return res.ok && Array.isArray(data.lista)
+          ? { ok: true, lista: data.lista }
+          : { ok: false, status: res.status, error: data.error || 'http_' + res.status };
+      } catch (e) { return { ok: false, status: 0, error: 'sin_conexion_o_sesion' }; }
     },
     // Pide la primera página de reseñas de la ficha (o la siguiente, con `mas`). No lanza:
     // si falla, marca `error` y la ficha sigue con lo que tenía. Una sola petición a la vez.
@@ -464,6 +467,8 @@
         try { cuerpo = await res.json(); } catch (e) {}
         return { ok: false, status: res.status, error: (cuerpo && cuerpo.error) || 'http_' + res.status };
       }
+      // Lo que ya se leyó de las fichas puede haber cambiado (aprobar, retirar).
+      Object.keys(_opiniones).forEach((k) => { if (!_opiniones[k].cargando) delete _opiniones[k]; });
       await hydrate();
       Store._notify();
       return { ok: true };
@@ -699,7 +704,6 @@
         priceHist: read(K.priceHist, {}),
         promos: this.getPromos(),
         favorites: this.getFavorites(),
-        reviews: this.getReviews(),
         reviewsQueue: this.getReviewQueue(),
         appConfig: this.getAppConfig(),
         exportedAt: new Date().toISOString(),
@@ -713,7 +717,6 @@
       if (data.priceHist) write(K.priceHist, data.priceHist);
       if (Array.isArray(data.promos)) this.savePromos(data.promos);
       if (Array.isArray(data.favorites)) this.setFavorites(data.favorites);
-      if (Array.isArray(data.reviews)) { write(K.reviews, data.reviews); Store._notify(); }
       if (Array.isArray(data.reviewsQueue)) { write(K.reviewsQueue, data.reviewsQueue); Store._notify(); }
       if (data.appConfig) this.setAppConfig(data.appConfig);
     },

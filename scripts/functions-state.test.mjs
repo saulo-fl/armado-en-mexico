@@ -18,6 +18,8 @@ async function pedir(DB, headers, env = {}) {
 function sembrado() {
   const DB = d1Sqlite();
   DB.sembrar('armas', [{ id: 1, nombre: 'Uno' }], '2026-11-05 20:00:00'); // formato del resembrado
+  DB.sembrar('promos', [{ id: 'p1', texto: 'publicada' }], '2026-10-29T04:00:12.644Z');
+  // Fila vieja de las reseñas (antes de #529, fase 3): sigue en D1 hasta borrarla, y no debe viajar.
   DB.sembrar('reviews', [{ id: 'r1', texto: 'publicada' }], '2026-10-29T04:00:12.644Z');
   DB.sembrar('masVisitadas', { dia: '2026-11-06', dias: 30, top: [[1, 3]] });
   DB.sembrar('visits', { 1: [1, 2, 3] });
@@ -35,8 +37,9 @@ test('el snapshot público no lleva visitas ni datos de terceros, y sí el ranki
   const res = await pedir(sembrado());
   assert.equal(res.status, 200);
   const cuerpo = await res.json();
-  assert.deepEqual(Object.keys(cuerpo).sort(), ['armas', 'masVisitadas', 'reviews']);
+  assert.deepEqual(Object.keys(cuerpo).sort(), ['armas', 'masVisitadas', 'promos']);
   assert.ok(!DOMINIOS_SNAPSHOT_PUBLICO.includes('visits'));
+  assert.ok(!DOMINIOS_SNAPSHOT_PUBLICO.includes('reviews'), 'las reseñas se piden a /api/resenas (#529)');
   for (const privado of ['reviewsQueue', 'rejected', 'reports']) assert.ok(!DOMINIOS_SNAPSHOT_PUBLICO.includes(privado));
   assert.equal(res.headers.get('cache-control'), 'no-cache');
   assert.match(res.headers.get('etag'), /^"[0-9a-f]{24}"$/);
@@ -79,11 +82,21 @@ test('cualquier escritura cambia la versión: formato ISO o datetime() del resem
   assert.notEqual(v2, v1, 'el resembrado (datetime) cambia la versión');
   assert.equal((await r2.json()).armas[0].nombre, 'Uno (resembrado)');
 
-  DB.sembrar('reviews', [{ id: 'r1' }, { id: 'r2' }], '2026-11-06T19:00:00.000Z'); // ISO, «anterior» como texto
+  DB.sembrar('promos', [{ id: 'p1' }, { id: 'p2' }], '2026-11-06T19:00:00.000Z'); // ISO, «anterior» como texto
   caducar();
   const r3 = await pedir(DB);
-  assert.notEqual(r3.headers.get('etag'), v2, 'una moderación con hora ISO también la cambia');
-  assert.equal((await r3.json()).reviews.length, 2);
+  assert.notEqual(r3.headers.get('etag'), v2, 'una escritura con hora ISO también la cambia');
+  assert.equal((await r3.json()).promos.length, 2);
+});
+
+test('la fila vieja `reviews` no viaja ni cambia la versión', async () => {
+  const DB = sembrado();
+  const v1 = (await pedir(DB)).headers.get('etag');
+  for (const k of cache.guardado.keys()) if (k.includes('__version')) cache.guardado.delete(k);
+  DB.sembrar('reviews', [{ id: 'r1' }, { id: 'r2' }], '2026-11-08T10:00:00.000Z');
+  const r = await pedir(DB);
+  assert.equal(r.headers.get('etag'), v1);
+  assert.ok(!('reviews' in await r.json()));
 });
 
 test('mientras la versión siga en caché (≤ 60 s) se sirve la copia anterior', async () => {
@@ -103,7 +116,7 @@ test('el admin recibe todo menos el blob de visitas, siempre de D1 y sin caché'
   assert.equal(r.headers.get('cache-control'), 'no-store');
   assert.equal(r.headers.get('etag'), null);
   const cuerpo = await r.json();
-  assert.deepEqual(Object.keys(cuerpo).sort(), ['armas', 'masVisitadas', 'rejected', 'reports', 'reviews', 'reviewsQueue']);
+  assert.deepEqual(Object.keys(cuerpo).sort(), ['armas', 'masVisitadas', 'promos', 'rejected', 'reports', 'reviewsQueue']);
   assert.equal(cache.guardado.size, 0, 'nada del admin se guarda en caché');
 });
 
@@ -122,21 +135,21 @@ test('sin Cache API (p. ej. local) funciona igual, armando cada vez', async () =
   const r = await pedir(DB);
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('x-amx-cache'), 'MISS');
-  assert.deepEqual(Object.keys(await r.json()).sort(), ['armas', 'masVisitadas', 'reviews']);
+  assert.deepEqual(Object.keys(await r.json()).sort(), ['armas', 'masVisitadas', 'promos']);
 });
 
 test('al reconstruir solo se lee de D1 lo que cambió: armas sale de su propia copia', async () => {
   const DB = sembrado();
   await (await pedir(DB)).text(); // MISS: guarda el snapshot y cada pieza
-  DB.sembrar('reviews', [{ id: 'r1' }, { id: 'r9' }], '2026-11-07T10:00:00.000Z');
+  DB.sembrar('promos', [{ id: 'p1' }, { id: 'p9' }], '2026-11-07T10:00:00.000Z');
   for (const k of cache.guardado.keys()) if (k.includes('__version')) cache.guardado.delete(k);
   DB.consultas.length = 0;
   const r = await pedir(DB);
   assert.equal(r.headers.get('x-amx-cache'), 'MISS');
   const cuerpo = await r.json();
-  assert.equal(cuerpo.reviews.length, 2);
+  assert.equal(cuerpo.promos.length, 2);
   assert.equal(cuerpo.armas[0].nombre, 'Uno');
   const lecturas = DB.consultas.filter((q) => q.startsWith('SELECT domain, data'));
   assert.equal(lecturas.length, 1, 'una sola lectura de datos');
-  assert.match(lecturas[0], /IN \(\?\)$/, 'y solo de la fila que cambió (reviews)');
+  assert.match(lecturas[0], /IN \(\?\)$/, 'y solo de la fila que cambió (promos)');
 });

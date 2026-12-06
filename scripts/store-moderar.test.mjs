@@ -97,12 +97,17 @@ test('moderar cuando fetch lanza devuelve sin_conexion_o_sesion', async () => {
 });
 
 test('hydrate acepta una cola vacía del servidor', async () => {
-  // Se siembra una reseña publicada en caché: si 'reviews' dejara de ser excepción de hydrate(), seguiría visible.
-  const publicada = { id: 'p1', texto: 'publicada', tipo: 'arma', entidadId: 47, recomienda: true };
-  const { Store } = cargar((url) => ok({ reviewsQueue: [], reviews: [] }), { previo: { amx_reviews_v1: [publicada] } });
+  const { Store } = cargar((url) => ok({ reviewsQueue: [] }));
   await asentar();
   assert.equal(Store.getReviewQueue().length, 0);
-  assert.equal(Store.getReviews().length, 0);
+});
+
+test('borra la copia vieja de las reseñas aprobadas y no la recrea (#529, fase 3)', async () => {
+  const publicada = { id: 'p1', texto: 'publicada', tipo: 'arma', entidadId: 47, recomienda: true };
+  // Un servidor viejo que todavía mandara `reviews` tampoco la vuelve a escribir.
+  const { localStorage } = cargar(() => ok({ reviews: [publicada] }), { previo: { amx_reviews_v1: [publicada] } });
+  await asentar();
+  assert.equal(localStorage.getItem('amx_reviews_v1'), null);
 });
 
 test('hydrate sigue ignorando armas vacías', async () => {
@@ -115,8 +120,8 @@ test('hydrate sigue ignorando armas vacías', async () => {
 test('pushAllToServer no manda dominios moderados', async () => {
   const { Store, llamadas, localStorage } = cargar(() => ok({}));
   await asentar();
-  for (const d of ['reviews', 'reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas', 'pages']) {
-    localStorage.setItem({ reviews: 'amx_reviews_v1', reviewsQueue: 'amx_reviewsq_v1', rejected: 'amx_rejected_v2',
+  for (const d of ['reviewsQueue', 'rejected', 'reports', 'visits', 'masVisitadas', 'pages']) {
+    localStorage.setItem({ reviewsQueue: 'amx_reviewsq_v1', rejected: 'amx_rejected_v2',
       reports: 'amx_reports_v1', visits: 'amx_visits_v3', masVisitadas: 'amx_masvisitadas_v1',
       pages: 'amx_pages_v4' }[d], '[]');
   }

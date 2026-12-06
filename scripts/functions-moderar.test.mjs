@@ -9,6 +9,11 @@ import { d1EnMemoria } from './d1-en-memoria.mjs';
 const TS = '2026-10-28T00:00:00.000Z';
 const siembra = (DB, domain, x) => DB.filas.set(domain, { data: JSON.stringify(x), updated_at: TS });
 const leer = (DB, domain) => JSON.parse(DB.filas.get(domain).data);
+// Las aprobadas viven en la tabla `resenas` (#529): la D1 simulada guarda la fila por id con los
+// valores en el orden de COLUMNAS de _resenas.js.
+const COLS = ['id', 'tipo', 'entidad_id', 'entidad_nombre', 'recomienda', 'texto', 'autor', 'enviada', 'aprobada'];
+const publicadas = (DB) => [...DB.resenas.values()].map((v) => Object.fromEntries(COLS.map((c, i) => [c, v[i]])));
+const publicar = (DB, ...ids) => ids.forEach((id) => DB.resenas.set(id, [id, 'arma', 47, '', 1, 'x', '', TS, TS]));
 const peticion = (body, url = 'http://localhost/api/admin/moderar') => new Request(url, {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -56,13 +61,13 @@ test('aprobar publica sin correo y saca de la cola', async () => {
   const res = await moderar(DB, { accion: 'aprobar', id: 'r1' });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true, accion: 'aprobar', id: 'r1' });
-  const pub = leer(DB, 'reviews');
+  const pub = publicadas(DB);
   assert.equal(pub.length, 1);
   assert.equal(pub[0].id, 'r1');
-  assert.ok(!('email' in pub[0]));
-  assert.ok(!('status' in pub[0]));
-  assert.ok(Number.isFinite(Date.parse(pub[0].approvedAt)));
+  assert.ok(!Object.values(pub[0]).includes('a@b.mx'), 'el correo nunca se publica');
+  assert.ok(Number.isFinite(Date.parse(pub[0].aprobada)));
   assert.equal(pub[0].texto, r1.texto);
+  assert.ok(!DB.filas.has('reviews'), 'el dominio `reviews` ya no se escribe');
   assert.deepEqual(leer(DB, 'reviewsQueue').map((x) => x.id), ['r2']);
 });
 
@@ -79,7 +84,7 @@ test('rechazar archiva con motivo y saca de la cola', async () => {
   assert.equal(rej[0].email, 'a@b.mx');
   assert.ok(Number.isFinite(Date.parse(rej[0].rejectedAt)));
   assert.deepEqual(leer(DB, 'reviewsQueue').map((x) => x.id), ['r1']);
-  assert.ok(!DB.filas.has('reviews'));
+  assert.equal(DB.resenas.size, 0);
 });
 
 test('rechazar sin motivo guarda cadena vacía y recorta el motivo a 500', async () => {
@@ -96,7 +101,7 @@ test('aprobar dos veces no duplica', async () => {
   siembra(DB, 'reviewsQueue', [r1, r2]);
   assert.equal((await moderar(DB, { accion: 'aprobar', id: 'r1' })).status, 200);
   assert.equal((await moderar(DB, { accion: 'aprobar', id: 'r1' })).status, 200);
-  assert.deepEqual(leer(DB, 'reviews').map((x) => x.id), ['r1']);
+  assert.deepEqual(publicadas(DB).map((x) => x.id), ['r1']);
   assert.deepEqual(leer(DB, 'reviewsQueue').map((x) => x.id), ['r2']);
 });
 
@@ -118,15 +123,21 @@ test('aprobar un id que no está ni en la cola ni publicado responde 404', async
   assert.deepEqual(leer(DB, 'reviewsQueue').map((x) => x.id), ['r2']);
 });
 
-test('aprobar con la reseña ya en ambos lados la termina', async () => {
+test('aprobar con la reseña ya en la tabla y aún en la cola la termina', async () => {
   const DB = d1EnMemoria();
-  const { email, status, ...publica } = r1;
   siembra(DB, 'reviewsQueue', [r1, r2]);
-  siembra(DB, 'reviews', [{ ...publica, approvedAt: TS }]);
+  publicar(DB, 'r1');
   const res = await moderar(DB, { accion: 'aprobar', id: 'r1' });
   assert.equal(res.status, 200);
   assert.deepEqual(leer(DB, 'reviewsQueue').map((x) => x.id), ['r2']);
-  assert.deepEqual(leer(DB, 'reviews').map((x) => x.id), ['r1']);
+  assert.deepEqual(publicadas(DB).map((x) => x.id), ['r1']);
+});
+
+test('aprobar una que ya salió de la cola y está publicada responde 200 (reintento)', async () => {
+  const DB = d1EnMemoria();
+  siembra(DB, 'reviewsQueue', [r2]);
+  publicar(DB, 'r1');
+  assert.equal((await moderar(DB, { accion: 'aprobar', id: 'r1' })).status, 200);
 });
 
 test('aprobar concurrente con 10 envíos no pierde ninguno', async () => {
@@ -157,7 +168,7 @@ test('aprobar concurrente con 10 envíos no pierde ninguno', async () => {
     aceptados,
   );
   assert.ok(!cola.some((x) => x.id === 'r1'));
-  assert.deepEqual(leer(DB, 'reviews').map((x) => x.id), ['r1']);
+  assert.deepEqual(publicadas(DB).map((x) => x.id), ['r1']);
 });
 
 // Bloquea solo las escrituras al dominio `dom`: run() dice que no cambió nada.
@@ -176,47 +187,46 @@ function bloquearEscrituras(DB, dom) {
 }
 
 // El orden es la garantía: si el destino no acepta la escritura, la reseña sigue en la cola.
-for (const [accion, destino] of [['aprobar', 'reviews'], ['rechazar', 'rejected']]) {
-  test(`${accion} con el destino ocupado responde 503 y la reseña sigue en la cola`, async () => {
-    const DB = d1EnMemoria();
-    siembra(DB, 'reviewsQueue', [r1]);
-    bloquearEscrituras(DB, destino);
-    const res = await moderar(DB, { accion, id: 'r1' });
-    assert.equal(res.status, 503);
-    assert.equal((await res.json()).error, 'ocupado_reintenta');
-    assert.ok(leer(DB, 'reviewsQueue').some((x) => x.id === 'r1'));
-  });
-}
+test('rechazar con el destino ocupado responde 503 y la reseña sigue en la cola', async () => {
+  const DB = d1EnMemoria();
+  siembra(DB, 'reviewsQueue', [r1]);
+  bloquearEscrituras(DB, 'rejected');
+  const res = await moderar(DB, { accion: 'rechazar', id: 'r1' });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'ocupado_reintenta');
+  assert.ok(leer(DB, 'reviewsQueue').some((x) => x.id === 'r1'));
+});
+// (aprobar con la tabla caída: functions-resenas.test.mjs, sobre SQLite real)
 
 test('retirar y resolver quitan solo ese id', async () => {
   const DB = d1EnMemoria();
-  siembra(DB, 'reviews', [{ id: 'a' }, { id: 'b' }]);
+  publicar(DB, 'a', 'b');
   siembra(DB, 'reports', [{ id: 'd1' }, { id: 'd2' }]);
   assert.equal((await moderar(DB, { accion: 'retirar', id: 'a' })).status, 200);
-  assert.deepEqual(leer(DB, 'reviews'), [{ id: 'b' }]);
+  assert.deepEqual(publicadas(DB).map((x) => x.id), ['b']);
   assert.equal((await moderar(DB, { accion: 'resolver', id: 'd2' })).status, 200);
   assert.deepEqual(leer(DB, 'reports'), [{ id: 'd1' }]);
 });
 
 test('retirar o resolver un id inexistente responde 404 y no escribe', async () => {
   const DB = d1EnMemoria();
-  siembra(DB, 'reviews', [{ id: 'a' }]);
+  publicar(DB, 'a');
   const res = await moderar(DB, { accion: 'retirar', id: 'nope' });
   assert.equal(res.status, 404);
   assert.equal((await res.json()).error, 'no_encontrada');
   assert.equal((await moderar(DB, { accion: 'resolver', id: 'nope' })).status, 404);
-  assert.equal(DB.filas.get('reviews').updated_at, TS);
+  assert.deepEqual(publicadas(DB).map((x) => x.id), ['a']);
   assert.ok(!DB.filas.has('reports'));
 });
 
 test('contención sostenida responde 503 ocupado_reintenta', async () => {
   const DB = d1EnMemoria();
-  siembra(DB, 'reviews', [{ id: 'a' }]);
+  siembra(DB, 'reports', [{ id: 'a' }]);
   const prepare = DB.prepare.bind(DB);
   DB.prepare = (sql) => (sql.startsWith('UPDATE')
     ? { bind: () => ({ run: async () => ({ meta: { changes: 0 } }) }) }
     : prepare(sql));
-  const res = await moderar(DB, { accion: 'retirar', id: 'a' });
+  const res = await moderar(DB, { accion: 'resolver', id: 'a' });
   assert.equal(res.status, 503);
   assert.equal((await res.json()).error, 'ocupado_reintenta');
   assert.equal(res.headers.get('Retry-After'), '1');

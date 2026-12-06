@@ -5,7 +5,7 @@
 // intercalen como en producción.
 export function d1EnMemoria() {
   const filas = new Map();
-  const resenas = new Map(); // tabla `resenas`, mínima: INSERT OR IGNORE y DELETE por id
+  const resenas = new Map(); // tabla `resenas`, mínima: INSERT OR IGNORE, SELECT y DELETE por id
   const tic = () => new Promise((r) => setTimeout(r, Math.random() * 3));
   return {
     filas,
@@ -14,7 +14,12 @@ export function d1EnMemoria() {
       return {
         bind(...a) {
           return {
-            first: async () => { await tic(); const f = filas.get(a[0]); return f ? { ...f } : null; },
+            first: async () => {
+              await tic();
+              if (/^SELECT 1 AS hay FROM resenas WHERE id = \?$/.test(sql)) return resenas.has(a[0]) ? { hay: 1 } : null;
+              const f = filas.get(a[0]);
+              return f ? { ...f } : null;
+            },
             run: async () => {
               await tic();
               if (/^INSERT OR IGNORE INTO resenas\b/.test(sql)) {

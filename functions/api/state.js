@@ -49,12 +49,12 @@ const FUERA_DEL_SNAPSHOT = ['visits'];
 const SOLO_ADMIN = ['rejected', 'reviewsQueue', 'reports'];
 
 export const DOMINIOS_SNAPSHOT_ADMIN = ALL_DOMAINS.filter((d) => !FUERA_DEL_SNAPSHOT.includes(d));
-// Lo que puede ver cualquiera: contenido publicado + 'masVisitadas' (agregado sin identidad)
-// + 'reviews', que son las reseñas YA APROBADAS y de las que el admin ya retiró el correo.
+// Lo que puede ver cualquiera: contenido publicado + 'masVisitadas' (agregado sin identidad).
+// Las reseñas aprobadas ya no van aquí: se piden por ficha a GET /api/resenas (#529).
 export const DOMINIOS_SNAPSHOT_PUBLICO = DOMINIOS_SNAPSHOT_ADMIN.filter((d) => !SOLO_ADMIN.includes(d));
 
 // Cambia este valor si cambia la FORMA del snapshot: invalida todas las copias guardadas.
-const FORMATO = 'state-v3';
+const FORMATO = 'state-v4'; // v4 (6-dic-2026): sin el dominio `reviews`
 const VERSION_TTL_S = 60;           // cada centro de datos re-consulta la versión a lo mucho 1/min
 const COPIA_TTL_S = 7 * 24 * 3600;  // red de seguridad; al cambiar la versión cambia la clave
 
