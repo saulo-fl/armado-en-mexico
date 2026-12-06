@@ -246,6 +246,23 @@ export function revisarLegal(corpus, opciones = {}) {
     for (const tid of p.testimonios || []) refResuelve(err, d, 'testimonios', tid, testimonios);
   }
 
+  // 4b · Avisos temporales (#539): un plazo transitorio con fecha de fin. Vencido no
+  // se publica (amxConAviso) y aquí solo avisa: un error rompería el build de todos
+  // los PR a partir de esa fecha, aunque no tengan nada que ver.
+  const temporales = [['explicado.tramitesAviso', (corpus.explicado || {}).tramitesAviso]]
+    .concat((corpus.tramites || []).map((t) => [`tramites:${t.id}.noHabilitaAviso`, t.noHabilitaAviso]));
+  for (const [d, a] of temporales) {
+    if (!a) continue;
+    if (!a.texto) err(d, 'sin `texto`');
+    if (!a.fundamento) err(d, 'sin `fundamento`: de dónde sale el plazo y cómo se contó');
+    refResuelve(err, d, 'fuente', a.fuente, fuentes);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.hasta || '') || isNaN(new Date(a.hasta))) {
+      err(d, `\`hasta\` no es AAAA-MM-DD: ${a.hasta}`);
+    } else if (dias(new Date(a.hasta), hoy) >= 1) {
+      avisa(d, `venció el ${a.hasta}: ya no se publica; bórralo del corpus`);
+    }
+  }
+
   // 5 · Las 32 entidades. Ni 31 ni 33: si falta una, alguien se queda sin su portal.
   const ents = corpus.entidades || [];
   if (ents.length !== ENTIDADES_MX) {

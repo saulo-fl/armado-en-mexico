@@ -286,7 +286,7 @@ function LegalidadTramite({ t, C, refs, abierto }) {
           {t.noHabilita && (
             <>
               <dt>Qué NO habilita</dt>
-              <dd className="amx-leg-no-habilita">{t.noHabilita}</dd>
+              <dd className="amx-leg-no-habilita">{window.amxConAviso(t.noHabilita, t.noHabilitaAviso)}</dd>
             </>
           )}
         </dl>
@@ -314,7 +314,7 @@ function LegalidadTramite({ t, C, refs, abierto }) {
 function LegalidadTramitesCuerpo({ C, refs }) {
   return (
     <div className="amx-leg-cuerpo">
-      <p className="amx-leg-intro"><LegalidadCitado texto={C.explicado.tramites} refs={refs} /></p>
+      <p className="amx-leg-intro"><LegalidadCitado texto={window.amxConAviso(C.explicado.tramites, C.explicado.tramitesAviso)} refs={refs} /></p>
       {C.tramites.map((t) => <LegalidadTramite key={t.id} t={t} C={C} refs={refs} abierto={false} />)}
     </div>
   );

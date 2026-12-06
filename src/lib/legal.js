@@ -198,7 +198,7 @@
    * ley, la línea de los estados y sus fichas, la entrada de trámites y cada trámite
    * (su fuente y luego la de cada requisito publicado).
    */
-  function amxReferencias(corpus) {
+  function amxReferencias(corpus, hoy) {
     var fuentes = corpus.fuentes || {};
     var orden = [];
     function anota(id) { if (id && fuentes[id] && orden.indexOf(id) < 0) orden.push(id); }
@@ -207,13 +207,34 @@
     (ex.ley || []).forEach(function (p) { delTexto(p.texto); });
     delTexto(ex.estado);
     (corpus.entidades || []).forEach(function (e) { anota(e.ventanillaFuente); anota(e.envioFuente); });
-    delTexto(ex.tramites);
+    delTexto(amxConAviso(ex.tramites, ex.tramitesAviso, hoy));
     (corpus.tramites || []).forEach(function (t) {
       if (!t.revisar) anota(t.fuente);
       amxRequisitosDe(corpus, t.id, {}).forEach(function (r) { if (!r.revisar) anota(r.fuente); });
       amxPracticaDe(corpus, t.id).forEach(function (p) { delTexto(p.norma); });
     });
     return orden;
+  }
+
+  /**
+   * Hoy en la Ciudad de México, «AAAA-MM-DD»: contra esta fecha vence un aviso
+   * temporal. Con la hora UTC, de 18:00 a medianoche ya sería «mañana».
+   */
+  function amxHoyMx(ahora) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(ahora || new Date());
+  }
+
+  /**
+   * Un texto con su aviso temporal (#539): un plazo transitorio, como los 30 días
+   * hábiles del Reglamento de 2026, se publica pegado a su texto hasta `aviso.hasta`
+   * (ese día incluido) y desaparece solo al día siguiente. Sin `hasta` no se publica:
+   * un aviso temporal sin fecha de fin se quedaría para siempre.
+   */
+  function amxConAviso(texto, aviso, hoy) {
+    var base = texto || '';
+    if (!aviso || !aviso.texto || !aviso.hasta) return base;
+    if ((hoy || amxHoyMx()) > aviso.hasta) return base;
+    return base ? base + ' ' + aviso.texto : aviso.texto;
   }
 
   /**
@@ -319,6 +340,8 @@
   window.amxLegalFecha = amxLegalFecha;
   window.amxPartirCitas = amxPartirCitas;
   window.amxReferencias = amxReferencias;
+  window.amxHoyMx = amxHoyMx;
+  window.amxConAviso = amxConAviso;
   window.amxVigenciaCuota = amxVigenciaCuota;
   window.amxImporte = amxImporte;
   window.amxRotuloEscenarios = amxRotuloEscenarios;

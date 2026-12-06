@@ -325,3 +325,37 @@ test('sin escenarios devuelve el requisito entero, con todas sus variantes', fun
   assert.equal(ninguno.length, 1, 'solo debería quedar el de escenarios ["*"]');
   assert.equal(ninguno[0].id, 'curp');
 });
+
+// ── Avisos temporales (#539) ─────────────────────────────────────────
+// Un aviso transitorio (p. ej. «tienes 30 días hábiles») se publica junto a su texto
+// mientras dure el plazo y desaparece solo al día siguiente de `hasta`, sin que nadie
+// tenga que acordarse de borrarlo.
+test('amxConAviso agrega el aviso hasta su fecha, incluida, y lo quita después', function () {
+  var aviso = { texto: 'Aviso {{lfafe}}.', hasta: '2027-01-19' };
+  assert.equal(amxConAviso('Base.', aviso, '2026-12-05'), 'Base. Aviso {{lfafe}}.');
+  assert.equal(amxConAviso('Base.', aviso, '2027-01-19'), 'Base. Aviso {{lfafe}}.', 'el último día todavía se publica');
+  assert.equal(amxConAviso('Base.', aviso, '2027-01-20'), 'Base.', 'al día siguiente ya no');
+  assert.equal(amxConAviso('Base.', null, '2026-12-05'), 'Base.');
+  assert.equal(amxConAviso('Base.', { texto: 'Sin fecha.' }, '2026-12-05'), 'Base.', 'un aviso sin `hasta` no se publica');
+  assert.equal(amxConAviso('', aviso, '2026-12-05'), 'Aviso {{lfafe}}.');
+});
+
+test('amxHoyMx da la fecha de la Ciudad de México en AAAA-MM-DD', function () {
+  // 06:30 UTC del 6 de diciembre son las 00:30 en CDMX: todavía es día 6 allá…
+  assert.equal(amxHoyMx(new Date('2026-12-06T06:30:00Z')), '2026-12-06');
+  // …y 05:30 UTC son las 23:30 del día 5: en UTC ya sería 6, en México no.
+  assert.equal(amxHoyMx(new Date('2026-12-06T05:30:00Z')), '2026-12-05');
+});
+
+test('amxReferencias no numera la fuente de un aviso que ya venció', function () {
+  var corpus = {
+    fuentes: {
+      a: { titulo: 'A', url: 'https://www.gob.mx/a' },
+      b: { titulo: 'B', url: 'https://www.gob.mx/b' },
+    },
+    explicado: { ley: [], estado: '', tramites: 'Texto {{a}}.', tramitesAviso: { texto: 'Plazo {{b}}.', hasta: '2027-01-19' } },
+    tramites: [],
+  };
+  assert.deepEqual([...amxReferencias(corpus, '2027-01-19')], ['a', 'b']);
+  assert.deepEqual([...amxReferencias(corpus, '2027-01-20')], ['a']);
+});

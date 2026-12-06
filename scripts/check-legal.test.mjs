@@ -332,3 +332,36 @@ test('guion · el escenario declarado que sí existe no se queja', () => {
   const c = { requisitos: [{ id: 'ingresos' }], escenarios: [{ id: 'asalariado', eje: 'ingresos' }] };
   assert.equal(revisarEntrevista(c, a).errores.length, 0);
 });
+
+// ── Avisos temporales (#539) ─────────────────────────────────────────
+const conAviso = (aviso) => {
+  const c = sano();
+  c.explicado = { tramites: 'Texto.', tramitesAviso: aviso };
+  return c;
+};
+const AVISO_OK = { texto: 'Tienes 30 días hábiles.', hasta: '2027-01-19', fundamento: 'Reglamento, transitorio Quinto', fuente: 'formato-040' };
+
+test('aviso temporal sano · no añade errores ni avisos', () => {
+  const r = revisar(conAviso({ ...AVISO_OK }));
+  assert.equal(r.errores.length, ESPERADO_BASE, textos(r));
+  assert.doesNotMatch(r.avisos.join('\n'), /tramitesAviso/);
+});
+
+test('aviso temporal · sin fecha válida, sin texto o sin fundamento es un error', () => {
+  assert.match(textos(revisar(conAviso({ ...AVISO_OK, hasta: '19/01/2027' }))), /explicado\.tramitesAviso — `hasta` no es AAAA-MM-DD/);
+  assert.match(textos(revisar(conAviso({ ...AVISO_OK, texto: '' }))), /explicado\.tramitesAviso — sin `texto`/);
+  assert.match(textos(revisar(conAviso({ ...AVISO_OK, fundamento: '' }))), /explicado\.tramitesAviso — sin `fundamento`/);
+  assert.match(textos(revisar(conAviso({ ...AVISO_OK, fuente: 'no-existe' }))), /explicado\.tramitesAviso — `fuente` apunta a "no-existe"/);
+});
+
+test('aviso temporal vencido · avisa que se borre, sin romper el build', () => {
+  const r = revisarLegal(conAviso({ ...AVISO_OK }), { hoy: '2027-01-20' });
+  assert.match(r.avisos.join('\n'), /explicado\.tramitesAviso — venció el 2027-01-19/);
+  assert.doesNotMatch(r.errores.join('\n'), /tramitesAviso/);
+});
+
+test('aviso temporal en un trámite · se revisa igual (noHabilitaAviso)', () => {
+  const c = sano();
+  c.tramites[0].noHabilitaAviso = { ...AVISO_OK, hasta: 'mañana' };
+  assert.match(textos(revisar(c)), /tramites:permiso\.noHabilitaAviso — `hasta` no es AAAA-MM-DD/);
+});
