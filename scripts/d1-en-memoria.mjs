@@ -5,9 +5,11 @@
 // intercalen como en producción.
 export function d1EnMemoria() {
   const filas = new Map();
+  const resenas = new Map(); // tabla `resenas`, mínima: INSERT OR IGNORE y DELETE por id
   const tic = () => new Promise((r) => setTimeout(r, Math.random() * 3));
   return {
     filas,
+    resenas,
     prepare(sql) {
       return {
         bind(...a) {
@@ -15,8 +17,14 @@ export function d1EnMemoria() {
             first: async () => { await tic(); const f = filas.get(a[0]); return f ? { ...f } : null; },
             run: async () => {
               await tic();
-              // Solo imita `state`; otras tablas (resenas) no existen aquí.
-              if (!/\b(INTO|UPDATE) state\b/.test(sql)) throw new Error('d1EnMemoria: tabla no soportada: ' + sql.slice(0, 40));
+              if (/^INSERT OR IGNORE INTO resenas\b/.test(sql)) {
+                if (resenas.has(a[0])) return { meta: { changes: 0 } };
+                resenas.set(a[0], a);
+                return { meta: { changes: 1 } };
+              }
+              if (/^DELETE FROM resenas WHERE id = \?$/.test(sql)) return { meta: { changes: resenas.delete(a[0]) ? 1 : 0 } };
+              // Fuera de eso solo imita `state`.
+              if (!/\b(INTO|UPDATE) state\b/.test(sql)) throw new Error('d1EnMemoria: SQL no soportado: ' + sql.slice(0, 40));
               if (sql.startsWith('INSERT')) {
                 if (filas.has(a[0])) return { meta: { changes: 0 } };
                 filas.set(a[0], { data: a[1], updated_at: a[2] });

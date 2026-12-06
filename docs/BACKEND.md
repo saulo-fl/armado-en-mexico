@@ -101,6 +101,14 @@ Por eso el snapshot **público** se sirve desde la Cache API de Cloudflare hasta
 - Cabecera de diagnóstico `X-Amx-Cache`: `MISS` (se armó y guardó), `HIT`, `NOT-MODIFIED` (304).
 - El snapshot se arma **pegando el texto de cada fila** (sin `JSON.parse` + `JSON.stringify` del
   todo); cada fila se valida con un parse solo al reconstruir.
+- **Desde el 30-nov-2026 la reconstrucción se arma en bytes.** Las piezas de la caché se pegan tal
+  cual (antes se decodificaban a texto, ~480 KB) y el snapshot ya no se codifica dos veces (una
+  para responder y otra para guardarlo): la misma copia sirve para las dos. Solo lo que llega de
+  D1 se codifica, una vez. El cuerpo es idéntico byte a byte; lo vigila
+  `scripts/propiedades-state.test.mjs` contra el algoritmo anterior escrito aparte, con
+  contenido multibyte, filas corruptas, mezclas de caché y secuencias de escrituras. Probado
+  también en workerd (`wrangler pages dev`): MISS, HIT, 304 y MISS mixto tras un cambio dan
+  exactamente lo esperado.
 
 Medido con `npm run bench:api` (handlers reales, snapshot de producción, HEFESTO; con el código
 anterior el banco daba ~9 ms y el dashboard 10.6 ms de mediana, la escala es parecida):
@@ -109,8 +117,16 @@ anterior el banco daba ~9 ms y el dashboard 10.6 ms de mediana, la escala es par
 |---|---|---|
 | `GET /api/state`, copia en caché | 8.7 ms | 0.4 ms |
 | `GET /api/state`, misma versión (304) | — | ~0 ms |
-| `GET /api/state`, reconstruir (1 vez por cambio y centro de datos) | 8.7 ms | 3.0 ms |
+| `GET /api/state`, reconstruir (1 vez por cambio y centro de datos) | 8.7 ms | 3.0 ms → 8.7 ms (30-nov) → **4.4 ms** |
 | `POST /api/append/visits` | 4.1 ms | 0.07 ms |
+
+**Reconstruir volvió a 8.7 ms (medido el 30-nov-2026, mediana de 16 bloques, viejo y nuevo
+intercalados).** En el banco, el snapshot pesa 490 KB y 129 KB son `appConfig.logo`: el logo que
+se subió en Admin → BRANDING, guardado como `data:image/svg+xml;base64,…`. Sin ese logo, el
+código anterior daba 6.6 ms. Con la reconstrucción en bytes: 4.4 ms con el logo y 3.4 ms sin él.
+Si se quiere bajar más, la palanca es servir ese logo como archivo en `public/imagenes/` (en caché
+un año) en vez de dentro de `/api/state`, que lo manda a cada visitante en cada versión nueva.
+La decisión es de Saulo: el `AppHeader` móvil lo muestra.
 
 Sonda en producción (la segunda debe dar `HIT`, la tercera `304`):
 

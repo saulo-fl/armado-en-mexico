@@ -33,6 +33,13 @@
 //      un MISS que leía los ~360 KB de D1 gastaba 11-14 ms de CPU (HIT y 304: 1 ms). Así, una
 //      reseña aprobada o el ranking diario solo leen su fila; `armas` (335 KB) se relee solo
 //      cuando cambia el catálogo (resembrado de las 20:00 o el panel).
+//   6. (30-nov-2026) La reconstrucción se arma en BYTES, no en texto. Antes cada pieza salía de
+//      la caché como texto (decodificar ~480 KB) y el snapshot se volvía a codificar dos veces:
+//      para responder y para guardarlo. `npm run bench:api` medía 12-13 ms al reconstruir tras un
+//      cambio pequeño, sobre el límite; las tres conversiones eran ~6 ms. Ahora las piezas de la
+//      caché se pegan tal cual, solo se codifica lo que llega de D1 (una vez) y la misma copia
+//      sirve para la respuesta y para la caché. El cuerpo es idéntico byte a byte
+//      (scripts/propiedades-state.test.mjs lo compara con armarSnapshot en cientos de casos).
 // El admin no pasa por la caché: recibe siempre lo último de D1 (no-store).
 import { json, ALL_DOMAINS, requireAdmin } from './_lib.js';
 
@@ -52,6 +59,7 @@ const VERSION_TTL_S = 60;           // cada centro de datos re-consulta la versi
 const COPIA_TTL_S = 7 * 24 * 3600;  // red de seguridad; al cambiar la versión cambia la clave
 
 const JSON_UTF8 = 'application/json; charset=utf-8';
+const UTF8 = new TextEncoder();
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -118,10 +126,11 @@ async function snapshotPublico(context) {
     if (copia) return new Response(copia.body, { headers: { ...cabeceras, 'X-Amx-Cache': 'HIT' } });
   }
 
-  // 4) Sin copia: se arma por piezas (de D1 solo lo que cambió) y se guarda.
+  // 4) Sin copia: se arma por piezas (de D1 solo lo que cambió) y se guarda. Son bytes: la
+  //    caché recibe su propia copia (memcpy, ~0.05 ms) para que nada comparta el búfer.
   const cuerpo = await armarPorPiezas(env.DB, info.filas, cache, origen, despues);
   if (cache) {
-    await despues(cache.put(claveCopia, new Response(cuerpo, {
+    await despues(cache.put(claveCopia, new Response(cuerpo.slice(), {
       headers: { 'Content-Type': JSON_UTF8, 'Cache-Control': `public, max-age=${COPIA_TTL_S}` },
     })));
   }
@@ -147,16 +156,17 @@ export async function leerVersion(db) {
   return { v: Array.from(bytes.slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join(''), filas };
 }
 
-// Reconstruye el snapshot público: cada dominio sale de su copia en caché (clave = su
+// Reconstruye el snapshot público EN BYTES: cada dominio sale de su copia en caché (clave = su
 // updated_at) o, si no está, de D1 — en UNA consulta con solo los que faltan — y se guarda.
+// Devuelve un Uint8Array con el mismo contenido que armarSnapshot (UTF-8), en el orden de `filas`.
 async function armarPorPiezas(db, filas, cache, origen, despues) {
-  const piezas = new Map();
+  const piezas = new Map(); // domain -> Uint8Array
   const faltan = new Map(); // domain -> clave de su copia
   for (const [dominio, updatedAt] of filas) {
     const clave = new Request(
       `${origen}/api/state/__pieza/${dominio}?f=${FORMATO}&u=${encodeURIComponent(updatedAt)}`);
     const copia = cache ? await cache.match(clave) : null;
-    if (copia) piezas.set(dominio, await copia.text());
+    if (copia) piezas.set(dominio, new Uint8Array(await copia.arrayBuffer()));
     else faltan.set(dominio, clave);
   }
   if (faltan.size) {
@@ -166,19 +176,32 @@ async function armarPorPiezas(db, filas, cache, origen, despues) {
     ).bind(...dominios).all();
     for (const row of results || []) {
       if (!faltan.has(row.domain) || !pareceJson(row.data)) continue;
-      piezas.set(row.domain, row.data);
+      const bytes = UTF8.encode(row.data); // la única conversión texto→bytes de cada fila
+      piezas.set(row.domain, bytes);
       if (cache) {
-        await despues(cache.put(faltan.get(row.domain), new Response(row.data, {
+        await despues(cache.put(faltan.get(row.domain), new Response(bytes.slice(), {
           headers: { 'Content-Type': JSON_UTF8, 'Cache-Control': `public, max-age=${COPIA_TTL_S}` },
         })));
       }
     }
   }
-  const partes = [];
+  // `{"dominio":<pieza>,"otro":<pieza>}` — los separadores se codifican aparte (son bytes ASCII
+  // salvo el nombre del dominio, que va por JSON.stringify como antes).
+  const trozos = [];
+  let total = 2;
   for (const [dominio] of filas) {
-    if (piezas.has(dominio)) partes.push(JSON.stringify(dominio) + ':' + piezas.get(dominio));
+    if (!piezas.has(dominio)) continue;
+    const cabeza = UTF8.encode((trozos.length ? ',' : '') + JSON.stringify(dominio) + ':');
+    const pieza = piezas.get(dominio);
+    trozos.push(cabeza, pieza);
+    total += cabeza.length + pieza.length;
   }
-  return '{' + partes.join(',') + '}';
+  const cuerpo = new Uint8Array(total);
+  let i = 0;
+  cuerpo[i++] = 0x7B; // {
+  for (const t of trozos) { cuerpo.set(t, i); i += t.length; }
+  cuerpo[i] = 0x7D;   // }
+  return cuerpo;
 }
 
 // Comprobación barata de que una fila es un objeto o array JSON, sin parsearla: el JSON.parse
