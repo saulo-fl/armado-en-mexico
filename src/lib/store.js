@@ -86,7 +86,7 @@
       { tema: 'Calibres', q: '¿Qué calibres puedo tener como civil?', a: 'Para la protección del domicilio, el instructivo del permiso DEFENSA-02-040 fija como calibre máximo, en pistola, el .380 (sin las .38 Súper y .38 Comando ni las de 9 mm) y, en revólver, el .38 Especial (sin el .357 Magnum). La Ley Federal de Armas de Fuego y Explosivos, en las fracciones I y II de su art. 9o., exceptúa además en pistola los calibres .357, .22 Magnum, Hornet y TCM. Las escopetas (hasta calibre 12, con cañón de 635 mm o más) y los rifles de repetición o semiautomáticos no convertibles en automáticos, con las excepciones de calibre que fija la Ley, se autorizan a quienes practican tiro y cacería inscritos en un club o asociación acreditado ante la Secretaría de la Defensa Nacional (art. 10); los ejidatarios, comuneros y jornaleros del campo pueden poseer un rifle .22 o una escopeta (art. 9o.). La Ley Federal de Armas de Fuego y Explosivos reserva las pistolas 9 mm Parabellum al uso exclusivo de la Fuerza Armada Permanente (art. 11); para socios de clubes de tiro y cacería, las pistolas que menciona son las de calibre .22, las de .38 con fines de tiro olímpico o de competencia y las de .380 (art. 10).' },
       { tema: 'Portación', q: '¿Puedo portar mi arma en la vía pública?', a: 'Por regla general NO. El permiso extraordinario de adquisición (DEFENSA-02-040) autoriza la posesión en tu domicilio, no la portación. La portación requiere licencia particular individual de portación (DEFENSA-02-025; muy restrictiva, casi nunca otorgada) o pertenecer a corporación de seguridad con licencia colectiva. Desde el 21 de noviembre de 2026, el Reglamento de la Ley pide para esa licencia un examen médico, un examen psicológico, un examen toxicológico, constancias de antecedentes no penales federal y estatal, y un escrito con las razones por las que necesitas portarla (art. 38).' },
       { tema: 'Exclusivo', q: '¿Por qué hay armas que solo puede tener el ejército?', a: 'La Ley Federal de Armas de Fuego clasifica como uso exclusivo de fuerzas armadas todos los fusiles automáticos, calibres militares de alto poder, explosivos, y subfusiles. Los civiles no pueden poseerlos bajo ninguna circunstancia.' },
-      { tema: 'Registro', q: '¿Cuántas armas puedo tener registradas?', a: 'Depende de la modalidad en que se registra cada arma. En protección de domicilio, que no exige pertenecer a un club, la Secretaría de la Defensa Nacional autoriza un arma corta: una pistola de calibre no superior al .380 o un revólver de calibre no superior al .38 Especial. A quien practica tiro y cacería inscrito en un club o asociación acreditado ante la Secretaría, la Ley Federal de Armas de Fuego y Explosivos faculta a la Secretaría a autorizarle hasta 10 armas, en la combinación que quiera de los tipos que enumera su artículo 10 y con los límites de calibre de ese artículo, y a determinar en cada caso la cantidad y el tipo (art. 19). Por actividad, el permiso extraordinario para transportarlas (DEFENSA-02-045) autoriza 10 armas en tiro y en competencia, y nueve armas largas y una corta calibre .22 en cacería. Según la pregunta frecuente 7 del Registro Federal de Armas, un trámite de compra queda «en anomalías» si en el sistema aparecen más de 10 armas registradas a nombre del solicitante; para continuarlo hay que pedir por escrito la actualización del registro, con copia de las bajas de las armas que ya no se poseen. Los ejidatarios, comuneros y jornaleros del campo pueden poseer un rifle .22 o una escopeta y, además, un arma corta en su domicilio. Coleccionistas registrados pueden tener más con el permiso para coleccionista o museo de armas de fuego (DEFENSA-02-032), que exige una relación de la colección con un mínimo de 6 armas registradas; cada arma nueva para la colección requiere autorización de la Secretaría (art. 22 de la Ley). El Reglamento de la Ley, vigente desde el 21 de noviembre de 2026, pide justificar la necesidad cuando en un mismo domicilio se manifiestan más de dos armas para seguridad y legítima defensa (art. 34).' },
+      { tema: 'Registro', q: '¿Cuántas armas puedo tener registradas?', a: 'Depende de la modalidad en que se registra cada arma. En protección de domicilio, que no exige pertenecer a un club, la Secretaría de la Defensa Nacional autoriza un arma corta: una pistola de calibre no superior al .380 o un revólver de calibre no superior al .38 Especial. A quien practica tiro y cacería inscrito en un club o asociación acreditado ante la Secretaría, la Ley Federal de Armas de Fuego y Explosivos faculta a la Secretaría a autorizarle hasta 10 armas, en la combinación que quiera de los tipos que enumera su artículo 10 y con los límites de calibre de ese artículo, y a determinar en cada caso la cantidad y el tipo (art. 19). Por actividad, el permiso extraordinario para transportarlas (DEFENSA-02-045) autoriza 10 armas en tiro y en competencia, y nueve armas largas y una corta calibre .22 en cacería. Según la pregunta frecuente 7 del Registro Federal de Armas, un trámite de compra queda «en anomalías» si en el sistema aparecen más de 10 armas registradas a nombre del solicitante; para continuarlo hay que pedir por escrito la actualización del registro, con copia de las bajas de las armas que ya no se poseen. Los ejidatarios, comuneros y jornaleros del campo pueden poseer un rifle .22 o una escopeta y, además, un arma corta en su domicilio. Coleccionistas registrados pueden tener más con el permiso para coleccionista o museo de armas de fuego (DEFENSA-02-032), cuya lista oficial de requisitos pide una relación de la colección con un mínimo de 6 armas registradas (el Reglamento de noviembre de 2026 define la colección como «dos o más armas» y no repite ese mínimo: confírmalo en ventanilla); cada arma nueva para la colección requiere autorización de la Secretaría (art. 22 de la Ley). El Reglamento de la Ley, vigente desde el 21 de noviembre de 2026, pide justificar la necesidad cuando en un mismo domicilio se manifiestan más de dos armas para seguridad y legítima defensa (art. 34).' },
       { tema: 'Municiones', q: '¿Las balas se compran igual?', a: 'En la DCAM, la tabla de requisitos para personal civil distingue por cartucho y modalidad. Cartucho para escopeta (12, 16 y 20 GA y .410), para protección a domicilio o parcela: la hoja de manifestación de registro del arma y una identificación oficial vigente. Cartucho de fuego anular (.22 LR y .22 Short), para actividades cinegéticas, tiro deportivo y caza: lo mismo, más el Volante de Adquisición de Cartuchos del mes, expedido por tu club, y la credencial vigente del club. Cartucho de alto poder y de fuego central (por ejemplo .223, 30-06, .308, .380 y .38 Special): el permiso extraordinario de adquisición vigente y una identificación oficial vigente. Los requisitos de la DCAM para personal militar incluyen además «Cartuchos para Uso Exclusivo de las Fuerzas Armadas: Calibre superior a 9 mm», que no figuran en los de personal civil. Con el permiso extraordinario, las cantidades autorizadas son hasta 1,000 cartuchos por persona para escopeta (12, 16, 20, 28 y .410), hasta 500 por persona para pistolas o rifles calibre .22 (salvo Magnum, Hornet o TCM) y hasta 200 por cada calibre registrado para las otras armas permitidas; se pueden volver a solicitar 1 año después de adquirir lo autorizado en el último permiso en protección a domicilio o parcela, 3 meses después en actividades cinegéticas y 1 mes después en tiro deportivo. Los cartuchos de punta suave, punta hueca o expansivos solo se autorizan a personal militar y a quien tenga licencia de caza y esté inscrito en un club o asociación de caza registrado (art. 75 del Reglamento de la Ley).' },
       { tema: 'Robo', q: '¿Qué pasa si me roban mi arma?', a: 'Tienes 10 días para avisar por escrito a la Secretaría de la Defensa Nacional, adjuntando la Hoja de Manifestación del arma (art. 27 del Reglamento de la Ley, vigente desde el 21 de noviembre de 2026). Primero denuncia el robo o extravío ante el Ministerio Público, porque la denuncia se exhibe al dar el aviso. Después preséntate en el módulo del Registro Federal de Armas de Fuego más cercano a tu domicilio con original y copia de tu identificación vigente con fotografía, comprobante de domicilio y CURP, la copia certificada del acta levantada ante el Ministerio Público (con los datos del arma tal como vienen en su manifestación) y la hoja rosa del registro, la credencial o la copia certificada. No avisar a tiempo tiene sanción administrativa, y puede acarrear responsabilidad legal si el arma es utilizada en un delito. El mismo plazo de 10 días aplica si el arma se destruye, la vendes o te la aseguran o decomisan.' },
       { tema: 'Venta', q: '¿Puedo vender o regalar mi arma a otra persona?', a: 'Sí, pero solo con un permiso extraordinario de la Secretaría de la Defensa Nacional. Desde el 21 de noviembre de 2026, el Reglamento de la Ley (art. 82) pide solicitarlo por escrito y hacer el trámite en persona en la Oficina del Registro Federal de Armas de Fuego y Control de Explosivos más cercana a tu domicilio, presentando el arma descargada y, entre otros documentos, la Hoja de Manifestación, identificación, CURP, comprobante de domicilio, constancia de trabajo, constancias de antecedentes no penales federal y estatal, y certificados médico y psicológico. La venta, donación o permuta solo puede hacerse después de un año de haber registrado el arma. Quienes intervienen en la operación responden de cualquier incumplimiento, y hacerla fuera de estas reglas se sanciona conforme a la Ley.' },
@@ -187,6 +187,12 @@
   // misma, no se vuelve a parsear ni a reescribir localStorage (~360 KB en cada carga). El
   // snapshot del admin no trae ETag: siempre se aplica y borra esta marca.
   const K_STATE_ETAG = 'amx_state_etag_v1';
+
+  // Reseñas de cada ficha leídas de GET /api/resenas (#529), por 'tipo:id':
+  // { up, down, total, lista, siguiente, error, cargando }. Vive solo en memoria: la API
+  // ya responde con caché de 60 s y la ficha se pinta antes con el snapshot.
+  const _opiniones = {};
+  const OPINIONES_POR_PAGINA = 5;
 
   const _putTimers = {};
   // Empuje de admin: reemplaza el blob completo del dominio (debounced).
@@ -357,13 +363,54 @@
       const id = Number(entidadId);
       return read(K.reviews, []).filter((r) => r.tipo === tipo && Number(r.entidadId) === id);
     },
-    // { up, down, total, lista } — lista de más reciente a más antigua.
+    // { up, down, total, lista, siguiente, remota, error, cargando } — lista de más reciente a
+    // más antigua. Desde #529 sale de GET /api/resenas, de 5 en 5 (`remota: true`). Hasta que
+    // llega, o si la API falla, sale del dominio `reviews` del snapshot (`remota: false`),
+    // contando una sola vez cada id: una reseña se aprobó dos veces el 29-oct-2026.
     getOpiniones(tipo, entidadId) {
+      const c = _opiniones[tipo + ':' + Number(entidadId)];
+      if (c && c.lista) {
+        return { up: c.up, down: c.down, total: c.total, lista: c.lista, siguiente: c.siguiente,
+          remota: true, error: !!c.error, cargando: !!c.cargando };
+      }
+      const vistos = new Set();
       const lista = this.getReviewsFor(tipo, entidadId)
-        .slice()
+        .filter((r) => { if (vistos.has(r.id)) return false; vistos.add(r.id); return true; })
         .sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
       const up = lista.filter((r) => r.recomienda === true).length;
-      return { up, down: lista.length - up, total: lista.length, lista };
+      return { up, down: lista.length - up, total: lista.length, lista, siguiente: null,
+        remota: false, error: !!(c && c.error), cargando: !!(c && c.cargando) };
+    },
+    // Pide la primera página de reseñas de la ficha (o la siguiente, con `mas`). No lanza:
+    // si falla, marca `error` y la ficha sigue con lo que tenía. Una sola petición a la vez.
+    async cargarOpiniones(tipo, entidadId, mas) {
+      if (!REMOTE.enabled) return;
+      const clave = tipo + ':' + Number(entidadId);
+      const c = _opiniones[clave] || (_opiniones[clave] = {});
+      if (c.cargando) return c.cargando;
+      if (mas ? !(c.lista && c.siguiente) : !!c.lista) return;
+      const url = REMOTE.base + '/resenas?tipo=' + encodeURIComponent(tipo) + '&id=' + Number(entidadId) +
+        '&n=' + OPINIONES_POR_PAGINA + (mas ? '&antes=' + encodeURIComponent(c.siguiente) : '');
+      c.cargando = (async () => {
+        try {
+          const res = await fetch(url);
+          const j = res.ok ? await res.json() : null;
+          if (!j || !Array.isArray(j.lista)) throw new Error('respuesta ' + res.status);
+          c.lista = mas ? c.lista.concat(j.lista) : j.lista;
+          c.up = Number(j.up) || 0;
+          c.down = Number(j.down) || 0;
+          c.total = Number(j.total) || 0;
+          c.siguiente = j.siguiente || null;
+          c.error = false;
+        } catch (e) {
+          c.error = true;
+        } finally {
+          c.cargando = null;
+          Store._notify();
+        }
+      })();
+      Store._notify();
+      return c.cargando;
     },
     // Envía a la cola de moderación. Devuelve false si no cumple el mínimo
     // (el servidor vuelve a comprobarlo: ver mergeAppend en functions/api/_lib.js).

@@ -3153,6 +3153,21 @@
   cursor: not-allowed;
 }
 
+/* «Ver más reseñas» bajo la lista de una ficha (#529): 5 por página. */
+.amx-v2 .amx-opiniones-mas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e4);
+  margin-top: var(--e4);
+}
+.amx-v2 .amx-opiniones-mas p {
+  margin: 0;
+  font: 12.5px/1.4 var(--mono);
+  letter-spacing: .08em;
+  color: var(--text-muted, inherit);
+}
+
 /* Botón "Denunciar" en cada reseña publicada */
 .amx-v2 .amx-opinion-denunciar {
   min-height: 44px;

@@ -29,7 +29,7 @@
 (function () {
   window.AMX_LEGAL = {
     version: 1,
-    actualizado: '2026-12-05',
+    actualizado: '2026-12-06',
     advertencia: 'La información mostrada es de carácter informativo. Consulta siempre la normativa y fuente oficial vigente.',
     // El aviso de transparencia, en UN solo sitio. Estaba escrito TRES veces con
     // redacciones distintas —FAQ, Legalidad y Acerca— y esa es exactamente la duplicación
@@ -310,6 +310,16 @@
         fechaConsulta: '2026-12-05',
         nota: 'Acuerdo DGRFAFCE/01/2020, nota DOF 5616435, en vigor desde el 22-04-2021. Texto íntegro leído en el DOF el 05-12-2026. Fija qué evalúa cada certificado y quién lo firma, y aprueba los formatos DGRFAFCE-LIC/01, 02 y 03/2003. No fija cuánto tiempo vale un certificado.',
       },
+      'manual-servicios-2026': {
+        titulo: 'Manual de Servicios al Público de la Dirección General del Registro Federal de Armas de Fuego y Control de Explosivos',
+        emisor: 'Secretaría de la Defensa Nacional, Dirección General del Registro Federal de Armas de Fuego y Control de Explosivos',
+        nivel: 1,
+        url: 'https://dof.gob.mx/2026/DEFENSA/Manual_de_Serv_Pub_DGRFAFCE.pdf',
+        urlAlterna: 'https://www.gob.mx/cms/uploads/attachment/file/1003257/Manual_de_Serv._Pub..pdf',
+        pdf: true,
+        fechaConsulta: '2026-12-06',
+        nota: 'Ligas publicadas en el DOF el 24-09-2026 (nota 5799440, «Aviso mediante el cual se dan a conocer las ligas electrónicas para la consulta del Manual de Servicios al Público…»). Leído el 06-12-2026: DEFENSA-02-040 en la p. 285, DEFENSA-02-032 en la p. 220 (mínimo 6 armas) y DEFENSA-02-062 en la p. 406 («de 20 a 40 minutos»).',
+      },
       'acuerdo-simplificacion-2026': {
         titulo: 'Acuerdo por el que se eliminan y se establecen acciones de simplificación y mejora administrativa de trámites que se realizan ante la Secretaría de la Defensa Nacional (DOF 08-06-2026)',
         emisor: 'Secretaría de la Defensa Nacional',
@@ -527,9 +537,8 @@
         resumen: 'El papel que de verdad se llena y entrega. Trae la lista de diez requisitos documentales, el instructivo de llenado, el compromiso que firma el solicitante y dos anexos que casi nadie conoce: la constancia domiciliaria y la constancia de socio activo del club.',
         fuente: 'formato-02-040',
         articulos: [],
-        notaVigencia: 'El instructivo del formato conserva en el pie la leyenda «Mayo de 2021», pero la edicion vigente (Civiles 2026) ya recogio la reforma del 29-05-2025 en cantidades de cartuchos y periodos. Lo que NO se actualizo es el parrafo de calibres: sigue excepcionando solo .38 Super, .38 Comando y 9 mm, y no menciona que la reforma anadio al art. 9o fr. I la excepcion de .22 Magnum, Hornet y TCM ni que paso el .357 y la 5.7x28 al art. 11. Ahi el instructivo y la ley no dicen lo mismo.',
-        revisar: true,
-        nota: 'Decidir caso por caso qué se publica del formato de 2021 y qué se corrige contra la ley de 2025. Los conflictos concretos están marcados en los límites de cada trámite y en las variantes de cada requisito.',
+        fundamento: 'Formato DEFENSA-02-040 Civiles 2026 con su instructivo de llenado (PDF de gob.mx, el mismo archivo desde el 10-06-2026), contrastado con la LFAFE reformada el 29-05-2025',
+        notaVigencia: 'El instructivo conserva en el pie la leyenda «Mayo de 2021», pero la edición vigente (Civiles 2026) ya recogió la reforma del 29-05-2025 en cantidades de cartuchos y periodos. Lo que no se actualizó es el párrafo de calibres: sigue exceptuando solo .38 Super, .38 Comando y 9 mm, y no menciona que la reforma añadió al art. 9o, fr. I, la excepción del .22 Magnum, Hornet y TCM, ni que pasó el .357 y el 5.7x28 al art. 11. Criterio de armado.mx: donde el instructivo desarrolla la ley (lista de requisitos, tres armas por trámite, cartuchos y periodos) se publica el instructivo; donde la contradice (calibres) se publica la ley y se dice en qué difiere; el tope de un arma corta para el domicilio se publica como criterio de la ventanilla, no como límite legal. Cotejado de nuevo el 06-12-2026: el PDF de gob.mx no ha cambiado y el Manual de Servicios al Público (DOF 24-09-2026) no trae el párrafo de calibres.',
       },
       {
         id: 'requisitos-dcam',
@@ -563,6 +572,18 @@
         articulos: [],
         fundamento: 'Acuerdo de simplificación de trámites de la Defensa, DOF 08-06-2026, artículos tercero y cuarto y transitorios Primero y Quinto',
         fuente: 'acuerdo-simplificacion-2026',
+      },
+      {
+        id: 'manual-servicios',
+        orden: 10,
+        rango: 'aviso',
+        rotulo: 'Aviso',
+        titulo: 'Manual de Servicios al Público de la Dirección General del Registro Federal de Armas de Fuego y Control de Explosivos (aviso DOF 24-09-2026)',
+        resumen: 'La ficha de cada uno de los trámites del Registro: tiempos de respuesta, costos, requisitos y formatos anexos. La Defensa dio a conocer sus ligas de consulta en el DOF el 24 de septiembre de 2026.',
+        fundamento: 'Aviso mediante el cual se dan a conocer las ligas electrónicas para la consulta del Manual de Servicios al Público de la DGRFAFyCE, DOF 24-09-2026 (nota 5799440)',
+        fuente: 'manual-servicios-2026',
+        articulos: [],
+        notaVigencia: 'El texto del Manual es anterior al Acuerdo de simplificación y al Reglamento de noviembre de 2026: en el registro de un arma (DEFENSA-02-062) todavía pide la CURP y da «de 20 a 40 minutos», y en el permiso de colección (DEFENSA-02-032) todavía pide la carta membretada del trabajo. El propio aviso aclara que no modifica el Acuerdo, así que en esos trámites se publica el Acuerdo. El Reglamento (art. 122) remite los formatos a un Manual; la versión que lo refleje aún no se publica.',
       },
     ],
     articulos: [
@@ -1136,8 +1157,8 @@
           {
             id: 'ra-lim-una-por-arma',
             texto: 'Se paga una hoja de ayuda por cada arma, y el trámite se resuelve en la misma visita.',
-            fundamento: 'Ficha oficial del trámite DEFENSA-02-062 (plazo de resolución de 20 a 40 minutos) y nota 2 del pliego de requisitos de la DCAM',
-            fuente: 'ficha-02-062',
+            fundamento: 'Acuerdo de simplificación de trámites de la Defensa (DOF 08-06-2026), artículo cuarto, renglón 4: el plazo del DEFENSA-02-062 pasa de 40 minutos a inmediato (la ficha de gob.mx y el Manual de Servicios al Público aún dicen de 20 a 40 minutos); nota 2 del pliego de requisitos de la DCAM',
+            fuente: 'acuerdo-simplificacion-2026',
           },
           {
             id: 'ra-lim-costo-viejo',
@@ -2034,7 +2055,7 @@
         nombre: 'Relación de las armas de la colección',
         original: true,
         copia: 'Se anexa a la solicitud',
-        detalle: 'Lista de las armas que forman la colección, con sus características y el número de folio con que se registró cada una, anexando la manifestación de registro de cada arma. La lista oficial del trámite pide un mínimo de 6 armas, pero el Reglamento de noviembre de 2026 define la colección como «dos o más armas» y no repite ese mínimo: confírmalo en ventanilla. Si la colección incluye armas de uso exclusivo del Ejército, en el mismo formato manifiestas de manera general su valor o significado histórico.',
+        detalle: 'Lista de las armas que forman la colección, con sus características y el número de folio con que se registró cada una, anexando la manifestación de registro de cada arma. La lista oficial del trámite y el Manual de Servicios al Público (septiembre de 2026) piden un mínimo de 6 armas, pero el Reglamento de noviembre de 2026 define la colección como «dos o más armas» y no repite ese mínimo: confírmalo en ventanilla. Si la colección incluye armas de uso exclusivo del Ejército, en el mismo formato manifiestas de manera general su valor o significado histórico.',
         vigencia: 'Para el trámite en curso',
         escenarios: ['*'],
         fundamento: 'Acuerdo de simplificación de trámites de la Defensa (DOF 08-06-2026), artículo tercero, trámite 14 (DEFENSA-02-032), requisito 2 y requisito integrado al formato; Reglamento de la LFAFE (DOF 20-11-2026), artículo 2, fracción VI',
