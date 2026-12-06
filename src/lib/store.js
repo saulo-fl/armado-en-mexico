@@ -188,6 +188,12 @@
   // snapshot del admin no trae ETag: siempre se aplica y borra esta marca.
   const K_STATE_ETAG = 'amx_state_etag_v1';
 
+  // Reseñas de cada ficha leídas de GET /api/resenas (#529), por 'tipo:id':
+  // { up, down, total, lista, siguiente, error, cargando }. Vive solo en memoria: la API
+  // ya responde con caché de 60 s y la ficha se pinta antes con el snapshot.
+  const _opiniones = {};
+  const OPINIONES_POR_PAGINA = 5;
+
   const _putTimers = {};
   // Empuje de admin: reemplaza el blob completo del dominio (debounced).
   function adminSync(domain) {
@@ -357,13 +363,54 @@
       const id = Number(entidadId);
       return read(K.reviews, []).filter((r) => r.tipo === tipo && Number(r.entidadId) === id);
     },
-    // { up, down, total, lista } — lista de más reciente a más antigua.
+    // { up, down, total, lista, siguiente, remota, error, cargando } — lista de más reciente a
+    // más antigua. Desde #529 sale de GET /api/resenas, de 5 en 5 (`remota: true`). Hasta que
+    // llega, o si la API falla, sale del dominio `reviews` del snapshot (`remota: false`),
+    // contando una sola vez cada id: una reseña se aprobó dos veces el 29-oct-2026.
     getOpiniones(tipo, entidadId) {
+      const c = _opiniones[tipo + ':' + Number(entidadId)];
+      if (c && c.lista) {
+        return { up: c.up, down: c.down, total: c.total, lista: c.lista, siguiente: c.siguiente,
+          remota: true, error: !!c.error, cargando: !!c.cargando };
+      }
+      const vistos = new Set();
       const lista = this.getReviewsFor(tipo, entidadId)
-        .slice()
+        .filter((r) => { if (vistos.has(r.id)) return false; vistos.add(r.id); return true; })
         .sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
       const up = lista.filter((r) => r.recomienda === true).length;
-      return { up, down: lista.length - up, total: lista.length, lista };
+      return { up, down: lista.length - up, total: lista.length, lista, siguiente: null,
+        remota: false, error: !!(c && c.error), cargando: !!(c && c.cargando) };
+    },
+    // Pide la primera página de reseñas de la ficha (o la siguiente, con `mas`). No lanza:
+    // si falla, marca `error` y la ficha sigue con lo que tenía. Una sola petición a la vez.
+    async cargarOpiniones(tipo, entidadId, mas) {
+      if (!REMOTE.enabled) return;
+      const clave = tipo + ':' + Number(entidadId);
+      const c = _opiniones[clave] || (_opiniones[clave] = {});
+      if (c.cargando) return c.cargando;
+      if (mas ? !(c.lista && c.siguiente) : !!c.lista) return;
+      const url = REMOTE.base + '/resenas?tipo=' + encodeURIComponent(tipo) + '&id=' + Number(entidadId) +
+        '&n=' + OPINIONES_POR_PAGINA + (mas ? '&antes=' + encodeURIComponent(c.siguiente) : '');
+      c.cargando = (async () => {
+        try {
+          const res = await fetch(url);
+          const j = res.ok ? await res.json() : null;
+          if (!j || !Array.isArray(j.lista)) throw new Error('respuesta ' + res.status);
+          c.lista = mas ? c.lista.concat(j.lista) : j.lista;
+          c.up = Number(j.up) || 0;
+          c.down = Number(j.down) || 0;
+          c.total = Number(j.total) || 0;
+          c.siguiente = j.siguiente || null;
+          c.error = false;
+        } catch (e) {
+          c.error = true;
+        } finally {
+          c.cargando = null;
+          Store._notify();
+        }
+      })();
+      Store._notify();
+      return c.cargando;
     },
     // Envía a la cola de moderación. Devuelve false si no cumple el mínimo
     // (el servidor vuelve a comprobarlo: ver mergeAppend en functions/api/_lib.js).
