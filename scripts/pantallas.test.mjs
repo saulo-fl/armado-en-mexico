@@ -380,7 +380,7 @@ const helpers = {
   amxRequisitosDe: win.amxRequisitosDe, amxLegalFecha: win.amxLegalFecha,
   amxPartirCitas: win.amxPartirCitas, amxReferencias: win.amxReferencias, amxVigenciaCuota: win.amxVigenciaCuota,
   amxImporte: win.amxImporte, amxRotuloEscenarios: win.amxRotuloEscenarios,
-  amxPracticaDe: win.amxPracticaDe, amxTestimonioCita: win.amxTestimonioCita,
+  amxPracticaDe: win.amxPracticaDe, amxTestimonioCita: win.amxTestimonioCita, amxConAviso: win.amxConAviso,
 };
 
 test('el prerender sirve contenido de verdad, no un esqueleto', () => {

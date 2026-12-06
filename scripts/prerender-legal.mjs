@@ -238,7 +238,7 @@ export function renderLegalHtml(corpus, seccion, h) {
       if (t.dependencia) filas += '<dt>Dependencia</dt><dd>' + esc(t.dependencia) + '</dd>';
       if (t.sede) filas += '<dt>Sede</dt><dd>' + esc(t.sede) + '</dd>';
       if (t.habilita) filas += '<dt>Qué habilita</dt><dd>' + esc(t.habilita) + (!t.revisar ? nota(t.fuente, refs) : '') + '</dd>';
-      if (t.noHabilita) filas += '<dt>Qué NO habilita</dt><dd class="amx-leg-no-habilita">' + esc(t.noHabilita) + '</dd>';
+      if (t.noHabilita) filas += '<dt>Qué NO habilita</dt><dd class="amx-leg-no-habilita">' + esc(helpers.amxConAviso(t.noHabilita, t.noHabilitaAviso)) + '</dd>';
       var costo = '';
       if (t.costo) {
         var vigencia = helpers && helpers.amxVigenciaCuota ? helpers.amxVigenciaCuota(t.costo) : '';
@@ -265,7 +265,7 @@ export function renderLegalHtml(corpus, seccion, h) {
     return '<article class="amx-leg amx-v2">' +
       '<nav aria-label="Ruta"><a href="/">Inicio</a> › <a href="/legalidad">Legalidad</a> › Trámites y costos</nav>' +
       '<h1>¿Qué trámites hago y cuánto cuestan?</h1>' +
-      '<p class="amx-leg-intro">' + citado(ex.tramites, refs) + '</p>' +
+      '<p class="amx-leg-intro">' + citado(helpers.amxConAviso(ex.tramites, ex.tramitesAviso), refs) + '</p>' +
       '<p class="amx-leg-advertencia">' + esc(corpus.advertencia) + '</p>' +
       fichasTramite + fuentesHtml(corpus, refs) +
       '</article>';
