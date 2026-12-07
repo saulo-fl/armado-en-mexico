@@ -29,6 +29,21 @@ uv run $R/fotos.py pendientes --estado RECORTABLE --ids   # para encadenar con -
 uv run $R/fotos.py pendientes --web --json         # las que hay que buscar: el input del buscador
 ```
 
+**El estado mide solo el alfa.** Una foto «LISTA» puede mirar a la izquierda, no ser 1:1
+o quedarse bajo 900 px. Por eso `pendientes` imprime además dos bloques (desde el
+6-dic-2026, #536): **lienzo no 1:1** (se reencuadra aquí, sin foto nueva) y **con foto que
+no cumple** (`reemplazar` · `izquierda` · `resolucion`), que es lo que se pide a la
+comunidad. `--exportar` escribe esa lista en `src/data/data-fotos-pendientes.js`
+(generado, no se edita a mano; lo vigila `scripts/fotos-pendientes.test.mjs`). **Regenéralo
+en cada PR que cambie fotos de arma.** Las armas sin foto no van en ese archivo: la web las
+detecta sola con `armaSinFoto`.
+
+El detector de orientación se equivoca en AR, subfusiles y rifles con mira (mide el grosor
+de cada mitad). Lo que diga se revisa en una hoja de contacto y se anota en
+`.claude/skills/fotos-producto/excepciones.json`: `derecha` (el detector se equivocó) o
+`izquierda-aceptada` (el fabricante no publica la lateral derecha). Cada entrada lleva la
+`img` revisada y deja de valer en cuanto la ficha cambia de foto.
+
 Los estados, de menor a mayor coste: `LISTA` · `POR_PROCESAR` (su origen ya está en
 `fotos-fuente/`, solo falta `preparar`) · `RECORTABLE` (**hay original externo ≥900:
 no hace falta buscar nada**) · `RECOMPRIMIR` (solo el WebP servido llega a 900;

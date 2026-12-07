@@ -1,0 +1,23 @@
+{
+ "_nota": "Revisiones humanas de la orientacion que el detector de fotos.py no puede hacer solo. Cada entrada vale SOLO para la foto `img` que se reviso: si la ficha cambia de foto, la entrada deja de aplicar y el censo vuelve a medir. `derecha` = el detector dice izquierda pero el canon apunta a la derecha (AR, subfusiles, rifles con mira: la heuristica del grosor se equivoca). `izquierda-aceptada` = apunta a la izquierda y se acepta porque el fabricante no publica la lateral derecha (decision de Saulo, 31-ago-2026). Se revisa en una hoja de contacto, nunca a ciegas.",
+ "orientacion": [
+  {"id": 50, "img": "imagenes/023_Mendoza_RM22-6000_Nogal.webp", "revision": "izquierda-aceptada", "nota": "Mendoza solo publica las RM22 hacia la izquierda (foto oficial 5906x1329)", "fecha": "2026-08-31"},
+  {"id": 51, "img": "imagenes/024_Mendoza_RM22-6000_Black.webp", "revision": "izquierda-aceptada", "nota": "Mendoza solo publica las RM22 hacia la izquierda", "fecha": "2026-08-31"},
+  {"id": 52, "img": "imagenes/025_Mendoza_RM22-6000_Squad.webp", "revision": "izquierda-aceptada", "nota": "Mendoza solo publica las RM22 hacia la izquierda", "fecha": "2026-08-31"},
+  {"id": 54, "img": "imagenes/027_Mendoza_RM22-3000_Ergonomico.webp", "revision": "izquierda-aceptada", "nota": "Mendoza solo publica las RM22 hacia la izquierda", "fecha": "2026-08-31"},
+  {"id": 55, "img": "imagenes/028_Mendoza_RM22-1000.webp", "revision": "izquierda-aceptada", "nota": "Mendoza solo publica las RM22 hacia la izquierda", "fecha": "2026-08-31"},
+  {"id": 69, "img": "imagenes/099_Ruger_AR-556.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 73, "img": "imagenes/103_Rock_River_Arms_LAR-15.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 75, "img": "imagenes/105_IWI_Galil_ACE_31.webp", "revision": "derecha", "nota": "culata plegable a la izquierda", "fecha": "2026-12-06"},
+  {"id": 80, "img": "imagenes/096_Tippmann_M4-22_Elite.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 81, "img": "imagenes/097_Tippmann_M4-22_Redline.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 82, "img": "imagenes/098_Tippmann_M4-22_OD-Green.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 83, "img": "imagenes/110_Emtan_MZ-9S.webp", "revision": "derecha", "nota": "subfusil: brace a la izquierda", "fecha": "2026-12-06"},
+  {"id": 114, "img": "imagenes/SIG_MPX.webp", "revision": "derecha", "nota": "subfusil: brace a la izquierda", "fecha": "2026-12-06"},
+  {"id": 147, "img": "imagenes/Winchester_XPR_6.5_Creedmoor.webp", "revision": "derecha", "nota": "rifle con mira: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 190, "img": "imagenes/System_Defence_SD-15_Combat.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 191, "img": "imagenes/System_Defence_SD-15_Tactical.webp", "revision": "derecha", "nota": "AR inclinado: culata abajo a la izquierda", "fecha": "2026-12-06"},
+  {"id": 201, "img": "imagenes/Franchi_Horizon_Elite_.300_Win_Mag.webp", "revision": "derecha", "nota": "rifle con mira: culata a la izquierda", "fecha": "2026-12-06"},
+  {"id": 267, "img": "imagenes/Tippmann_M4-22_LTE_Accents_Wolf_Grey.webp", "revision": "derecha", "nota": "AR: culata a la izquierda", "fecha": "2026-12-06"}
+ ]
+}
