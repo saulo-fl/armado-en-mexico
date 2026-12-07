@@ -210,6 +210,43 @@ try {
     process.stdout.write(reales.length ? 'x' : '.');
   }
 
+  // Videos propios con más de uno (#527): la fila de miniaturas bajo el reproductor.
+  // Se pulsa la segunda y se exige que el reproductor cambie a ESE video (iframe con
+  // su id) y que quede marcada. La Ruger 10/22 tiene dos reviews de Armas M&S; si
+  // pierde una, cambia aquí la ficha.
+  const conLista = { ruta: '/rifles/ruger-10-22', segundo: 'DrFCGoNxJwE' };
+  {
+    const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
+    const suyos = [];
+    pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
+    pagina.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const donde = (m.location() && m.location().url) || '';
+      if (/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/.test(donde)) return;
+      suyos.push(m.text().split('\n')[0] + (donde ? ' ← ' + donde : ''));
+    });
+    try {
+      await pagina.goto(raiz + conLista.ruta, { waitUntil: 'networkidle2', timeout: 30000 });
+      await pagina.waitForSelector('.amx-video-miniatura', { timeout: 10000 });
+      const n = await pagina.$$eval('.amx-video-miniatura', (bs) => bs.length);
+      if (n < 2) throw new Error(`esperaba 2 miniaturas o más y hay ${n}`);
+      await pagina.$$eval('.amx-video-miniatura', (bs) => { bs[1].scrollIntoView(); bs[1].click(); });
+      await pagina.waitForSelector(`.amx-video-lista iframe[src*="youtube-nocookie.com/embed/${conLista.segundo}"]`, { timeout: 10000 });
+      const marcada = await pagina.$$eval('.amx-video-miniatura', (bs) => bs[1].getAttribute('aria-pressed'));
+      if (marcada !== 'true') throw new Error('la miniatura elegida no queda marcada (aria-pressed)');
+      await new Promise((ok) => setTimeout(ok, 1500));
+      suyos.push(...await bloqueosCsp(pagina));
+    } catch (e) {
+      suyos.push('videos: ' + e.message.split('\n')[0]);
+    }
+    await pagina.close();
+    revisadas++;
+    const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
+    if (reales.length) fallos.push({ ruta: conLista.ruta + ' (miniaturas de video)', motivos: [...new Set(reales)] });
+    process.stdout.write(reales.length ? 'x' : '.');
+  }
+
   // Reseña y denuncia (#530): el widget solo existe tras votar o empezar a escribir, así que
   // cargar la página no lo prueba. Se exige que Turnstile entregue su token (en local, la
   // clave de prueba de Cloudflare siempre lo da) y que no haya bloqueos de la CSP.

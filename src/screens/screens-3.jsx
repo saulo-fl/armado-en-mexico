@@ -143,7 +143,7 @@ function CalibresScreen({ onNav, onAbrirCalibre }) {
 
       {window.amxVideos('guia-calibres').length > 0 && <React.Fragment>
         <window.CintaDymo chica>{window.amxVideos('guia-calibres').length > 1 ? 'Videos' : 'Video'}</window.CintaDymo>
-        <window.TeleVideo videos={window.amxVideos('guia-calibres')} titulo="Todos los cartuchos .38, 9 mm y .357" />
+        <window.VideoLista videos={window.amxVideos('guia-calibres')} titulo="Todos los cartuchos .38, 9 mm y .357" />
       </React.Fragment>}
 
       <window.CintaDymo chica>Para empezar</window.CintaDymo>
