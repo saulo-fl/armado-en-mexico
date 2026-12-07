@@ -52,7 +52,7 @@ export const FUENTES = {
   style: ['https://fonts.googleapis.com'],
   font: ['https://fonts.gstatic.com'],
   frame: [
-    'https://www.youtube-nocookie.com',       // videos de las fichas (TeleVideo y «Despiece»)
+    'https://www.youtube-nocookie.com',       // videos de las fichas (VideoLista y «Despiece»)
     'https://challenges.cloudflare.com',      // el iframe de Turnstile
   ],
   connect: ['https://cloudflareinsights.com'], // el beacon envía ahí sus métricas

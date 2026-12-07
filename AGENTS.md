@@ -527,13 +527,15 @@ llevaban siete semanas invisibles —, «DCAM Monterrey» en 117 armas y 113 pre
 viejos. **Publicar no es desplegar.** Después de tocar `data.js` o `DEFAULT_PAGES`,
 resiembra D1 y compruébalo como visitante, no por la API.
 
-## Videos de la tele antigua
+## Videos de las fichas
 
 Las fichas de arma, de munición y de calibre, y la portada de la Guía de calibres, muestran
-videos de YouTube dentro de una tele antigua **solo si tienen video**: sin video no se monta
-nada. Los elige Saulo **a mano** (18-oct-2026): reviews de Armas M&S, videos de calibre de
+videos de YouTube **solo si tienen video**: sin video no se monta nada. Se ven en un cuadro
+16:9 simple (`VideoLista` → `VideoSimple`, `ui.jsx`) y, si hay más de uno, con una fila de
+miniaturas debajo para cambiar de video (Saulo, 6-dic-2026, #527: se retiró la tele antigua).
+El iframe de YouTube no se pide hasta el clic. Los elige Saulo **a mano** (18-oct-2026): reviews de Armas M&S, videos de calibre de
 M&S Army y, en el futuro, de creadores que lo hayan autorizado.
-- **World of Guns no va en la tele** (Saulo, 29-nov-2026). Los videos de despiece del canal
+- **World of Guns va aparte de los videos propios** (Saulo, 29-nov-2026). Los videos de despiece del canal
   **oficial** del juego (Noble Empire, `@NobleEmpire`) van en `POR_ARMA_WOG` (`data-videos.js`),
   uno por arma, y salen en su propia sección «Despiece» (`SeccionDespiece`/`VideoSimple`,
   `ui.jsx`): una incrustación simple 16:9 que tampoco pide el iframe hasta el clic. Solo el arma
@@ -548,10 +550,6 @@ M&S Army y, en el futuro, de creadores que lo hayan autorizado.
   que se meta por el admin. El campo `youtube` del admin sigue funcionando, detrás de los fijos.
 - `scripts/videos.test.mjs` falla si un video apunta a una ficha que ya no existe: si una
   conciliación borra o renombra una ficha con video, hay que moverlo o quitarlo.
-- La tele es `public/imagenes/tele-antigua.webp` (1482x1131), una fotografía con la pantalla
-  recortada; el video va detrás, en el hueco (`TELE_HUECO` en `TeleVideo`, `ui.jsx`). La
-  fuente y los recortes están en `Assets del Sitio/tele/`, fuera del repo. Si cambia la foto,
-  hay que volver a medir el hueco y la perilla (`.amx-tele-perilla` en `estilo.css`).
 
 ## Mejoras futuras opcionales (NO hacer ahora)
 

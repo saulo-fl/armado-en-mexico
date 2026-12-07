@@ -265,7 +265,7 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
           </div>
         </section>}
 
-      {/* ── LA TELE — el video del modelo (solo si hay) ───────────────── */}
+      {/* ── VIDEOS — los del modelo (solo si hay) ─────────────────────── */}
       <window.SeccionVideo videos={window.amxVideos('arma', arma)} titulo={arma.nombre} padX={PAD} gap={SEC} />
 
       {/* ── DESPIECE — World of Guns, solo el modelo exacto (solo si hay) ── */}

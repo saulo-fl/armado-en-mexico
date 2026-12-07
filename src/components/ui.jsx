@@ -2875,102 +2875,34 @@ function HistorialPrecios({ historial, manualById, movil }) {
 window.HistorialPrecios = HistorialPrecios;
 
 // ──────────────────────────────────────────────────────────────
-// LA TELE ANTIGUA — videos de YouTube elegidos a mano (data-videos.js)
+// VIDEOS — incrustación simple de YouTube (data-videos.js)
 // ──────────────────────────────────────────────────────────────
-// La tele es una fotografía (tele-antigua.webp) con la pantalla recortada en
-// transparente; el video va DETRÁS, en el hueco. El iframe no se pide hasta que
-// el visitante toca la pantalla: la ficha no carga YouTube para quien no lo vea.
-// Con más de un video, la perilla de canales y el botón del pie cambian de
-// canal. Sin videos no se monta nada: nunca hay una tele vacía.
-// Hueco de la pantalla en % de la foto (medido en el recorte de 1482x1131, 18-oct-2026),
-// con medio punto de más por lado para que el bisel tape el canto del video.
-const TELE_HUECO = { left: 11.61 - 0.5, top: 26.26 - 0.6, width: 58.77 + 1.0, height: 53.49 + 1.2 };
-function TeleVideo({ videos, titulo }) {
-  const [canal, setCanal] = React.useState(0);
-  const [encendida, setEncendida] = React.useState(false);
-  const clave = videos.map((x) => x.id).join(',');
-  React.useEffect(() => { setCanal(0); setEncendida(false); }, [clave]);
-  if (!videos.length) return null;
-  const vid = videos[Math.min(canal, videos.length - 1)];
-  const varios = videos.length > 1;
-  const cambiar = () => setCanal((c) => (c + 1) % videos.length);
-  const hueco = {
-    left: TELE_HUECO.left + '%', top: TELE_HUECO.top + '%',
-    width: TELE_HUECO.width + '%', height: TELE_HUECO.height + '%',
-  };
-  return (
-    <figure className="amx-tele">
-      <div className="amx-tele-caja">
-        <div className="amx-tele-pantalla" style={hueco}>
-          {encendida ?
-            <iframe key={vid.id}
-              src={`https://www.youtube-nocookie.com/embed/${vid.id}?rel=0&autoplay=1&modestbranding=1`}
-              title={'Video: ' + titulo}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen /> :
-            <button type="button" className="amx-tele-boton" onClick={() => setEncendida(true)}
-              aria-label={'Reproducir el video: ' + titulo}>
-              <img key={vid.id} src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`} alt="" loading="lazy" />
-              <span className="amx-tele-sello" aria-hidden="true"><span className="amx-sello">▶ Ver video</span></span>
-            </button>}
-        </div>
-        <img className="amx-tele-mueble" src="imagenes/tele-antigua.webp" alt=""
-          width="1482" height="1131" loading="lazy" decoding="async" />
-        {/* La perilla de la foto. Duplica al botón del pie, que es el accesible:
-            a ~25 px en móvil no llega al blanco táctil de 44 px. */}
-        {varios && <button type="button" className="amx-tele-perilla" onClick={cambiar}
-          tabIndex={-1} aria-hidden="true" title="Cambiar de canal" />}
-      </div>
-      <figcaption className="amx-tele-pie">
-        <a className="amx-tele-canal" href={'https://www.youtube.com/watch?v=' + vid.id}
-          target="_blank" rel="noopener noreferrer">{vid.canal.nombre} en YouTube ↗</a>
-        {varios && <button type="button" className="amx-tele-cambiar" onClick={cambiar}>
-          Canal {canal + 1} de {videos.length} · Cambiar ›
-        </button>}
-      </figcaption>
-    </figure>
-  );
-}
-window.TeleVideo = TeleVideo;
-
-// La sección «Video» de una ficha: la cinta y la tele, o nada si no hay videos.
-function SeccionVideo({ videos, titulo, padX, gap }) {
-  if (!videos || !videos.length) return null;
-  return (
-    <section style={{ padding: `${gap}px ${padX}px 0` }} aria-labelledby="ficha-video">
-      <window.CintaDymo id="ficha-video">{videos.length > 1 ? 'Videos' : 'Video'}</window.CintaDymo>
-      <TeleVideo videos={videos} titulo={titulo} />
-    </section>
-  );
-}
-window.SeccionVideo = SeccionVideo;
-
-// ──────────────────────────────────────────────────────────────
-// DESPIECE — el video de World of Guns del modelo exacto (data-videos.js)
-// ──────────────────────────────────────────────────────────────
-// Incrustación simple, sin tele (Saulo, 29-nov-2026): el cuadro 16:9 del video y
-// el crédito debajo. Como en la tele, el iframe no se pide hasta que el visitante
-// toca la miniatura: la ficha no carga YouTube para quien no lo vea.
-function VideoSimple({ video, titulo }) {
-  const [activo, setActivo] = React.useState(false);
-  React.useEffect(() => { setActivo(false); }, [video.id]);
+// El cuadro 16:9 del video y el crédito debajo. Primero fue el del despiece de
+// World of Guns (Saulo, 29-nov-2026); desde el 6-dic-2026 (#527) también el de
+// los videos propios, que antes iban dentro de una tele antigua.
+// El iframe no se pide hasta que el visitante toca la miniatura: la ficha no
+// carga YouTube para quien no lo vea. `iniciar` lo pide ya: al elegir otro video
+// en la fila de miniaturas, ese clic ya es la intención de verlo.
+function VideoSimple({ video, titulo, credito, iniciar }) {
+  const [activo, setActivo] = React.useState(!!iniciar);
+  React.useEffect(() => { setActivo(!!iniciar); }, [video.id, iniciar]);
   return (
     <figure className="amx-video-simple">
       <div className="amx-video-simple-cuadro">
         {activo ?
-          <iframe
+          <iframe key={video.id}
             src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1&modestbranding=1`}
             title={titulo}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen /> :
           <button type="button" className="amx-video-simple-boton" onClick={() => setActivo(true)}
             aria-label={'Reproducir: ' + titulo}>
-            <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+            <img key={video.id} src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
             <span className="amx-video-simple-play" aria-hidden="true" />
           </button>}
       </div>
       <figcaption className="amx-video-simple-pie">
-        <span>Animación de <i>World of Guns: Gun Disassembly</i></span>
+        {credito && <span>{credito}</span>}
         <a href={'https://www.youtube.com/watch?v=' + video.id} target="_blank" rel="noopener noreferrer">
           {video.canal.nombre} en YouTube ↗</a>
       </figcaption>
@@ -2979,13 +2911,59 @@ function VideoSimple({ video, titulo }) {
 }
 window.VideoSimple = VideoSimple;
 
+// Los videos propios de una ficha (Armas M&S, M&S Army): el reproductor del
+// elegido y, con más de uno, una fila de miniaturas debajo para cambiar de video
+// (Saulo, 6-dic-2026). Sin videos no se monta nada.
+function VideoLista({ videos, titulo }) {
+  const [actual, setActual] = React.useState(0);
+  const [elegido, setElegido] = React.useState(false);
+  const clave = videos.map((x) => x.id).join(',');
+  React.useEffect(() => { setActual(0); setElegido(false); }, [clave]);
+  if (!videos.length) return null;
+  const i = Math.min(actual, videos.length - 1);
+  return (
+    <div className="amx-video-lista">
+      <VideoSimple video={videos[i]} titulo={'Video: ' + titulo} iniciar={elegido} />
+      {videos.length > 1 && <ul className="amx-video-miniaturas" aria-label="Elegir video">
+        {videos.map((x, n) => (
+          <li key={x.id}>
+            <button type="button" className="amx-video-miniatura" aria-pressed={n === i}
+              onClick={() => { setActual(n); setElegido(true); }}>
+              <img src={`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180" />
+              <span>Video {n + 1} · {x.canal.nombre}</span>
+            </button>
+          </li>
+        ))}
+      </ul>}
+    </div>
+  );
+}
+window.VideoLista = VideoLista;
+
+// La sección «Video» de una ficha: la cinta y los videos, o nada si no hay.
+function SeccionVideo({ videos, titulo, padX, gap }) {
+  if (!videos || !videos.length) return null;
+  return (
+    <section style={{ padding: `${gap}px ${padX}px 0` }} aria-labelledby="ficha-video">
+      <window.CintaDymo id="ficha-video">{videos.length > 1 ? 'Videos' : 'Video'}</window.CintaDymo>
+      <VideoLista videos={videos} titulo={titulo} />
+    </section>
+  );
+}
+window.SeccionVideo = SeccionVideo;
+
+// ──────────────────────────────────────────────────────────────
+// DESPIECE — el video de World of Guns del modelo exacto (data-videos.js)
+// ──────────────────────────────────────────────────────────────
+
 function SeccionDespiece({ arma, padX, gap }) {
   const video = window.amxDespiece && window.amxDespiece(arma);
   if (!video) return null;
   return (
     <section style={{ padding: `${gap}px ${padX}px 0` }} aria-labelledby="ficha-despiece">
       <window.CintaDymo id="ficha-despiece">Despiece</window.CintaDymo>
-      <VideoSimple video={video} titulo={'Despiece de ' + arma.nombre + ' (World of Guns)'} />
+      <VideoSimple video={video} titulo={'Despiece de ' + arma.nombre + ' (World of Guns)'}
+        credito={<React.Fragment>Animación de <i>World of Guns: Gun Disassembly</i></React.Fragment>} />
     </section>
   );
 }
