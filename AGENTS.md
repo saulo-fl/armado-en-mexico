@@ -571,11 +571,6 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   cola. **La decisión de publicar sigue siendo humana**: la IA ordena la cola, no la
   sustituye. Pedido explícito de Saulo (25-ago-2026).
 
-- **Engrosar la sección «Historia» de cada arma con investigación real.** Hoy
-  `arma.historia` sale del builder de `data.js` y mide 58/118/982 caracteres
-  (mín/media/máx): en la mayoría son dos frases. Es el contenido con más valor
-  divulgativo y de GEO de toda la ficha, y el que menos peso tiene. Pedido
-  explícito de Saulo (25-ago-2026) para una sesión dedicada.
 - **`TopNav` sigue desbordando por debajo de ~1140px** y mete scroll horizontal en TODO
   el sitio. El 26-ago-2026 se retiró el rótulo `ENCICLOPEDIA TÁCTICA · ED. 2026`, que
   liberó unos 280px —antes reventaba en casi cualquier escritorio—, pero **no bastó**:
@@ -597,7 +592,7 @@ Inicio y Fin). Al agregar o cerrar una mejora, hazlo ahí; esta lista es el deta
   hoja de aprobación; lo que falta es material. El estándar acordado es **lateral
   derecha sobre lienzo 1:1**.
 
-Ya hechas (no rehacer): reseñas en su propia tabla de D1 con «Ver más reseñas» de 5 en 5 (#529, 6-dic-2026; `functions/api/_resenas.js`) · Turnstile en reseñas, denuncias y reporte web (#530, 30-nov-2026; `functions/api/_turnstile.js`) · precompilación de los `.jsx` con Babel CLI · React en builds de
+Ya hechas (no rehacer): historia investigada con fuentes en las 285 armas (#531, 6-dic-2026; vive en `src/data/data-historias.js`, se edita ahí y no en el panel, y cada ficha pide solo la suya en `historias/<id>.json`: no viaja en `data.js` ni en `/api/state`) · reseñas en su propia tabla de D1 con «Ver más reseñas» de 5 en 5 (#529, 6-dic-2026; `functions/api/_resenas.js`) · Turnstile en reseñas, denuncias y reporte web (#530, 30-nov-2026; `functions/api/_turnstile.js`) · precompilación de los `.jsx` con Babel CLI · React en builds de
 producción · `imagenes/` a WebP · URLs legibles por tipo y modelo · prerender estático
 con `sitemap.xml` y `robots.txt` · iconos separados por tamaño de uso.
 
