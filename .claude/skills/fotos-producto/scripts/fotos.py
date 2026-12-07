@@ -861,6 +861,19 @@ def autocheck(args=None):
             "usa r.niveles, que lo resuelve semaforo()")
     assert "r.niveles" in cuerpo_hoja, "la hoja tiene que leer los niveles de semaforo()"
 
+    # motivos_comunidad (#536): que se le pide a la comunidad. forma = (lado, 1:1, canon)
+    mc = motivos_comunidad
+    assert mc("LISTA", (1200, True, "derecha")) == [], "foto que cumple: nada que pedir"
+    assert mc("LISTA", (1200, True, "izquierda")) == ["izquierda"]
+    assert mc("LISTA", (1200, True, "izquierda"), "derecha") == [], "el detector se equivoco"
+    assert mc("LISTA", (1200, True, "izquierda"), "izquierda-aceptada") == [], "Mendoza RM22"
+    assert mc("LISTA", (899, True, "derecha")) == ["resolucion"] and mc("LISTA", (900, True, "derecha")) == []
+    assert mc("LISTA", (500, True, "izquierda")) == ["izquierda", "resolucion"]
+    assert mc("LISTA", (1200, False, "derecha")) == [], "el lienzo se reencuadra, no se pide"
+    assert mc("RESUSTITUIR", (448, False, "derecha")) == ["reemplazar"]
+    assert mc("SIN_FOTO", None) == [] and mc("RESUSTITUIR", None) == [], "sin foto: lo detecta la web"
+    assert mc("RECORTABLE", (1200, True, "izquierda")) == [], "se arregla aqui, sin pedir nada"
+
     print("autocheck: ok")
     return 0
 
@@ -879,6 +892,86 @@ ESTADOS = {
     "SIN_FOTO":    "sin foto y sin origen: hace falta CONSEGUIR la foto",
 }
 NECESITAN_WEB = ("SIN_FOTO", "RESUSTITUIR")
+
+# Lo que se le pide a la comunidad (issue #536, 6-dic-2026): fotos de las armas que la
+# tienen pero no cumplen el estandar. Las que NO tienen foto no van aqui: la web las
+# detecta sola (`armaSinFoto`), asi una alta nueva no obliga a regenerar nada.
+MOTIVOS = {
+    "reemplazar": "la foto actual no sirve: fondo opaco, cortada, de escena o muy chica",
+    "izquierda":  "el canon apunta a la izquierda",
+    "resolucion": f"menos de {MIN_LADO} px de lado mayor",
+}
+EXCEPCIONES = Path(__file__).resolve().parents[1] / "excepciones.json"
+EXPORTADO = DATOS / "data-fotos-pendientes.js"
+
+
+def _excepciones():
+    """{id: (img, revision)} de `excepciones.json`. Vale solo para la foto revisada."""
+    if not EXCEPCIONES.exists():
+        return {}
+    datos = json.loads(EXCEPCIONES.read_text("utf-8"))
+    return {e["id"]: (e["img"], e["revision"]) for e in datos.get("orientacion", [])}
+
+
+def _forma(arma):
+    """(lado mayor, es 1:1, canon) de la foto SERVIDA, o None si no hay foto propia."""
+    if sin_foto_propia(arma.get("img")):
+        return None
+    try:
+        with Image.open(PUBLICO / str(arma["img"]).split("?")[0]) as im:
+            w, h = im.size
+            alfa = np.asarray(im.convert("RGBA").getchannel("A"))
+    except Exception:
+        return None
+    return max(w, h), w == h, orientacion(alfa)[0]
+
+
+def motivos_comunidad(estado, forma, revision=None):
+    """Que se le pide a la comunidad de un arma. Funcion pura: la fija `autocheck`.
+
+    `revision` sale de `excepciones.json` y solo cuenta si la foto revisada es la que
+    se sirve hoy: `derecha` (el detector se equivoco) e `izquierda-aceptada` (el
+    fabricante no publica la lateral derecha) apagan el motivo «izquierda».
+    El lienzo que no es 1:1 NO se pide: se reencuadra sin foto nueva (`reencuadrar`).
+    """
+    if forma is None:
+        return []
+    lado, _cuadrado, canon = forma
+    if estado == "RESUSTITUIR":
+        return ["reemplazar"]
+    if estado != "LISTA":
+        return []
+    m = []
+    if canon == "izquierda" and revision not in ("derecha", "izquierda-aceptada"):
+        m.append("izquierda")
+    if lado < MIN_LADO:
+        m.append("resolucion")
+    return m
+
+
+def exportar_pendientes(filas):
+    """Escribe `src/data/data-fotos-pendientes.js`. Ordenado y sin fecha: si nada
+    cambio, el archivo sale identico y no ensucia el diff."""
+    lineas = [f"  {f['id']}: [{', '.join(repr(m) for m in f['motivos'])}],"
+              for f in sorted(filas, key=lambda f: f["id"]) if f["motivos"]]
+    cuerpo = "\n".join([
+        "// Armado en México — Copyright (C) 2026 Saulo Flores León",
+        "// SPDX-License-Identifier: AGPL-3.0-or-later",
+        "//",
+        "// GENERADO por `uv run .claude/skills/fotos-producto/scripts/fotos.py pendientes --exportar`.",
+        "// No se edita a mano: se regenera en cada PR que cambie fotos de arma.",
+        "//",
+        "// Armas que TIENEN foto pero no cumplen el estandar (lateral derecha, lienzo 1:1, fondo",
+        "// transparente, >= 900 px), y para las que se pide ayuda a la comunidad (#536). Las que no",
+        "// tienen foto no estan aqui: la web las detecta sola (armaSinFoto).",
+        *[f"//   {k:<11} {v}" for k, v in MOTIVOS.items()],
+        "window.AMX_FOTOS_PENDIENTES = {",
+        *lineas,
+        "};",
+        "",
+    ])
+    EXPORTADO.write_bytes(cuerpo.encode("utf-8"))
+    return len(lineas)
 
 
 def _estado(arma):
@@ -966,6 +1059,7 @@ def pendientes(args):
     """
     db = catalogo()
     vistos = _veredictos()
+    revisadas = _excepciones()
     filas = []
     for a in db:
         est, px, mejor = _estado(a)
@@ -979,7 +1073,14 @@ def pendientes(args):
                 est, nota = "RESUSTITUIR", "sin origen util: " + "; ".join(v.get("notas") or [])
             elif v.get("color"):
                 nota = f"ya procesada, sale {v['color']}: pendiente de aprobar en la hoja"
+        forma = _forma(a) if est in ("LISTA", "RESUSTITUIR") else None
+        img, revision = revisadas.get(a["id"], (None, None))
+        if img != str(a.get("img") or "").split("?")[0]:
+            revision = None                # la foto cambio desde que se reviso
         filas.append({
+            "motivos": motivos_comunidad(est, forma, revision),
+            "reencuadrar": bool(forma and est == "LISTA" and not forma[1]),
+            "canon": forma[2] if forma else "", "lado": forma[0] if forma else 0,
             "nota": nota,
             "clase": "arma", "id": a["id"], "marca": a.get("marca") or "",
             "marca_clave": _sin_tildes(a.get("marca") or "").lower().strip(),
@@ -988,6 +1089,9 @@ def pendientes(args):
             "estado": est, "mejor_px": px,
             "mejor_origen": mejor.name if mejor else "",
         })
+    if args.exportar:
+        n = exportar_pendientes(filas)
+        print(f"{EXPORTADO.relative_to(REPO)}: {n} armas piden foto a la comunidad")
     if args.estado:
         filas = [f for f in filas if f["estado"] == args.estado]
     elif args.web:
@@ -1013,6 +1117,15 @@ def pendientes(args):
         # en 26 + 1 y alguien investiga czub.cz dos veces.
         por_marca = Counter(f["marca_clave"] or "(sin marca)" for f in web)
         print("  " + " | ".join(f"{m} {n}" for m, n in por_marca.most_common()))
+    reencuadrar = [f["id"] for f in filas if f["reencuadrar"]]
+    if reencuadrar:
+        print(f"{chr(10)}lienzo no 1:1, se reencuadran sin foto nueva: {len(reencuadrar)}")
+        print("  " + ",".join(map(str, reencuadrar)))
+    pide = [f for f in filas if f["motivos"]]
+    if pide:
+        print(f"{chr(10)}con foto que no cumple, se pide a la comunidad: {len(pide)}")
+        c = Counter(m for f in pide for m in f["motivos"])
+        print("  " + " | ".join(f"{m} {c[m]}" for m in MOTIVOS if c.get(m)))
     return 0
 
 
@@ -1242,6 +1355,8 @@ def main():
     p.add_argument("--ids", action="store_true", help="solo los ids, en coma: para --solo")
     p.add_argument("--estado", choices=sorted(ESTADOS), help="filtra por un estado")
     p.add_argument("--web", action="store_true", help=f"solo los que necesitan web: {' y '.join(NECESITAN_WEB)}")
+    p.add_argument("--exportar", action="store_true",
+                   help="escribe src/data/data-fotos-pendientes.js (lo que la web pide a la comunidad)")
     p.set_defaults(fn=pendientes)
 
     args = ap.parse_args()
