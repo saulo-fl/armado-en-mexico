@@ -46,7 +46,7 @@ const win = {};
 const ctx = createContext({ window: win, console });
 ctx.window = win;
 for (const f of ['data-precios.js', 'data.js', 'data-extra.js', 'data-traumaticas.js', 'data-soporte.js',
-                 'data-legal.js', 'data-entrevista.js', 'data-accesorios.js', 'data-municiones.js']) {
+                 'data-legal.js', 'data-entrevista.js', 'data-accesorios.js', 'data-municiones.js', 'data-historias.js']) {
   runInContext(readFileSync(join(SRC, 'data', f), 'utf8'), ctx, { filename: f });
 }
 runInContext(readFileSync(join(SRC, 'lib', 'legal.js'), 'utf8'), ctx, { filename: 'legal.js' });
@@ -54,12 +54,22 @@ const LEGAL = win.AMX_LEGAL;
 if (!LEGAL || !LEGAL.requisitos || LEGAL.requisitos.length === 0) throw new Error('data-legal.js no cargó');
 const ENTREVISTA = win.AMX_ENTREVISTA;
 if (!ENTREVISTA || !ENTREVISTA.preguntas || !ENTREVISTA.preguntas.length) throw new Error('data-entrevista.js no cargó');
-// Fuentes de la historia de un arma (#531): lista con enlaces bajo «Contexto».
-const fuentesHistoria = (id) => {
-  const fs = win.historiaFuentes(id);
-  if (!fs.length) return '';
-  return `<h3>Fuentes</h3><ul>${fs.map((f) => `<li><a href="${esc(f.url)}" rel="noopener">${esc(f.titulo)}</a>${f.editor ? ' · ' + esc(f.editor) : ''}</li>`).join('')}</ul>`;
+// Historia de un arma (#531): vive en data-historias.js. Aquí va al HTML prerenderizado
+// (bajo «Contexto», con sus fuentes) y se parte en out/historias/<id>.json, que es lo que
+// la ficha pide al abrirse (window.cargarHistoria en data.js).
+const HISTORIAS = win.AMX_HISTORIAS || {};
+if (!Object.keys(HISTORIAS).length) throw new Error('data-historias.js no cargó');
+const historiaHtml = (id) => {
+  const h = HISTORIAS[id];
+  if (!h || !h.texto) return '';
+  const fs = h.fuentes || [];
+  return `<h2>Contexto</h2>${win.historiaParrafos(h.texto).map((p) => `<p>${esc(p)}</p>`).join('')}`
+    + (fs.length ? `<h3>Fuentes</h3><ul>${fs.map((f) => `<li><a href="${esc(f.url)}" rel="noopener">${esc(f.titulo)}</a>${f.editor ? ' · ' + esc(f.editor) : ''}</li>`).join('')}</ul>` : '');
 };
+mkdirSync(join(OUT, 'historias'), { recursive: true });
+for (const [id, h] of Object.entries(HISTORIAS)) {
+  writeFileSync(join(OUT, 'historias', id + '.json'), JSON.stringify({ texto: h.texto, fuentes: h.fuentes || [] }), 'utf8');
+}
 const ARMAS = win.DB || [], ACCESORIOS = win.ACCESORIOS || [], MUNICIONES = win.MUNICIONES || [];
 if (!ARMAS.length) throw new Error('No se cargaron las armas: revisa data.js');
 
@@ -303,7 +313,7 @@ ${dl([['Marca', a.marca], ['Tipo', mayus(tipoNom)], ['Calibre', a.calibre], ['Ca
       ['Precio de referencia', a.priceExact]])}
 ${notaErrata(histArma(a.id))}
 ${a.legalTit ? `<h2>Situación legal en México</h2><p><strong>${esc(a.legalTit)}.</strong> ${esc(a.legalDesc || '')}</p>` : ''}
-${a.historia ? `<h2>Contexto</h2>${win.historiaParrafos(a.historia).map((p) => `<p>${esc(p)}</p>`).join('')}${fuentesHistoria(a.id)}` : ''}
+${historiaHtml(a.id)}
 <p><small>Información divulgativa basada en la Ley Federal de Armas de Fuego y Explosivos y en el catálogo oficial DCAM/SEDENA. No se comercializan armas de fuego.</small></p>
 </article>`,
   });
