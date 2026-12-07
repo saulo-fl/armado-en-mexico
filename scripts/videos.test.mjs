@@ -3,7 +3,7 @@
 // Software libre bajo AGPL-3.0. Sujeto además a los términos adicionales
 // (§7 c, e) de TERMINOS-ADICIONALES.md, en la raíz del repositorio.
 
-// Pruebas de los videos de la tele (src/data/data-videos.js) — `node --test scripts/videos.test.mjs`
+// Pruebas de los videos de las fichas (src/data/data-videos.js) — `node --test scripts/videos.test.mjs`
 // A diferencia de vitrina.test.mjs, aquí SÍ se cruza con el catálogo real: lo que
 // se vigila es que cada video apunte a una ficha que existe. Si una conciliación
 // borra o renombra una ficha con video, esta prueba debe fallar.
@@ -34,11 +34,11 @@ test('cada arma con video existe en data.js', () => {
   assert.deepEqual(faltan, [], 'armas con video que no están en el catálogo');
 });
 
-test('World of Guns: fuera de la tele, canal oficial y solo el modelo exacto', () => {
+test('World of Guns: aparte de los videos propios, canal oficial y solo el modelo exacto', () => {
   for (const x of Object.values(POR_ARMA_WOG)) {
     assert.equal(x.canal, CANALES.wog, `video de World of Guns con otro canal: ${x.id}`);
   }
-  // No entra a la tele: la Buck Mark sigue con su review sola y la Glock 19 no tiene tele.
+  // No entra con los propios: la Buck Mark sigue con su review sola y la Glock 19 no tiene videos propios.
   assert.deepEqual(window.amxVideos('arma', { id: 17 }).map((x) => x.canal.nombre), ['Armas M&S']);
   assert.deepEqual(window.amxVideos('arma', { id: 40 }), []);
   assert.equal(window.amxDespiece({ id: 40 }).id, 'iphNgToLXEc');

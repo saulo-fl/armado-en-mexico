@@ -154,7 +154,7 @@ Todo va dentro del **folder manila** (`.amx-carpeta`, la foto de la Home en 9-sl
   ni encoge al cambiar de pestaña, que mareaba.
 - **Fuera del folder**, cada sección con su **`CintaDymo`**: vitrina con dos repisas
   (`Repisa` + `RepisaArticulo`; filas de 6 en escritorio, tira con scroll en móvil)
-  → tele antigua (`SeccionVideo`/`TeleVideo` en ui.jsx, solo si hay video) → tarjeta de comentarios
+  → videos (`SeccionVideo`/`VideoLista` en ui.jsx, solo si hay video; la tele antigua se retiró el 6-dic-2026, #527) → tarjeta de comentarios
   (`OpinionBlock`) → armas similares (`ArmaExpediente`).
 - **Móvil (<1024px)**: el mismo orden en pila, sin talón fijo (retirado el 18-oct-2026).
   Lo que sigue es historia de cuando existía. IntersectionObserver sin escuchar el scroll, pero

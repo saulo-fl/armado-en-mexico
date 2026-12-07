@@ -1644,7 +1644,7 @@
      ficha de fichero (ficha técnica) · tarjeta de almacén (existencias)
      papel milimétrico + registro (historial) · anexos grapados (PDFs)
      separadores de folder + hoja de oficio (Legalidad · Usos · Antecedentes)
-   y fuera del folder: la vitrina (munición y accesorios), la tele de los 80,
+   y fuera del folder: la vitrina (munición y accesorios), los videos,
    la tarjeta de comentarios y los expedientes de armas similares.
 
    UN SOLO CORTE, a 1024px, como el resto del expediente: por debajo, pila; por
@@ -2838,91 +2838,9 @@
 }
 .amx-v2 .amx-etiqueta-precio small { font-weight: 400; font-size: 11px; color: var(--etiqueta-tinta-2); }
 
-/* ── LA TELE ANTIGUA — videos de YouTube (TeleVideo en ui.jsx) ──────────────
-   La tele es una FOTOGRAFÍA con la pantalla recortada en transparente
-   (tele-antigua.webp, 1482x1131). El video va DETRÁS, en el hueco que TeleVideo
-   coloca en porcentajes; la foto va encima y deja pasar los clics. */
-.amx-v2 .amx-tele { max-width: 640px; margin: 0 auto; }
-.amx-v2 .amx-tele-caja { position: relative; aspect-ratio: 1482 / 1131; }
-.amx-v2 .amx-tele-mueble {
-  position: absolute; inset: 0; z-index: 2;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .35));
-}
-.amx-v2 .amx-tele-pantalla {
-  position: absolute; z-index: 1;
-  overflow: hidden;
-  background: #0B0C0C;
-}
-.amx-v2 .amx-tele-pantalla iframe,
-.amx-v2 .amx-tele-boton,
-.amx-v2 .amx-tele-boton img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  border: 0;
-}
-.amx-v2 .amx-tele-boton img { object-fit: cover; }
-.amx-v2 .amx-tele-boton { display: block; padding: 0; background: none; cursor: pointer; }
-/* El anillo de foco va por dentro: por fuera lo taparía el bisel de la foto. */
-.amx-v2 .amx-tele-boton:focus-visible { outline: 3px solid var(--crema); outline-offset: -8px; }
-/* El cristal del tubo: un brillo arriba y el borde que se oscurece. */
-.amx-v2 .amx-tele-pantalla::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, .14), transparent 45%);
-  box-shadow: inset 0 0 36px rgba(0, 0, 0, .65);
-  pointer-events: none;
-}
-/* Velo sobre la miniatura: el sello va en tinta clara y una miniatura clara lo
-   borraría. Sin `filter` en la foto: es una capa encima. */
-.amx-v2 .amx-tele-boton::before {
-  content: '';
-  position: absolute; inset: 0; z-index: 1;
-  background: rgba(8, 9, 9, .42);
-}
-.amx-v2 .amx-tele-sello {
-  position: absolute;
-  z-index: 2;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.amx-v2 .amx-tele-sello .amx-sello { color: var(--dymo-letra); font-size: 17px; padding: 7px 14px 8px; border-width: 3px; white-space: nowrap; }
-/* La perilla de canales de la foto (centro medido en tele-antigua.webp). */
-.amx-v2 .amx-tele-perilla {
-  position: absolute; z-index: 3;
-  left: 84.28%; top: 62.35%;
-  width: 9.67%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-}
-.amx-v2 .amx-tele-pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--e3);
-  margin-top: var(--e2);
-}
-.amx-v2 .amx-tele-canal,
-.amx-v2 .amx-tele-cambiar {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: .08em;
-  color: var(--tinta-2);
-}
-.amx-v2 .amx-tele-cambiar { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-
-/* ── DESPIECE — video de World of Guns (VideoSimple en ui.jsx) ──────────────
-   Incrustación simple, sin tele: el cuadro 16:9 y el crédito debajo. */
+/* ── VIDEOS — incrustación simple de YouTube (VideoSimple en ui.jsx) ────────
+   El cuadro 16:9 y el crédito debajo: el despiece de World of Guns y, desde el
+   6-dic-2026 (#527), los videos propios, que antes iban en una tele antigua. */
 .amx-v2 .amx-video-simple { max-width: 780px; margin: 0 auto; }
 .amx-v2 .amx-video-simple-cuadro {
   position: relative;
@@ -2971,6 +2889,49 @@
   color: var(--tinta-2);
 }
 .amx-v2 .amx-video-simple-pie a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta-2); }
+/* Con más de un video propio (VideoLista): la fila de miniaturas debajo del
+   reproductor. La elegida, a opacidad plena y con el filete rojo. */
+.amx-v2 .amx-video-lista { max-width: 780px; margin: 0 auto; }
+.amx-v2 .amx-video-miniaturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--e2);
+  margin: var(--e2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.amx-v2 .amx-video-miniatura {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--tinta-2);
+}
+.amx-v2 .amx-video-miniatura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  background: #0B0C0C;
+  opacity: .7;
+  transition: opacity .15s;
+}
+.amx-v2 .amx-video-miniatura:hover img { opacity: 1; }
+.amx-v2 .amx-video-miniatura[aria-pressed="true"] img { opacity: 1; border-color: var(--rojo); }
+.amx-v2 .amx-video-miniatura[aria-pressed="true"] span { color: var(--tinta); }
+.amx-v2 .amx-video-miniatura:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
 
 /* ── LA TARJETA DE COMENTARIOS — ¿Recomiendas esta arma? ───────────────────
    Tarjeta de buzón con su renglón rojo. El voto son dos sellos de goma: sin

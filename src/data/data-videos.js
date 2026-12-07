@@ -8,13 +8,13 @@
 // no son de nadie (art. 14 fr. X LFDA). Detalle: LICENCIA-CONTENIDO.md.
 
 // ──────────────────────────────────────────────────────────────
-// VIDEOS — los que salen en la tele antigua de las fichas
+// VIDEOS — los de las fichas (VideoLista y «Despiece» en ui.jsx)
 // ──────────────────────────────────────────────────────────────
 // Los elige Saulo A MANO (18-oct-2026): reviews del canal Armas M&S, videos de
 // calibre de M&S Army y, en el futuro, de creadores que lo hayan AUTORIZADO.
 // Excepción decidida por Saulo (29-nov-2026): los videos de despiece del canal
 // OFICIAL de World of Guns (Noble Empire, @NobleEmpire), que los publica para dar
-// a conocer el juego. NO van en la tele: tienen su propia sección («Despiece»,
+// a conocer el juego. NO van con los propios: tienen su propia sección («Despiece»,
 // SeccionDespiece en ui.jsx), con una incrustación simple. Solo el arma y el
 // modelo EXACTOS: ni variantes de acabado, ni de calibre, ni «uno parecido».
 // Son el anticipo del despiece interactivo previsto para 2027 (issue #526).
