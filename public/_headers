@@ -47,6 +47,9 @@
   Cache-Control: public, max-age=0, must-revalidate
 /app.js
   Cache-Control: public, max-age=0, must-revalidate
+# Historia de cada ficha (#531): un JSON por arma que la ficha pide al abrirse.
+/historias/*
+  Cache-Control: public, max-age=0, must-revalidate
 /admin.js
   Cache-Control: public, max-age=0, must-revalidate
 /store.js

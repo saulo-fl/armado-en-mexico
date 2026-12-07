@@ -32,6 +32,19 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
   }, [arma?.id]);
   useEffect(() => { setTab(0); }, [armaId]);
 
+  // La historia (#531) no viene en data.js ni en /api/state: se pide la de esta ficha
+  // (historias/<id>.json, ~1 KB). Es la última pestaña, así que llegar después no mueve
+  // las demás. Si falla, la pestaña no aparece.
+  const [historia, setHistoria] = useState2(null);
+  useEffect(() => {
+    let vivo = true;
+    setHistoria(null);
+    if (armaId != null && window.cargarHistoria) {
+      window.cargarHistoria(armaId).then((h) => { if (vivo) setHistoria(h); });
+    }
+    return () => { vivo = false; };
+  }, [armaId]);
+
 
   if (!arma) return <div style={{ padding: 40, color: PALETTE.text }}>Arma no encontrada</div>;
 
@@ -175,15 +188,15 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
                       </ul>
                     </window.FichaPanel>}
 
-                  {arma.historia &&
+                  {historia && historia.texto &&
                     <window.FichaPanel label="Antecedentes">
-                      {window.historiaParrafos(arma.historia).map((p, i) =>
+                      {window.historiaParrafos(historia.texto).map((p, i) =>
                         <p key={i} className="amx-oficio-maquina">{p}</p>)}
-                      {window.historiaFuentes(arma.id).length > 0 &&
+                      {historia.fuentes && historia.fuentes.length > 0 &&
                         <div className="amx-historia-fuentes">
                           <p className="amx-oficio-sub">Fuentes</p>
                           <ul className="amx-oficio-lista">
-                            {window.historiaFuentes(arma.id).map((f) =>
+                            {historia.fuentes.map((f) =>
                               <li key={f.url}>
                                 <a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a>
                                 {f.editor ? ' · ' + f.editor : ''}
