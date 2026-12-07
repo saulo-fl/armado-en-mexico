@@ -64,3 +64,20 @@ for (const id of CON_FUENTES) {
     assert.equal(new Set(fs.map((f) => f.url)).size, fs.length, 'URL repetida');
   });
 }
+
+// Datos de la ficha por verificar (#531): el aviso «Ayúdanos a verificar esta ficha».
+const CAMPOS_VERIFICAR = ['anio', 'capacidad', 'mecanismo', 'pais', 'calibre', 'longitud', 'peso', 'tipo', 'marca'];
+test('cada dato por verificar es un campo real con el valor que hoy muestra la ficha', () => {
+  for (const id of CON_FUENTES) {
+    const vs = HISTORIAS[id].verificar || [];
+    const a = ARMAS.get(id);
+    for (const v of vs) {
+      const donde = `${id} ${a.nombre} · ${v.campo}`;
+      assert.ok(CAMPOS_VERIFICAR.includes(v.campo), donde + ': campo desconocido');
+      assert.ok(['contradice', 'sin_confirmar'].includes(v.tipo), donde + ': tipo');
+      assert.equal(v.ficha, String(a[v.campo]), donde + ': la ficha ya cambió; quita o actualiza el aviso');
+      assert.ok(v.segunFuentes && v.segunFuentes.length <= 140, donde + ': segunFuentes vacío o largo');
+    }
+    assert.equal(new Set(vs.map((v) => v.campo)).size, vs.length, `${id}: campo repetido`);
+  }
+});

@@ -1438,7 +1438,13 @@ window.ArmaDestacada = ArmaDestacada;
 // `filas` (la ficha de accesorio, 15-sep-2026): los renglones de las specs
 // del inventario tal cual. Sin ellas, los del arma, como siempre.
 // ──────────────────────────────────────────────────────────────
-function FichaTecnica({ arma, filas }) {
+// `porVerificar` (#531): campos que las fuentes contradicen o no confirman. Llevan la
+// marca «por verificar», como el «cita requerida» de Wikipedia; el aviso de arriba
+// (AvisoVerificar) dice qué encontró la investigación.
+const FICHA_CAMPO = { Calibre: 'calibre', Capacidad: 'capacidad', Mecanismo: 'mecanismo',
+  Longitud: 'longitud', Peso: 'peso', Origen: 'pais', 'Año': 'anio' };
+function FichaTecnica({ arma, filas, porVerificar }) {
+  const dudosos = porVerificar || [];
   const lista = (filas || [
     ['Calibre',   arma.calibre],
     ['Capacidad', arma.capacidad],
@@ -1462,7 +1468,8 @@ function FichaTecnica({ arma, filas }) {
             <div key={k} className="amx-fichero-fila">
               <dt>{k}</dt>
               <span className="amx-fichero-guia" aria-hidden="true" />
-              <dd>{v}</dd>
+              <dd>{v}{dudosos.includes(FICHA_CAMPO[k]) &&
+                <sup className="amx-por-verificar" title="Dato por verificar: ver el aviso de esta ficha"> por verificar</sup>}</dd>
             </div>
           ))}
         </dl>
@@ -1471,6 +1478,53 @@ function FichaTecnica({ arma, filas }) {
   );
 }
 window.FichaTecnica = FichaTecnica;
+
+// ──────────────────────────────────────────────────────────────
+// AVISO «AYÚDANOS A VERIFICAR» (#531)
+// Al investigar la historia de cada arma salieron datos de la ficha que las fuentes
+// contradicen (`contradice`) o que ninguna confirma (`sin_confirmar`). En vez de
+// esconderlos, la ficha los marca y pide ayuda, como el aviso de Wikipedia. «Aportar
+// una fuente» abre el formulario de corrección del pie (ReportarError) ya prellenado.
+// ──────────────────────────────────────────────────────────────
+const CAMPO_ROTULO = { anio: 'Año', capacidad: 'Capacidad', mecanismo: 'Mecanismo', pais: 'Origen',
+  calibre: 'Calibre', longitud: 'Longitud', peso: 'Peso', tipo: 'Tipo', marca: 'Marca' };
+window.amxDatoActualVerificar = function (campos) {
+  return (campos || []).map((c) => (CAMPO_ROTULO[c.campo] || c.campo) + ': la ficha dice «' + c.ficha
+    + '»; ' + (c.tipo === 'contradice' ? 'las fuentes indican: ' : '') + c.segunFuentes).join('\n');
+};
+function AvisoVerificar({ campos }) {
+  if (!campos || !campos.length) return null;
+  const aportar = () => {
+    window.dispatchEvent(new CustomEvent('amx-aportar-fuente'));
+    const pie = document.querySelector('.amx-reportar-error');
+    if (pie) pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  return (
+    <aside className="amx-aviso-verificar" aria-label="Datos por verificar">
+      <strong className="amx-aviso-verificar-tit">Ayúdanos a verificar esta ficha</strong>
+      <p>
+        Al investigar la historia de esta arma, {campos.length === 1 ? 'un dato' : 'algunos datos'} de
+        la ficha no {campos.length === 1 ? 'coincidió' : 'coincidieron'} con las fuentes o ninguna fuente
+        {campos.length === 1 ? ' lo' : ' los'} pudo confirmar. {campos.length === 1 ? 'Lo marcamos' : 'Los marcamos'} como
+        «por verificar» mientras {campos.length === 1 ? 'lo' : 'los'} revisamos:
+      </p>
+      <ul>
+        {campos.map((c) => (
+          <li key={c.campo}>
+            <b>{CAMPO_ROTULO[c.campo] || c.campo}</b>: la ficha dice «{c.ficha}»;{' '}
+            {c.tipo === 'contradice' ? 'las fuentes indican: ' : ''}{c.segunFuentes}
+          </li>
+        ))}
+      </ul>
+      <p>
+        ¿Tienes el manual, la página del fabricante o el inventario de la DCAM? Compártenos la fuente
+        y corregimos la ficha para todos.
+      </p>
+      <button type="button" className="amx-reportar-error-boton" onClick={aportar}>Aportar una fuente</button>
+    </aside>
+  );
+}
+window.AvisoVerificar = AvisoVerificar;
 
 // ──────────────────────────────────────────────────────────────
 // SPEC ROW — fila de especificación técnica
@@ -3751,11 +3805,19 @@ window.TiraFiltros = TiraFiltros;
 // Legalidad y FAQ. NO en Inicio, Arsenal, Comparador, Más, Acerca,
 // Tutorial ni Soporte (Soporte tiene su propio formulario de fallos).
 // ══════════════════════════════════════════════════════════════
-function ReportarError({ tipo, titulo, ruta }) {
+// `datoActual` (#531): con datos por verificar, el aviso de arriba abre este formulario
+// (evento `amx-aportar-fuente`) con esos datos ya escritos en «Dato actual».
+function ReportarError({ tipo, titulo, ruta, datoActual }) {
   const [abierto, setAbierto] = React.useState(false);
+  React.useEffect(() => {
+    const abrir = () => setAbierto(true);
+    window.addEventListener('amx-aportar-fuente', abrir);
+    return () => window.removeEventListener('amx-aportar-fuente', abrir);
+  }, []);
   const formId = React.useId();
   const href = window.amxCorreccionUrl({ tipo, titulo, ruta });
-  const inicial = window.amxCamposCorreccion({ tipo, titulo, ruta });
+  const inicial = Object.assign(window.amxCamposCorreccion({ tipo, titulo, ruta }),
+    datoActual ? { dato_actual: datoActual } : {});
   return (
     <aside className="amx-reportar-error" aria-label="Corregir información" style={{
       marginTop: 24, padding: '16px 18px',
@@ -3781,7 +3843,7 @@ function ReportarError({ tipo, titulo, ruta }) {
       </div>
       {abierto ? (
         <div id={formId}>
-          <window.FormularioReporte formato="correccion" inicial={inicial} enlaceGitHub={href} />
+          <window.FormularioReporte formato="correccion" key={datoActual || ''} inicial={inicial} enlaceGitHub={href} />
         </div>
       ) : (
         <div className="amx-reportar-error-acciones">
