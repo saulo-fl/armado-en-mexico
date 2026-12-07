@@ -563,7 +563,7 @@ function ArmaForm({ arma, mode, onSave, onCancel }) {
           </FormField>
 
           <FormField label="Historia" span="2">
-            <textarea value={f.historia} onChange={(e) => set('historia', e.target.value)} style={taStyle()} rows={5} placeholder="Contexto histórico, fabricante, datos curiosos..." />
+            <textarea value={f.historia} onChange={(e) => set('historia', e.target.value)} style={taStyle()} rows={10} placeholder="2-3 párrafos separados por una línea en blanco. Solo historia: origen, diseño, uso. Las fuentes van en data.js (AMX_HISTORIA_FUENTES)." />
           </FormField>
         </div>
 
