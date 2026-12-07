@@ -7623,6 +7623,24 @@
   color: var(--manila-tinta);
   cursor: pointer;
 }
+.amx-v2 .amx-aviso-verificar {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--oficio);
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--alerta);
+  border-radius: 3px;
+  color: var(--oficio-tinta-2);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.amx-v2 .amx-aviso-verificar-tit { display: block; font-family: Archivo, sans-serif; font-size: 15px; color: var(--manila-tinta); }
+.amx-v2 .amx-aviso-verificar p { margin: 6px 0; }
+.amx-v2 .amx-aviso-verificar ul { margin: 6px 0 8px; padding-left: 18px; }
+.amx-v2 .amx-aviso-verificar li { margin: 3px 0; }
+.amx-v2 .amx-aviso-verificar b { color: var(--manila-tinta); }
+.amx-v2 .amx-por-verificar { color: var(--alerta); font-family: var(--sans); font-size: 10.5px; letter-spacing: .02em; white-space: nowrap; }
 .amx-v2 .amx-reportar-error-boton:hover { background: color-mix(in srgb, var(--manila-tinta) 8%, transparent); }
 .amx-v2 .amx-reporte-alterno {
   display: inline-flex;

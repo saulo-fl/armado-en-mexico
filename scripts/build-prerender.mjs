@@ -59,6 +59,18 @@ if (!ENTREVISTA || !ENTREVISTA.preguntas || !ENTREVISTA.preguntas.length) throw 
 // la ficha pide al abrirse (window.cargarHistoria en data.js).
 const HISTORIAS = win.AMX_HISTORIAS || {};
 if (!Object.keys(HISTORIAS).length) throw new Error('data-historias.js no cargó');
+// Datos de la ficha por verificar (#531): el mismo aviso que pinta la ficha, en HTML crudo.
+const ROTULO_CAMPO = { anio: 'Año', capacidad: 'Capacidad', mecanismo: 'Mecanismo', pais: 'Origen',
+  calibre: 'Calibre', longitud: 'Longitud', peso: 'Peso', tipo: 'Tipo', marca: 'Marca' };
+const avisoVerificarHtml = (id) => {
+  const vs = (HISTORIAS[id] && HISTORIAS[id].verificar) || [];
+  if (!vs.length) return '';
+  return '<aside><p><strong>Ayúdanos a verificar esta ficha.</strong> Al investigar la historia de esta arma, '
+    + 'estos datos no coincidieron con las fuentes o ninguna fuente los pudo confirmar:</p><ul>'
+    + vs.map((c) => `<li>${esc(ROTULO_CAMPO[c.campo] || c.campo)}: la ficha dice «${esc(c.ficha)}»; `
+      + `${c.tipo === 'contradice' ? 'las fuentes indican: ' : ''}${esc(c.segunFuentes)}</li>`).join('')
+    + '</ul><p>Si tienes una fuente confiable, repórtala desde la ficha.</p></aside>';
+};
 const historiaHtml = (id) => {
   const h = HISTORIAS[id];
   if (!h || !h.texto) return '';
@@ -68,7 +80,9 @@ const historiaHtml = (id) => {
 };
 mkdirSync(join(OUT, 'historias'), { recursive: true });
 for (const [id, h] of Object.entries(HISTORIAS)) {
-  writeFileSync(join(OUT, 'historias', id + '.json'), JSON.stringify({ texto: h.texto, fuentes: h.fuentes || [] }), 'utf8');
+  const json = { texto: h.texto, fuentes: h.fuentes || [] };
+  if (h.verificar && h.verificar.length) json.verificar = h.verificar;
+  writeFileSync(join(OUT, 'historias', id + '.json'), JSON.stringify(json), 'utf8');
 }
 const ARMAS = win.DB || [], ACCESORIOS = win.ACCESORIOS || [], MUNICIONES = win.MUNICIONES || [];
 if (!ARMAS.length) throw new Error('No se cargaron las armas: revisa data.js');
@@ -306,6 +320,7 @@ for (const a of ARMAS) {
     cuerpo: `<article>
 <nav aria-label="Ruta"><a href="/">Inicio</a> › <a href="/${rama}">${esc(TIPO_LABEL[a.tipo] || 'Arsenal')}</a> › ${esc(a.nombre)}</nav>
 <h1>${esc(a.nombre)}</h1>
+${avisoVerificarHtml(a.id)}
 <p>${esc(resumen)}</p>
 ${dl([['Marca', a.marca], ['Tipo', mayus(tipoNom)], ['Calibre', a.calibre], ['Capacidad', a.capacidad],
       ['Mecanismo', a.mecanismo], ['Peso', a.peso], ['Longitud', a.longitud],
