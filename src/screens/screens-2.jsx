@@ -177,7 +177,19 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
 
                   {arma.historia &&
                     <window.FichaPanel label="Antecedentes">
-                      <p className="amx-oficio-maquina">{arma.historia}</p>
+                      {window.historiaParrafos(arma.historia).map((p, i) =>
+                        <p key={i} className="amx-oficio-maquina">{p}</p>)}
+                      {window.historiaFuentes(arma.id).length > 0 &&
+                        <div className="amx-historia-fuentes">
+                          <p className="amx-oficio-sub">Fuentes</p>
+                          <ul className="amx-oficio-lista">
+                            {window.historiaFuentes(arma.id).map((f) =>
+                              <li key={f.url}>
+                                <a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo}</a>
+                                {f.editor ? ' · ' + f.editor : ''}
+                              </li>)}
+                          </ul>
+                        </div>}
                     </window.FichaPanel>}
 
                 </window.FichaTabs>

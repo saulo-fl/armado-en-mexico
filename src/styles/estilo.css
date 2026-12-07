@@ -2569,6 +2569,12 @@
   font-size: 14.5px;
   line-height: 1.8;
 }
+/* Antecedentes en 2-3 párrafos y sus fuentes debajo (#531). */
+.amx-v2 .amx-oficio-maquina + .amx-oficio-maquina { margin-top: var(--e4); }
+.amx-v2 .amx-historia-fuentes { max-width: 68ch; margin-top: var(--e5); }
+.amx-v2 .amx-historia-fuentes .amx-oficio-lista { margin: 0; }
+.amx-v2 .amx-historia-fuentes .amx-oficio-lista li { font-size: 13.5px; overflow-wrap: anywhere; }
+.amx-v2 .amx-historia-fuentes a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* Los usos: un sello de goma chico por uso, cada uno a su ángulo. Solo los que
    aplican, así que no se afirma nada de los que no. */
 .amx-v2 .amx-usos {
