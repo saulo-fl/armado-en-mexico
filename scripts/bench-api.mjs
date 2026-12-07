@@ -168,6 +168,58 @@ console.log('\nPOST /api/append/issues');
   });
 }
 
+console.log('\nPOST /api/append/fotos (#536)');
+{
+  // Una foto de 5 MB (lo que deja el navegador al recodificar una de teléfono) y la segunda del
+  // mismo envío, con ticket. R2 y Turnstile simulados: su espera es red, no CPU. El handler no lee
+  // el cuerpo: lo pasa en stream a R2, que en Cloudflare lo copia fuera de JavaScript. Por eso el
+  // R2 falso lo cancela sin leerlo (leerlo aquí mediría los streams de Node: ~8.5 ms con 5 MB).
+  const DB = sembrar(estado);
+  const MB5 = 5 * 1024 * 1024;
+  const foto = new Uint8Array(MB5); foto.set([0xff, 0xd8, 0xff, 0xe0]);
+  const cabeza = foto.slice(0, 12);
+  const FOTOS = {
+    async put(_clave, cuerpo) { await cuerpo.cancel(); return { size: MB5 }; },
+    async get() { return { arrayBuffer: async () => cabeza.buffer }; },
+    async delete() {},
+  };
+  const fetchFn = async () => Response.json({ success: true, action: 'foto', hostname: 'armado.mx' });
+  const meta = encodeURIComponent(JSON.stringify({
+    armaId: 47, firma: 'Banco de CPU', email: 'banco@example.com', nota: 'acabado pavón', propia: true, licencia: true, turnstile: 'token',
+  }));
+  // En Node, CREAR un Request de 5 MB ya copia el cuerpo (~5-6 ms medidos): eso lo hace el
+  // runtime antes del handler y no es código nuestro. Se mide aparte, y la versión con cuerpo de
+  // 30 KB (mismo Content-Length declarado) da el costo del handler solo.
+  const chica = foto.slice(0, 30 * 1024);
+  const subir = async (cabecera, cuerpo = foto) => {
+    const c = ctx(new Request('https://armado.mx/api/append/fotos', {
+      method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'Content-Length': String(MB5), 'X-Amx-Foto': cabecera }, body: cuerpo,
+    }), DB);
+    c.params.domain = 'fotos';
+    c.env = { DB, FOTOS, TURNSTILE_SECRET: 's' };
+    c.fetchFn = fetchFn;
+    const r = await onRequestPost(c);
+    if (!r.ok) throw new Error('append fotos respondió ' + r.status + ' ' + await r.text());
+    return r.json();
+  };
+  await cpu('referencia: crear el Request de 5 MB (Node)', async () => {
+    await new Request('https://armado.mx/', { method: 'POST', body: foto }).body.cancel();
+  }, 50);
+  await cpu('handler: primera foto (cuerpo de 30 KB)', async () => {
+    DB.sqlite.exec('DELETE FROM fotos_comunidad');
+    await subir(meta, chica);
+  }, 50);
+  await cpu('la primera foto de un envío (5 MB)', async () => {
+    DB.sqlite.exec('DELETE FROM fotos_comunidad');
+    await subir(meta);
+  }, 50);
+  await cpu('primera + segunda con ticket (2 × 5 MB)', async () => {
+    DB.sqlite.exec('DELETE FROM fotos_comunidad');
+    const p = await subir(meta);
+    await subir(encodeURIComponent(JSON.stringify({ armaId: 47, folio: p.folio, ticket: p.ticket })));
+  }, 50);
+}
+
 // GET /api/resenas (#529): una ficha con 2 reseñas (lo típico hoy) y otra con 200 (volumen futuro).
 // Desde la fase 3 /api/state ya no trae reseñas, así que todas son sintéticas.
 {
