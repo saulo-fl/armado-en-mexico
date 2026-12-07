@@ -116,6 +116,7 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
           <div className="amx-carpeta-grid">
             <header className="amx-carpeta-cab">
               <h1 id="ficha-nombre" className="t-titulo">{arma.nombre}</h1>
+              {historia && <window.AvisoVerificar campos={historia.verificar} />}
             </header>
 
             {/* La situación legal la dice el sello, y entera la hoja de
@@ -137,7 +138,8 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
             </div>
 
             <div className="amx-carpeta-ficha">
-              <window.FichaTecnica arma={arma} />
+              <window.FichaTecnica arma={arma}
+                porVerificar={historia && historia.verificar ? historia.verificar.map((c) => c.campo) : []} />
             </div>
 
             <div className="amx-carpeta-talon">
@@ -303,7 +305,8 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
         </section>}
      </div>
 
-      <window.ReportarError tipo="arma" titulo={arma.nombre} ruta={'/' + (window.amxSlugIndex().slugPorA[arma.id] || 'arsenal')} />
+      <window.ReportarError tipo="arma" titulo={arma.nombre} ruta={'/' + (window.amxSlugIndex().slugPorA[arma.id] || 'arsenal')}
+        datoActual={historia && historia.verificar ? window.amxDatoActualVerificar(historia.verificar) : ''} />
     </div>);
 
 }
