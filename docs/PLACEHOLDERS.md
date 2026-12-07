@@ -113,7 +113,11 @@ que se corre. Si vienes a saber cuánto falta, córrelo:
 ```bash
 uv run .claude/skills/fotos-producto/scripts/fotos.py pendientes
 uv run .claude/skills/fotos-producto/scripts/fotos.py pendientes --web --json   # el input del buscador
+uv run .claude/skills/fotos-producto/scripts/fotos.py pendientes --exportar      # regenera src/data/data-fotos-pendientes.js
 ```
+
+Además del alfa, el censo mide el **lienzo 1:1**, la **orientación** y la **resolución** de la
+foto servida, y separa lo que se arregla aquí de lo que hace falta pedir de nuevo.
 
 El censo distingue lo que decide el trabajo: **`RECORTABLE`** se arregla sin salir del
 disco (su original externo ya está aquí), mientras **`SIN_FOTO`** y **`RESUSTITUIR`** hay
