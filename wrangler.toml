@@ -17,6 +17,9 @@
 
 name = "armado-en-mexico"
 compatibility_date = "2024-09-01"
+# Sin esta bandera (default desde 2024-09-02) fetch() ignora el puerto de la URL: el envío a
+# Hermes (HERMES_WEBHOOK_URL, Funnel de APOLO en :10000) acabaría en el 443, que no es público.
+compatibility_flags = ["allow_custom_ports"]
 pages_build_output_dir = "out"
 
 # ── D1 ACTIVO ────────────────────────────────────────────────────────────────

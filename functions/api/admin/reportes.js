@@ -198,10 +198,14 @@ export async function onRequestPost(context) {
         body: cuerpo,
         signal: AbortSignal.timeout(HERMES_TIMEOUT_MS),
       });
-    } catch {
-      return json({ error: 'hermes_red' }, 502);
+    } catch (e) {
+      console.error('hermes_red', e && e.name, e && e.message);
+      return json({ error: 'hermes_red' }, 424);
     }
-    if (!res.ok) return json({ error: 'hermes_' + res.status }, 502);
+    if (!res.ok) {
+      console.error('hermes_http', res.status);
+      return json({ error: 'hermes_' + res.status }, 424);
+    }
     await db.prepare("UPDATE reportes_web SET atendido = ?, atendido_via = 'hermes' WHERE id = ?")
       .bind(new Date(ahora).toISOString(), id).run();
     return json({ ok: true, reporte: filaPublica(await leerFila(db, id)) });
