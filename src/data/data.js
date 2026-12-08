@@ -662,7 +662,7 @@ window.DB = [
   mk(277, "Benelli Super Black Eagle II ComforTech", "Benelli", "escopeta", "Italia", "12 GA", "3+1", "3.3 kg", "1260 mm", "Semi-auto inercial", 2004, "dcam", "ESCOPETA 12 BENELLI SB EAG II COMFORTECH", "imagenes/Benelli_Super_Black_Eagle_II_ComforTech.webp", ""),
   mk(278, "Weatherby 307 .243", "Weatherby", "rifle", "EE.UU.", ".243 Winchester", "4+1", "", "", "Cerrojo, freno de boca", null, "dcam", "RIFLE CAL .243 WIN WEATHERBY MOD307", "", ""),
   mk(279, "Taurus TH380 Graphene", "Taurus", "pistola", "Brasil", ".380 ACP", "18", "", "", "Semi-auto, DA/SA", null, "dcam", "PIST. F.C.TAURUS TH380 GRAPHE,CAL.0.380", "", ""),
-  mk(280, "Taurus GX4 Carry Graphene .380", "Taurus", "pistola", "Brasil", ".380 ACP", "17", "", "", "Semi-auto, striker-fired", null, "dcam", "PIST. DE F.C.TAURGX4 CARR.GRAP,CAL.380", "", ""),
+  mk(280, "Taurus GX4 Carry Graphene .380", "Taurus", "pistola", "Brasil", ".380 ACP", "15+1 / 17+1", "593g", "166mm", "Semi-auto, striker-fired", null, "dcam", "PIST. DE F.C.TAURGX4 CARR.GRAP,CAL.380", "", ""),
   mk(281, "Breda Astro Camo cal 12", "Breda", "escopeta", "Italia", "12 GA", "", "", "711mm", "Semi-auto un cañón", 2017, "dcam", "ESC.SEMI.MOD.AST.CAMO.CAL.12.71CM.28\"", "", ""),
   mk(282, "Browning 825 Pro Sport", "Browning", "escopeta", "Bélgica/EE.UU.", "12 GA", "2", "", "", "Sobrepuesta (acción quebrada)", null, "dcam", "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.71", "", ""),
   mk(283, "Winchester Wildcat .22", "Winchester", "rifle", "", ".22 LR", "10", "", "", "Semi-auto", null, "dcam", "RIF.SEMI.,CAL.0.22\" L.R.,1CÑN,WINCHESTER", "", ""),
