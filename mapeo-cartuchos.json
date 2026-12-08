@@ -28,6 +28,7 @@
     "2100": 350,
     "2103": 6200,
     "2105": 50,
+    "2107": 1600,
     "2111": 600,
     "2120": 600,
     "2123": 200,
@@ -69,6 +70,7 @@
     "2100": 9.4,
     "2103": 8.96,
     "2105": 10.64,
+    "2107": 11.91,
     "2111": 9.4,
     "2120": 17.08,
     "2123": 10.39,
@@ -85,15 +87,7 @@
     1.000963,
     1.003157
   ],
-  "sinFicha": [
-    {
-      "idx": 34,
-      "name": "CARTS CAL.9 mm FEDERAL FMJ 124 GR.",
-      "priceN": 11.91,
-      "qty": 1600,
-      "desc": "Cartucho Marca Federal American Eagle, Calibre 9 mm., Luger, 124 Grns. FMJ."
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2073,
@@ -123,7 +117,7 @@
   ],
   "revisarPrecio": [],
   "totalPdf": 107273,
-  "totalMapped": 105673,
+  "totalMapped": 107273,
   "excluidos": [],
   "regresos": [
     {
