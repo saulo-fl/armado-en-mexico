@@ -174,6 +174,19 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
   `publicado` según el estado en GitHub (listado por etiqueta, una llamada por repo).
   **Retirar no borra el historial de ediciones de GitHub**, que sigue mostrando el texto original:
   borrarlo del todo solo se puede a mano («Delete issue»), y el panel lo avisa con el enlace.
+- **Aviso «sin atender» y envío a Hermes (dic-2026):** columnas `atendido`/`atendido_via` (migración
+  `scripts/sql/reportes-web-atendido.sql`, una sola vez). El GET devuelve `sin_atender` (abiertos con
+  `atendido` NULL) junto a `conteo` —no dentro: «Todos» suma el conteo— y es el número de la pestaña.
+  `POST {accion:'revisado', id}` lo apaga; `POST {accion:'hermes', id}` manda el texto público del
+  issue (sin correo ni metadata) al webhook del Hermes de APOLO con firma HMAC «Generic V2»
+  (`X-Webhook-Timestamp` + `X-Webhook-Signature-V2` = hex HMAC-SHA256 de `<ts>.<cuerpo>`) y lo marca
+  atendido solo si Hermes acepta. Vars de Pages (production y preview): `HERMES_WEBHOOK_URL`
+  (la ruta `/webhooks/armado-reporte` del Funnel de Tailscale de APOLO, puerto 10000) y
+  `HERMES_WEBHOOK_SECRET` (el `WEBHOOK_SECRET` del `.env` de Hermes en APOLO; si se rota, cambia en
+  los tres sitios). Sin ellas: `503 hermes_no_configurado`. En APOLO la ruta `armado-reporte` vive en
+  `platforms.webhook` de `~/.hermes/config.yaml`, solo con herramientas web (el texto es de un
+  visitante), contesta por Telegram con `mirror_to_session` y no abre PR: lo hace la sesión de
+  Telegram cuando Saulo da su OK.
 - **Local:** `wrangler pages dev` con `--binding TURNSTILE_SECRET=1x0000000000000000000000000000000AA`
   (clave de prueba oficial, siempre pasa).
 
