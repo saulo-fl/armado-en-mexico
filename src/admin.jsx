@@ -983,13 +983,14 @@ function AdminApp() {
     reports: window.Store.getReports().length,
   });
   const [stats, setStats] = useState(leerStats);
-  // Pendientes de los reportes web: viven solo en D1, se piden aparte (no están en Store).
+  // Reportes web sin atender (nadie los ha revisado ni mandado a Hermes): viven solo en D1,
+  // se piden aparte (no están en Store).
   const [reportesWeb, setReportesWeb] = useState(0);
-  const contarReportesWeb = (conteo) => setReportesWeb(conteo.pendiente || 0);
+  const contarReportesWeb = (data) => setReportesWeb(data.sin_atender || 0);
 
   useEffect(() => window.Store.onChange(() => setStats(leerStats())), []);
   useEffect(() => {
-    window.Store.reportesWeb('pendiente').then((r) => { if (r.ok) contarReportesWeb(r.data.conteo || {}); });
+    window.Store.reportesWeb('pendiente').then((r) => { if (r.ok) contarReportesWeb(r.data || {}); });
   }, []);
 
   return (
@@ -1227,6 +1228,11 @@ const REPORTE_WEB_ERROR = {
   github_401: 'GitHub rechazó el token (¿caducó?)',
   github_403: 'el token no tiene permiso de Issues en ese repo',
   github_404: 'GitHub no encuentra el repo (¿el token incluye ese repo?)',
+  hermes_no_configurado: 'falta la dirección o el secreto del webhook de Hermes en Pages',
+  hermes_red: 'APOLO no respondió (¿está encendido y con el gateway de Hermes corriendo?)',
+  hermes_401: 'Hermes rechazó la firma (el secreto de Pages y el de APOLO no coinciden)',
+  hermes_404: 'Hermes no tiene la ruta del webhook (¿se reinició el gateway con la config nueva?)',
+  hermes_429: 'Hermes recibió demasiados envíos en un minuto; espera y reintenta',
 };
 const errorReporteWeb = (e) => (e && (REPORTE_WEB_ERROR[e] || e)) || '';
 
@@ -1241,7 +1247,7 @@ function ReportesWebTab({ onConteo }) {
     if (r.ok) {
       setDatos(r.data);
       setEstado({ kind: 'listo' });
-      if (onConteo) onConteo(r.data.conteo || {});
+      if (onConteo) onConteo(r.data || {});
     } else {
       setEstado({ kind: 'error', error: r.error });
     }
@@ -1257,6 +1263,15 @@ function ReportesWebTab({ onConteo }) {
     return r;
   };
   const reintentar = (rep) => actuar('reintentar', rep);
+  const revisado = (rep) => actuar('revisado', rep);
+  const mandarHermes = async (rep) => {
+    const ya = rep.atendido_via === 'hermes';
+    if (!confirm((ya ? 'Este reporte ya se mandó a Hermes. ¿Mandarlo otra vez?\n\n' : '') +
+      'Hermes en APOLO lo verificará contra la fuente primaria y te mandará por Telegram el diagnóstico y un plan. ' +
+      'No abre ningún PR sin tu OK.')) return;
+    const r = await actuar('hermes', rep);
+    if (r.ok) alert('Enviado a Hermes. Te escribirá por Telegram en unos minutos.');
+  };
   const retirar = async (rep) => {
     const motivo = prompt(
       'Motivo interno (no se publica). El issue se vaciará, se cerrará y se bloqueará en GitHub; el original se queda aquí:',
@@ -1288,7 +1303,7 @@ function ReportesWebTab({ onConteo }) {
 
   return (
     <div>
-      <SectionHead title="Reportes web" sub={`${c.pendiente || 0} pendientes · ${c.publicado || 0} abiertos en GitHub · sin cuenta, desde el sitio`} action={
+      <SectionHead title="Reportes web" sub={`${datos.sin_atender || 0} sin atender · ${c.pendiente || 0} pendientes · ${c.publicado || 0} abiertos en GitHub · sin cuenta, desde el sitio`} action={
         <button onClick={sincronizar} disabled={!!ocupado} style={btnSecondary}>
           {ocupado === 'sincronizar' ? 'Sincronizando…' : '↻ Sincronizar con GitHub'}
         </button>
@@ -1296,6 +1311,7 @@ function ReportesWebTab({ onConteo }) {
       <p style={txtMuted}>
         Se publican solos en GitHub con la firma de quien reporta. Correo y datos del dispositivo solo se ven aquí.
         «Pendiente» = no se pudo publicar (GitHub falló o se pasó el tope diario): «Reintentar» lo sube.
+        «Nuevo» = nadie lo ha atendido: se apaga al marcarlo revisado o al mandarlo a Hermes.
       </p>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
         {filtros.map(([id, label, n]) => (
@@ -1313,10 +1329,13 @@ function ReportesWebTab({ onConteo }) {
         const f = formatos[rep.formato];
         const est = REPORTE_WEB_ESTADO[rep.estado] || { label: rep.estado, color: P.textDim };
         const campos = f ? f.body.filter((x) => x.type !== 'markdown') : [];
+        const abierto = ['pendiente', 'publicando', 'publicado'].includes(rep.estado);
+        const nuevo = abierto && !rep.atendido;
         return (
           <div key={rep.id} style={{ background: P.bgCard, border: `1px solid ${P.border}`, padding: 14, marginBottom: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap', marginBottom: 9 }}>
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '2px 7px', color: '#000', background: est.color }}>{est.label}</span>
+              {nuevo && <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '1px 6px', color: P.amber, border: `1px solid ${P.amber}` }}>NUEVO</span>}
               <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 14, color: P.text, letterSpacing: '0.04em' }}>{rep.titulo}</span>
               <span style={{ flex: 1 }} />
               <span style={mono}>{rep.id} · {String(rep.creado || '').slice(0, 16).replace('T', ' ')} UTC</span>
@@ -1350,7 +1369,19 @@ function ReportesWebTab({ onConteo }) {
                 <summary style={Object.assign({}, mono, { cursor: 'pointer' })}>Datos del dispositivo ({rep.metadata.navegador || '?'} · {rep.metadata.sistema || '?'} · {rep.metadata.ventana || '?'})</summary>
                 <pre style={{ margin: '6px 0 0', padding: 10, background: P.bg, border: `1px solid ${P.border}`, color: P.textDim, fontSize: 11, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{JSON.stringify(rep.metadata, null, 2)}</pre>
               </details>}
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' }}>
+              {rep.atendido &&
+                <span style={Object.assign({}, mono, { marginRight: 'auto' })}>
+                  ✓ {rep.atendido_via === 'hermes' ? 'Enviado a Hermes' : 'Revisado'} · {String(rep.atendido).slice(0, 16).replace('T', ' ')} UTC
+                </span>}
+              {nuevo &&
+                <button onClick={() => revisado(rep)} disabled={!!ocupado} style={btnGhost}>
+                  {ocupado === 'revisado' + rep.id ? 'Marcando…' : 'Marcar revisado'}
+                </button>}
+              {rep.estado !== 'retirado' &&
+                <button onClick={() => mandarHermes(rep)} disabled={!!ocupado} style={btnSecondary}>
+                  {ocupado === 'hermes' + rep.id ? 'Enviando…' : rep.atendido_via === 'hermes' ? '↻ Reenviar a Hermes' : '➜ Mandar a Hermes (APOLO)'}
+                </button>}
               {rep.estado !== 'retirado' && rep.estado !== 'publicando' &&
                 <button onClick={() => retirar(rep)} disabled={!!ocupado} style={btnDanger}>
                   {ocupado === 'retirar' + rep.id ? 'Retirando…' : 'Retirar del público'}
