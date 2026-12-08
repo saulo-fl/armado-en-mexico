@@ -232,7 +232,7 @@
     "205": 29830.33,
     "208": 29945.28,
     "209": 25634.54,
-    "211": 19247.75,
+    "211": 15646.33,
     "214": 16962.48,
     "216": 12369.47,
     "217": 12357.46,
@@ -310,6 +310,14 @@
       "precio": 12280.48,
       "ultimo": 11600.74,
       "motivo": "encadenado"
+    },
+    {
+      "fichaId": 211,
+      "dcamRef": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.S.N.",
+      "renglon": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.C.",
+      "precio": 19247.75,
+      "ultimo": 15646.33,
+      "motivo": "variante sin representante (C18, renglón único por cadena)"
     }
   ],
   "totalPdf": 1208,
