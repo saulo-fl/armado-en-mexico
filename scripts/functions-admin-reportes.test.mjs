@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { d1Sqlite } from './d1-sqlite.mjs';
 import { onRequestGet, onRequestPost } from '../functions/api/admin/reportes.js';
 import { REPO_PUBLICO, REPO_PRUEBAS, TEXTO_RETIRADO, marcador } from '../functions/api/_issues.js';
+import { createHmac } from 'node:crypto';
 
 const AHORA = Date.parse('2026-11-23T20:00:00Z');
 const hace = (min) => new Date(AHORA - min * 60_000).toISOString();
@@ -227,4 +228,118 @@ test('sin token de GitHub, las acciones que lo necesitan lo dicen', async () => 
   const res = await post(DB, { accion: 'sincronizar' }, gh, { GITHUB_TOKEN_ISSUES: '' });
   assert.equal(res.status, 503);
   assert.equal((await res.json()).error, 'github_no_configurado');
+});
+
+// ─── Aviso «sin atender» y envío a Hermes (APOLO) ────────────────────────────
+
+const HERMES = { HERMES_WEBHOOK_URL: 'https://apolo.example/webhooks/armado-reporte', HERMES_WEBHOOK_SECRET: 'secreto-de-prueba' };
+
+// Hermes falso: guarda cada envío y responde `status`; `tira` simula APOLO apagado.
+function hermesFalso({ status = 202, tira = false } = {}) {
+  const envios = [];
+  const fetchFn = async (url, init = {}) => {
+    envios.push({ url: String(url), headers: init.headers, body: init.body });
+    if (tira) throw new TypeError('fetch failed');
+    return Response.json({ status: 'accepted' }, { status });
+  };
+  return { fetchFn, envios };
+}
+
+test('conteo.sin_atender: solo abiertos que nadie revisó ni mandó a Hermes', async () => {
+  const DB = d1Sqlite();
+  sembrar(DB, { id: 'AMX-AAAAA1', estado: 'publicado', issue_num: 1 });
+  sembrar(DB, { id: 'AMX-AAAAA2', estado: 'pendiente' });
+  sembrar(DB, { id: 'AMX-AAAAA3', estado: 'publicando' });
+  sembrar(DB, { id: 'AMX-AAAAA4', estado: 'cerrado' });
+  sembrar(DB, { id: 'AMX-AAAAA5', estado: 'retirado' });
+  sembrar(DB, { id: 'AMX-AAAAA6', estado: 'publicado' });
+  DB.sqlite.prepare("UPDATE reportes_web SET atendido = ?, atendido_via = 'revisado' WHERE id = 'AMX-AAAAA6'").run(hace(5));
+  const r = await get(DB, '?estado=pendiente');
+  assert.equal(r.status, 200);
+  const d = await r.json();
+  assert.equal(d.sin_atender, 3);
+  assert.equal(d.conteo.sin_atender, undefined); // «Todos» suma el conteo: no va dentro
+});
+
+test('revisado: marca la fila, apaga el aviso y repetirlo no cambia la hora', async () => {
+  const DB = d1Sqlite();
+  sembrar(DB, { id: 'AMX-REV001', estado: 'publicado', issue_num: 5 });
+  const r = await post(DB, { accion: 'revisado', id: 'AMX-REV001' }, githubFalso());
+  assert.equal(r.status, 200);
+  const f = fila(DB, 'AMX-REV001');
+  assert.equal(f.atendido, new Date(AHORA).toISOString());
+  assert.equal(f.atendido_via, 'revisado');
+  assert.equal(f.estado, 'publicado'); // no toca GitHub ni el estado
+  const otra = await onRequestPost({
+    request: new Request('http://localhost/api/admin/reportes', { method: 'POST', body: JSON.stringify({ accion: 'revisado', id: 'AMX-REV001' }) }),
+    env: ENV(DB), fetchFn: githubFalso().fetchFn, ahora: AHORA + 3_600_000,
+  });
+  assert.equal(otra.status, 200);
+  assert.equal(fila(DB, 'AMX-REV001').atendido, new Date(AHORA).toISOString());
+  assert.equal((await (await get(DB)).json()).sin_atender, 0);
+  assert.equal((await post(DB, { accion: 'revisado', id: 'AMX-NOEXIS' }, githubFalso())).status, 404);
+});
+
+test('hermes sin dirección o secreto en Pages: 503 y no sale nada a la red', async () => {
+  const DB = d1Sqlite();
+  sembrar(DB, { id: 'AMX-HER000', estado: 'publicado', issue_num: 9 });
+  for (const extra of [{}, { HERMES_WEBHOOK_URL: HERMES.HERMES_WEBHOOK_URL }, { HERMES_WEBHOOK_SECRET: 'x' },
+    { HERMES_WEBHOOK_URL: 'http://apolo.example/x', HERMES_WEBHOOK_SECRET: 'x' }]) {
+    const h = hermesFalso();
+    const r = await post(DB, { accion: 'hermes', id: 'AMX-HER000' }, h, extra);
+    assert.equal(r.status, 503);
+    assert.equal((await r.json()).error, 'hermes_no_configurado');
+    assert.equal(h.envios.length, 0);
+  }
+  assert.equal(fila(DB, 'AMX-HER000').atendido, null);
+});
+
+test('hermes: firma V2 válida, sin correo ni metadata, y marca la fila enviada', async () => {
+  const DB = d1Sqlite();
+  sembrar(DB, {
+    id: 'AMX-HER001', estado: 'publicado', issue_num: 593, issue_url: 'https://github.com/x/y/issues/593',
+    email: 'privado@ejemplo.mx', metadata: JSON.stringify({ navegador: 'NavegadorSecreto 1.0' }),
+  });
+  const h = hermesFalso();
+  const r = await post(DB, { accion: 'hermes', id: 'AMX-HER001' }, h, HERMES);
+  assert.equal(r.status, 200);
+  assert.equal(h.envios.length, 1);
+  const [e] = h.envios;
+  assert.equal(e.url, HERMES.HERMES_WEBHOOK_URL);
+  const ts = String(Math.floor(AHORA / 1000));
+  assert.equal(e.headers['X-Webhook-Timestamp'], ts);
+  const esperada = createHmac('sha256', HERMES.HERMES_WEBHOOK_SECRET).update(`${ts}.${e.body}`).digest('hex');
+  assert.equal(e.headers['X-Webhook-Signature-V2'], esperada);
+  assert.equal(e.headers['X-Request-ID'], `AMX-HER001-${ts}`);
+  const carga = JSON.parse(e.body);
+  assert.equal(carga.folio, 'AMX-HER001');
+  assert.equal(carga.issue_num, 593);
+  assert.equal(carga.pagina, CAMPOS.pagina);
+  assert.match(carga.cuerpo, /AMX-HER001/);
+  assert.doesNotMatch(e.body, /privado@ejemplo\.mx/);
+  assert.doesNotMatch(e.body, /NavegadorSecreto/);
+  const f = fila(DB, 'AMX-HER001');
+  assert.equal(f.atendido_via, 'hermes');
+  assert.equal(f.atendido, new Date(AHORA).toISOString());
+  assert.equal((await (await get(DB)).json()).sin_atender, 0);
+});
+
+test('hermes rechaza o APOLO no responde: 502 con motivo y la fila sigue sin atender', async () => {
+  for (const [opciones, error] of [[{ status: 401 }, 'hermes_401'], [{ status: 404 }, 'hermes_404'], [{ tira: true }, 'hermes_red']]) {
+    const DB = d1Sqlite();
+    sembrar(DB, { id: 'AMX-HER002', estado: 'publicado', issue_num: 3 });
+    const r = await post(DB, { accion: 'hermes', id: 'AMX-HER002' }, hermesFalso(opciones), HERMES);
+    assert.equal(r.status, 502);
+    assert.equal((await r.json()).error, error);
+    assert.equal(fila(DB, 'AMX-HER002').atendido, null);
+  }
+});
+
+test('hermes no manda un reporte retirado', async () => {
+  const DB = d1Sqlite();
+  sembrar(DB, { id: 'AMX-HER003', estado: 'retirado' });
+  const h = hermesFalso();
+  const r = await post(DB, { accion: 'hermes', id: 'AMX-HER003' }, h, HERMES);
+  assert.equal(r.status, 409);
+  assert.equal(h.envios.length, 0);
 });

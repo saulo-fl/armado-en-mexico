@@ -50,7 +50,9 @@ CREATE TABLE IF NOT EXISTS reportes_web (
   error       TEXT,                 -- último motivo por el que quedó pendiente (github_401, tope_diario…)
   creado      TEXT NOT NULL,
   publicado   TEXT,
-  actualizado TEXT NOT NULL
+  actualizado TEXT NOT NULL,
+  atendido    TEXT,                 -- cuándo lo revisó Saulo o lo mandó a Hermes; NULL = sin atender (aviso en el admin)
+  atendido_via TEXT                 -- 'revisado' | 'hermes'
 );
 CREATE INDEX IF NOT EXISTS reportes_web_estado ON reportes_web (estado, creado);
 

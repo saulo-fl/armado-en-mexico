@@ -4,17 +4,22 @@
 // (§7 c, e) de TERMINOS-ADICIONALES.md, en la raíz del repositorio.
 
 // /api/admin/reportes — la pestaña REPORTES WEB del admin (solo admin).
-//   GET  ?estado=abiertos|todos|<estado>  → { reportes: [...], conteo: { estado: n } }
+//   GET  ?estado=abiertos|todos|<estado>  → { reportes: [...], conteo: { estado: n }, sin_atender }
 //   POST { accion: 'reintentar', id }     → publica un pendiente (sin tope diario; no duplica)
 //   POST { accion: 'retirar', id, motivo? } → vacía, cierra y bloquea el issue; D1 guarda el original
 //   POST { accion: 'sincronizar' }        → trae de GitHub qué issues se cerraron o reabrieron
+//   POST { accion: 'revisado', id }       → lo marca atendido (apaga su aviso en la pestaña)
+//   POST { accion: 'hermes', id }         → lo manda al Hermes de APOLO (webhook firmado) y lo
+//                                           marca atendido; Hermes contesta por Telegram
+// `sin_atender` (junto a `conteo`, no dentro: «Todos» suma el conteo) = abiertos que nadie ha
+// revisado ni mandado a Hermes: es el número de la pestaña. Columnas `atendido`/`atendido_via` en scripts/sql/reportes-web-atendido.sql.
 // Los reportes llegan por POST /api/append/issues (functions/api/_issues.js).
 //
 // SEGURIDAD: bajo /api/admin/* (Cloudflare Access) y con requireAdmin como defensa en
 // profundidad, igual que /api/admin/moderar. Aquí sí viajan el correo y la metadata: es el
 // único sitio donde se ven.
 import { json, requireAdmin } from '../_lib.js';
-import { publicarIssue, retirarIssue, estadosIssuesWeb } from '../_issues.js';
+import { publicarIssue, retirarIssue, estadosIssuesWeb, renderCuerpoIssue } from '../_issues.js';
 
 const ESTADOS = ['publicando', 'pendiente', 'publicado', 'retirado', 'cerrado'];
 const ABIERTOS = ['publicando', 'pendiente', 'publicado'];
@@ -22,6 +27,31 @@ const ID = /^AMX-[A-Z0-9]{6}$/;
 const LIMITE = 300;
 // Una fila en 'publicando' más vieja que esto es un intento que se cortó: se puede reintentar.
 const PUBLICANDO_CADUCA_MS = 60_000;
+// Lo que tarda como máximo el webhook de Hermes en aceptar (contesta 202 al instante).
+const HERMES_TIMEOUT_MS = 8_000;
+
+// Firma «Generic V2» del adaptador de webhooks de Hermes: hex HMAC-SHA256 de «<ts>.<cuerpo>».
+export async function firmaHermes(secreto, ts, cuerpo) {
+  const clave = await crypto.subtle.importKey('raw', new TextEncoder().encode(secreto),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', clave, new TextEncoder().encode(`${ts}.${cuerpo}`));
+  return [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Lo que recibe Hermes: el texto público del issue (sin correo ni metadata) y dónde está.
+function cargaHermes(fila) {
+  const campos = JSON.parse(fila.campos);
+  return {
+    folio: fila.id,
+    titulo: fila.titulo,
+    formato: fila.formato,
+    pagina: typeof campos.pagina === 'string' ? campos.pagina : '',
+    repo: fila.repo,
+    issue_num: fila.issue_num || null,
+    issue_url: fila.issue_url || '',
+    cuerpo: renderCuerpoIssue(fila.formato, campos, { firma: fila.firma, folio: fila.id, github: fila.github }),
+  };
+}
 
 function filaPublica(f) {
   const parse = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
@@ -49,7 +79,14 @@ export async function onRequestGet({ request, env }) {
     const conteo = {};
     const { results: grupos } = await env.DB.prepare('SELECT estado, COUNT(*) AS n FROM reportes_web GROUP BY estado').all();
     for (const g of grupos) conteo[g.estado] = g.n;
-    return json({ reportes: results.map(filaPublica), conteo });
+    // Aparte: si la columna aún no existe en D1 (migración pendiente), la pestaña sigue viva.
+    let sinAtender = null;
+    try {
+      const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM reportes_web
+          WHERE estado IN ('pendiente', 'publicando', 'publicado') AND atendido IS NULL`).first();
+      sinAtender = r ? r.n : 0;
+    } catch { /* sin columna: sin número */ }
+    return json({ reportes: results.map(filaPublica), conteo, sin_atender: sinAtender });
   } catch {
     return json({ error: 'reportes_no_disponible' }, 503);
   }
@@ -70,7 +107,9 @@ export async function onRequestPost(context) {
   if (body == null || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'json_invalido' }, 400);
 
   const { accion } = body;
-  if (!['reintentar', 'retirar', 'sincronizar'].includes(accion)) return json({ error: 'accion_invalida' }, 400);
+  if (!['reintentar', 'retirar', 'sincronizar', 'revisado', 'hermes'].includes(accion)) {
+    return json({ error: 'accion_invalida' }, 400);
+  }
   const db = env.DB;
   const token = env.GITHUB_TOKEN_ISSUES;
 
@@ -129,6 +168,43 @@ export async function onRequestPost(context) {
     });
     const reporte = filaPublica(await leerFila(db, id));
     return pub.ok ? json({ ok: true, reporte }) : json({ ok: false, error: pub.error, reporte });
+  }
+
+  if (accion === 'revisado') {
+    if (fila.atendido) return json({ ok: true, reporte: filaPublica(fila) });
+    await db.prepare("UPDATE reportes_web SET atendido = ?, atendido_via = 'revisado' WHERE id = ? AND atendido IS NULL")
+      .bind(new Date(ahora).toISOString(), id).run();
+    return json({ ok: true, reporte: filaPublica(await leerFila(db, id)) });
+  }
+
+  if (accion === 'hermes') {
+    if (fila.estado === 'retirado') return json({ error: 'ya_retirado' }, 409);
+    const url = env.HERMES_WEBHOOK_URL;
+    const secreto = env.HERMES_WEBHOOK_SECRET;
+    if (!url || !secreto || !/^https:\/\//.test(url)) return json({ error: 'hermes_no_configurado' }, 503);
+    const cuerpo = JSON.stringify(cargaHermes(fila));
+    const ts = String(Math.floor(ahora / 1000));
+    let res;
+    try {
+      res = await fetchFn(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Webhook-Timestamp': ts,
+          'X-Webhook-Signature-V2': await firmaHermes(secreto, ts, cuerpo),
+          // Hermes descarta un X-Request-ID repetido durante 1 h: un doble clic no lanza dos corridas.
+          'X-Request-ID': `${id}-${ts}`,
+        },
+        body: cuerpo,
+        signal: AbortSignal.timeout(HERMES_TIMEOUT_MS),
+      });
+    } catch {
+      return json({ error: 'hermes_red' }, 502);
+    }
+    if (!res.ok) return json({ error: 'hermes_' + res.status }, 502);
+    await db.prepare("UPDATE reportes_web SET atendido = ?, atendido_via = 'hermes' WHERE id = ?")
+      .bind(new Date(ahora).toISOString(), id).run();
+    return json({ ok: true, reporte: filaPublica(await leerFila(db, id)) });
   }
 
   // retirar
