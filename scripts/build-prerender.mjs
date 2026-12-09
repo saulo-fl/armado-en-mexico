@@ -516,6 +516,8 @@ const FIJAS = [
   { ruta: 'soporte', titulo: 'Soporte y normas de la comunidad', enSitemap: true,
     desc: 'Qué se puede publicar en las reseñas, cómo denunciar contenido y cómo se modera. Catálogo divulgativo: aquí no se compran ni se venden armas.',
     cuerpo: renderSoporteHtml(SOPORTE) },
+  { ruta: 'aporta-fotos', titulo: 'Aporta fotos de armas — ayuda a completar el catálogo', enSitemap: true,
+    desc: 'Las armas del catálogo que necesitan una foto mejor, cómo debe ser la foto y un formulario sin cuenta para aportarla con licencia CC BY-SA 4.0.' },
   { ruta: 'preguntas', titulo: 'Preguntas frecuentes sobre armas legales en México', enSitemap: true,
     desc: 'Dudas habituales sobre licencias, calibres permitidos, portación y trámite ante la SEDENA.' },
   // CONGELADAS hasta el lanzamiento: la app sirve una pantalla «Próximamente».

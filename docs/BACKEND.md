@@ -221,6 +221,14 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
   la imagen de R2**. Aprobar no publica nada: la foto entra al catálogo por el pipeline de
   `fotos-producto`, en un PR.
 - **Privacidad:** el correo solo vive en D1 y solo lo ve el admin; el ticket no sale nunca.
+- **Web (PR 3):** el formulario es `src/components/aporta-foto.jsx` (aviso en la ficha, `/aporta-fotos` y
+  `FormularioFoto`). **Cada foto se vuelve a codificar con un canvas a JPEG antes de enviarse**, que borra el
+  EXIF (GPS incluido): no hay camino de envío con el archivo original. Reduce a 4096 px de lado mayor y exige
+  ≥ 900 px; manda una petición por foto (`Content-Type: image/jpeg`, el cuerpo es el `Blob`). La pestaña
+  **FOTOS** de `src/admin.jsx` usa `Store.fotosComunidad` / `accionFotoComunidad` y pinta la imagen con
+  `GET /api/admin/fotos?imagen=1&id=…`; su insignia cuenta las pendientes. Prueba local: `wrangler pages dev out`
+  con `ALLOW_INSECURE_ADMIN=1` y el R2 simulado `FOTOS`; el objeto guardado en R2 no trae EXIF (comprobado con
+  una foto con GPS).
 
 ## Alta (una sola vez)
 

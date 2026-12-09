@@ -31,6 +31,7 @@ const SCREEN_TO_PATH = {
   'legal-documentos': 'legalidad/documentos',
   faq: 'preguntas', menu: 'mas', traumaticas: 'traumaticas',
   soporte: 'soporte',
+  'aporta-fotos': 'aporta-fotos',
   municiones: 'municiones',
 };
 const PATH_TO_SCREEN = Object.keys(SCREEN_TO_PATH).reduce((m, s) => {
@@ -462,6 +463,7 @@ function App() {
     else if (id === 'about') setScreen('about');
     else if (id === 'faq') setScreen('faq');
     else if (id === 'soporte') setScreen('soporte');
+    else if (id === 'aporta-fotos') setScreen('aporta-fotos');
     else if (id === 'compare') setScreen('compare');
     else if (id === 'catalog') { setCatalogFilter(null); setScreen('catalog'); }
     else if (id === 'accesorios') { setCatalogFilter(null); setScreen('accesorios'); }
@@ -505,12 +507,12 @@ function App() {
     entrevista: '¿Puedo comprar un arma?',
     'legal-federal': 'Lo que permite la ley', 'legal-estatal': 'En tu estado', 'legal-tramites': 'Trámites y costos',
     'legal-documentos': 'Fuentes',
-    about: 'Acerca', faq: 'FAQ', menu: 'Más', soporte: 'Soporte',
+    about: 'Acerca', faq: 'FAQ', menu: 'Más', soporte: 'Soporte', 'aporta-fotos': 'Aporta fotos',
     calibres: 'Calibres', calibre: 'Calibre', campos: 'Campos de tiro', experiencias: 'Experiencias',
     traumaticas: 'Armas traumáticas',
   };
 
-  const isInternal = ['product', 'accesorio', 'municion', 'calibre', 'about', 'faq', 'soporte', 'calibres', 'campos', 'experiencias', 'traumaticas', 'entrevista', 'legal-federal', 'legal-estatal', 'legal-tramites', 'legal-documentos'].includes(screen) || ((screen === 'catalog' || screen === 'accesorios' || screen === 'municiones') && history.length > 0);
+  const isInternal = ['product', 'accesorio', 'municion', 'calibre', 'about', 'faq', 'soporte', 'aporta-fotos', 'calibres', 'campos', 'experiencias', 'traumaticas', 'entrevista', 'legal-federal', 'legal-estatal', 'legal-tramites', 'legal-documentos'].includes(screen) || ((screen === 'catalog' || screen === 'accesorios' || screen === 'municiones') && history.length > 0);
   const currentNavId = ({
     home: 'home', catalog: 'catalog', compare: 'compare',
     legal: 'legal', entrevista: 'legal',
@@ -518,7 +520,7 @@ function App() {
     'legal-documentos': 'legal',
     menu: 'menu', about: 'about', faq: 'faq',
     calibres: 'menu', calibre: 'menu', campos: 'menu', experiencias: 'menu', traumaticas: 'menu',
-    soporte: 'menu',
+    soporte: 'menu', 'aporta-fotos': 'menu',
     municiones: 'menu', municion: 'menu',
     accesorios: 'accesorios', accesorio: 'accesorios',
     product: history[history.length-1]?.screen === 'compare' ? 'compare' : 'catalog',
@@ -570,6 +572,8 @@ function App() {
     content = <window.FAQScreen />;
   } else if (screen === 'soporte') {
     content = <window.SoporteScreen onNav={navTab} reportContext={reportContext} />;
+  } else if (screen === 'aporta-fotos') {
+    content = <window.AportaFotosScreen onNav={navTab} />;
   } else if (screen === 'menu') {
     content = <window.MenuScreen onNav={navigate} onTutorial={replayTutorial} />;
   } else if (screen === 'calibres') {
