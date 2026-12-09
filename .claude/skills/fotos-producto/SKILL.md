@@ -200,6 +200,54 @@ portadas. Hasta el 27-ago eran las mismas que la ficha de cinco armas; ya están
 separadas en `imagenes/hero-<tipo>.webp`. Si vuelve a apuntarse una foto de arma
 como hero, recortarla dejaría la portada con un arma flotando.
 
+## Fotos aportadas por la comunidad (#536)
+
+Los visitantes mandan fotos en `/aporta-fotos`; llegan a un R2 privado y a la tabla D1
+`fotos_comunidad`, y Saulo las modera en el admin (pestaña **FOTOS**: `pendiente` → `aprobada`
+o `rechazada`). **Aprobar no publica nada**: una foto «aprobada» es una foto lista para el
+catálogo. Este es el camino de ahí al repo, con su crédito:
+
+```bash
+R=.claude/skills/fotos-producto/scripts
+# 1. Traer las aprobadas a fotos-fuente/. SOLO LEE (D1 y R2); no cambia su estado en el admin.
+uv run $R/traer.py comunidad --lista        # qué traería, sin bajar nada (lee lo LOCAL)
+uv run $R/traer.py comunidad                # lo LOCAL: el D1 y el R2 de `wrangler pages dev`
+uv run $R/traer.py comunidad --remote       # lo REAL: solo con el OK de Saulo en la conversación
+# 2. El pipeline de siempre, con los ids que imprimió «siguiente:»
+uv run $R/fotos.py preparar --solo 280
+uv run $R/fotos.py aplicar --aprobar 280    # tras la hoja de contactos y la aprobación humana
+uv run scripts/miniaturas.py                # las miniaturas van en el mismo commit que la foto
+uv run $R/fotos.py pendientes --exportar    # la lista de lo que aún se pide a la comunidad
+```
+
+- **Seguro por defecto.** Sin bandera lee lo local; lo real exige `--remote` escrito.
+  `traer.py` rechaza cualquier comando de wrangler que no sea un `SELECT` o un
+  `r2 object get`, así que no puede modificar el bucket ni la tabla.
+- **Idempotente.** Deja `fotos-fuente/<arma_id>.<ext>` (la extensión sale de los bytes, no del
+  nombre) y su procedencia —firma, github, folio, fecha— en
+  `fotos-fuente/procedencia-comunidad.json`. Una foto ya traída (su id está en el manifiesto y
+  su archivo en disco) se salta. Comprueba además que el tamaño coincida con el de D1.
+- **No pisa nada.** Si ya hay otro origen para esa arma en `fotos-fuente/` (de fabricante, o
+  otra foto de la comunidad todavía sin aplicar), la salta y lo dice; `--reemplazar` la cambia
+  cuando la que vale es esta. La elección entre dos fotos buenas es de Saulo, en la hoja.
+- **Crédito.** `aplicar` mira el ORIGEN que usó `preparar`: si salió de
+  `procedencia-comunidad.json`, escribe `{ firma, github?, folio }` en
+  `src/data/data-fotos-creditos.js` (`window.AMX_FOTOS_CREDITO`, **por id de arma**, como
+  `ARMAS_FOTO_ILUSTRATIVA`: D1 pisa `window.DB` al hidratar y un campo del arma se perdería) y
+  sube su `?v=` en `src/pages/index.html`. Si la foto publicada es otra (la de fabricante que
+  sustituye a una de la comunidad), **quita** ese crédito. No se edita a mano.
+- **Dónde se ve.** Bajo la foto de la ficha: «Foto: <firma> · CC BY-SA 4.0», con la firma
+  enlazada a `github.com/<usuario>` si lo dio; también en el HTML prerenderizado de la ficha. Y
+  la sección «Fotos de la comunidad» de `/aporta-fotos` (`#creditos`) lista todas con su autor.
+- **Después de publicar.** Resembrar D1 (skill `sincronizar-d1`) como con cualquier foto. El
+  estado `aprobada` del admin no se toca: es la constancia de qué se aprobó.
+- **Retirar una foto** (la pide su autora/autor): pestaña FOTOS → retirar; en el repo, un PR
+  que vuelva la ficha a su foto anterior y quite su línea de `data-fotos-creditos.js`. Lo
+  que estuvo en `public/imagenes/` queda en el historial de git (`LICENCIA-CONTENIDO.md`).
+- **Pruebas:** `uv run $R/traer.py autocheck` (parseo, idempotencia, solo lectura, con un
+  wrangler de mentira) y `fotos.py autocheck` (el crédito); la suite
+  `scripts/fotos-creditos.test.mjs` corre el primero.
+
 ## Cajas de munición — `cajas.py`
 
 **El PNG del cartucho es del CALIBRE, no del producto.** `imagenes/cartuchos/*.webp`

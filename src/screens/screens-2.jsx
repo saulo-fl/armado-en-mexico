@@ -135,6 +135,8 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
               </div>
               {window.ARMAS_FOTO_ILUSTRATIVA.includes(arma.id) &&
                 <p className="amx-copia-nota">Foto ilustrativa, el acabado del arma puede variar</p>}
+              {/* #536: si la foto la aportó la comunidad, su crédito va aquí, discreto. */}
+              <window.CreditoFoto armaId={arma.id} />
               {/* #536: si a esta ficha le falta una foto (o la que tiene no cumple), invita a
                   aportarla. No pinta nada en las armas con foto buena. */}
               <window.AvisoFoto arma={arma} onNav={onNav} />
