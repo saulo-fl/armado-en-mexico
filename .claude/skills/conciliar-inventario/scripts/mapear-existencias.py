@@ -627,7 +627,12 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
             # no hay nada que elegir. Si llegó por liga, nadie comprobó su precio:
             # pasa por la misma guardia (04-dic-2026: la liga de versión Black
             # Label → 14 publicaba x1.22 y solo la atajó verificar-cierre).
-            if not cands or (len(cands) == 1 and id(cands[0]) in ref_de):
+            # C18b (09-dic-2026): el renglón único por la cadena solo se salta la guardia si
+            # ERA el representante de la ficha. La 211 (Phenoma) recibió solo su variante
+            # camo, que encadenaba contra una referencia que ya la guardaba como 211, y se
+            # publicó x1.236 sin pasar por la guardia.
+            if not cands or (len(cands) == 1 and id(cands[0]) in ref_de
+                             and era_representante(ref_de[id(cands[0])], dref, info.get("ultimo"))):
                 continue
             elegido, motivo, ok = elegir_representante(cands, dref, info.get("ultimo"), factors)
             # Un renglón emparejado por la cadena de precios encadena por

@@ -149,6 +149,10 @@ Lo que sobrevive es alta nueva.
   `altas[].motivo`; en `src/data` no se escriben comentarios),
   `avail` por calibre (9mm/.40/5.56/7.62 = ejército; .380 cañón largo = seguridad;
   resto civil), imagen `''`. «Riel Picatinny» en el texto → `ARMAS_CON_RIEL`.
+  **Historia:** toda arma necesita la suya en `src/data/data-historias.js`, pero ese archivo no
+  sale de la jaula (sin red no hay fuentes que verificar). Añade el id nuevo a
+  `.claude/skills/conciliar-inventario/scripts/historias-pendientes.json` (lista de ids) y pon en
+  `pendiente` «historia por escribir: <id> <nombre>». `historia.test.mjs` acepta así el alta.
 - **Cartuchos**: `{ ...mun(<id>, …) }` en data-municiones.js con el formato de sus
   hermanos de marca; sin `priceManualId`.
 - **Accesorios**: `amx(…)` más `ACC_COMPAT`, `ACC_CORTO`, `ACC_TRAMO`.
@@ -319,3 +323,16 @@ Lo que sobrevive es alta nueva.
   descripción = encadenado por casualidad: liga el renglón a su ficha real. Un tramo de una línea de
   producto (varias fichas con la misma razón) que la guardia retiene se justifica en `saltos` y se
   propone publicar a Saulo.
+
+### C21. Variante única que encadena con una referencia ya mal guardada (09-dic-2026)
+
+- **Qué pasó**: a la 211 (Armsan Phenoma, dcamRef A.S.N.) solo le llegó la variante camo (A.C.), ~23 %
+  más cara. La referencia del 08-dic ya guardaba la A.C. con fichaId 211, así que hoy encadenó contra
+  ella y, por ser renglón único emparejado por la cadena, se saltó la guardia: x1.236 publicado.
+- **Ya corregido en código (C18b)**: el renglón único por la cadena solo se salta la guardia si su
+  renglón de la referencia era el representante (`era_representante`: se llama como el dcamRef o su
+  precio es el último publicado). Si no, pasa por `elegir_representante` y, si no encadena con el
+  último precio, va a `revisarPrecio`. Prueba: `test_guardia_liga_unica.py`.
+- **Altas de arma desde la jaula**: ver § D (historia en `historias-pendientes.json`).
+- **Decisiones de Saulo del día**: alta 289 Franchi Affinity 3 Sporting (LIN/SP); Browning 160 y
+  254 se quedan retenidas con su último precio hasta ver otro PDF con el mismo precio.

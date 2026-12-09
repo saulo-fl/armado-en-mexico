@@ -60,3 +60,33 @@ assert r["precios"][222] == 32344.42, r["precios"].get(222)
 assert not rev & {100 + i for i in range(6)}
 
 print("test_guardia_liga_unica: OK")
+
+# --- C18b (09-dic-2026): renglón único por la CADENA que no era el representante ---
+# A la 211 (dcamRef A.S.N.) solo le llegó la variante camo (A.C.), que la referencia del
+# día anterior ya guardaba con fichaId 211. Encadena consigo misma (x1.0049), pero su
+# precio está x1.236 sobre el último publicado: no debe saltarse la guardia.
+F2 = 1.004859
+fondo2 = [{"idx": i, "name": f"FONDO {i}", "priceN": 10000.0 + 1000 * i, "qty": 1, "fichaId": 100 + i}
+          for i in range(6)]
+camo_ref = {"idx": 20, "name": "PHENOMA A.C.", "priceN": 19247.75, "qty": 3, "fichaId": 211}
+# Contracaso: renglón con otro nombre que el dcamRef, pero su precio de la referencia ES el
+# último publicado (fue el elegido ayer): sigue saltándose la guardia y publica.
+otro_ref = {"idx": 21, "name": "NOMBRE CORTO", "priceN": 30000.0, "qty": 2, "fichaId": 300}
+ref2 = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+json.dump({"pdfDate": "2026-12-08", "rows": fondo2 + [camo_ref, otro_ref]}, ref2)
+ref2.close()
+hoy2 = [{"idx": x["idx"], "name": x["name"], "priceN": round(x["priceN"] * F2, 2), "qty": x["qty"]}
+        for x in fondo2 + [camo_ref, otro_ref]]
+cat2 = {str(x["fichaId"]): {"dcamRef": x["name"], "ultimo": x["priceN"]} for x in fondo2}
+cat2["211"] = {"dcamRef": "PHENOMA A.S.N.", "ultimo": 15646.33}
+cat2["300"] = {"dcamRef": "NOMBRE LARGO DE LA FICHA", "ultimo": 30000.0}
+r2 = m.map_existencias(ref2.name, hoy2, False, cat2, {}, None)
+os.unlink(ref2.name)
+rev2 = {x["fichaId"] for x in r2["revisarPrecio"]}
+assert 211 in rev2, r2["revisarPrecio"]
+assert r2["precios"][211] == 15646.33, r2["precios"].get(211)
+assert r2["existencias"][211] == 3
+assert 300 not in rev2, r2["revisarPrecio"]
+assert r2["precios"][300] == round(30000.0 * F2, 2), r2["precios"].get(300)
+assert not rev2 & {100 + i for i in range(6)}
+print("test_guardia_liga_unica C18b: OK")
