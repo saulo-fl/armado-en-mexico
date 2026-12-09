@@ -324,12 +324,12 @@ test('hermes: firma V2 válida, sin correo ni metadata, y marca la fila enviada'
   assert.equal((await (await get(DB)).json()).sin_atender, 0);
 });
 
-test('hermes rechaza o APOLO no responde: 502 con motivo y la fila sigue sin atender', async () => {
+test('hermes rechaza o APOLO no responde: 424 con motivo (un 502 lo tapa Cloudflare) y la fila sigue sin atender', async () => {
   for (const [opciones, error] of [[{ status: 401 }, 'hermes_401'], [{ status: 404 }, 'hermes_404'], [{ tira: true }, 'hermes_red']]) {
     const DB = d1Sqlite();
     sembrar(DB, { id: 'AMX-HER002', estado: 'publicado', issue_num: 3 });
     const r = await post(DB, { accion: 'hermes', id: 'AMX-HER002' }, hermesFalso(opciones), HERMES);
-    assert.equal(r.status, 502);
+    assert.equal(r.status, 424);
     assert.equal((await r.json()).error, error);
     assert.equal(fila(DB, 'AMX-HER002').atendido, null);
   }

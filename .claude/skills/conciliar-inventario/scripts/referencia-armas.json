@@ -1,13 +1,13 @@
 {
-  "pdfDate": "2026-12-04",
+  "pdfDate": "2026-12-08",
   "pdfFile": "armas",
-  "totalRows": 193,
+  "totalRows": 181,
   "rows": [
     {
       "idx": 1,
       "name": "ESCOPETA CAL.12 GA STOEGER SP312",
       "desc": "ESCOPETA CALIBRE 12 G.A. MARCA STOEGER MODELO SP312, DE ACCION DE BOMBA, CON CAPACIDAD DE 5 CARTUCHOS, CAÑON DE 18 1/2\", REC. DE 3\", CULATA STANDARD, CON MANUAL DE USUARIO Y GRABADA LA LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 5717.05,
+      "priceN": 5779.12,
       "qty": 1,
       "fichaId": 85
     },
@@ -15,7 +15,7 @@
       "idx": 2,
       "name": "ECOPETA CAL20 YUXTAPUESTA AYA N1DELUXE",
       "desc": "",
-      "priceN": 681348.9,
+      "priceN": 688746.67,
       "qty": 1,
       "fichaId": 87
     },
@@ -23,7 +23,7 @@
       "idx": 3,
       "name": "ESCOPETA CAL12 YUXTAPUESTA AYA CENTENARY",
       "desc": "",
-      "priceN": 411442.28,
+      "priceN": 415909.52,
       "qty": 2,
       "fichaId": 86
     },
@@ -31,7 +31,7 @@
       "idx": 4,
       "name": "ESCOP CAL12 SOBRE AYA SENACLASSIC32 GS",
       "desc": "",
-      "priceN": 426059.39,
+      "priceN": 430685.34,
       "qty": 1,
       "fichaId": 89
     },
@@ -39,7 +39,7 @@
       "idx": 5,
       "name": "ESCOPETA CAL12 SOBRE AYA SENABLA32 CH/IN",
       "desc": "",
-      "priceN": 436597.3,
+      "priceN": 441337.67,
       "qty": 1,
       "fichaId": 169
     },
@@ -47,7 +47,7 @@
       "idx": 6,
       "name": "ESCOP CAL12 SOBRE AYA SENABLACK32 CH/FI",
       "desc": "",
-      "priceN": 436597.3,
+      "priceN": 441337.67,
       "qty": 1,
       "fichaId": 169
     },
@@ -55,7 +55,7 @@
       "idx": 7,
       "name": "ESCOP CAL12 SOBRE AYA SENAXDL C32",
       "desc": "ESCOPETA SOBREPUESTA CALIBRE 12 MARCA AYA MODELO SENATOR XDL, BÁSCULA DE ACERO FORJADO, PIEZAS INTERIORES LIJADAS A MANO, CAÑONES MONOBLOCK DE 32\", PLETINA CORTA, MADERA Y GRABADO SUPERIOR, DISPARADOR UNICO SELECTIVO, CHOKES FIJOS, CULATA PISTOLET, SENCILLO GRABADO ESTILO INGLÉS Y GRABADA LA LEYENDA S.D.N. MEXICO CD. MX.",
-      "priceN": 693339.26,
+      "priceN": 700867.21,
       "qty": 1,
       "fichaId": 90
     },
@@ -63,7 +63,7 @@
       "idx": 8,
       "name": "SUBAMETRA 9X19 MM EMTAN MZ-9S SEMIAUTO 7",
       "desc": "",
-      "priceN": 41884.89,
+      "priceN": 42187.79,
       "qty": 1,
       "fichaId": 83
     },
@@ -71,7 +71,7 @@
       "idx": 9,
       "name": "FUSIL 5.56X45 ROCK RIVER ARMS C 10.5\"",
       "desc": "",
-      "priceN": 39944.72,
+      "priceN": 40233.58,
       "qty": 1,
       "fichaId": 73
     },
@@ -79,7 +79,7 @@
       "idx": 10,
       "name": "FUSIL CAL.7.62X51 mm. GALIL I W I ACE 52",
       "desc": "FUSIL DE ASALTO CALIBRE 7.62 X 51 mm MARCA I.W.I. MODELO GALIL ACE 52 CON CAÑON DE 15.7\", SEMIAUTOMATICO-AUTOMATICO. INCLUYE 5 CARGADORES CON CAPACIDAD DE 25 CARTUCHOS C/U., 1 LLAVE DE CERREO POR 10 FUSILES, PORTAFUSIL, KIT DE LIMPIEZA Y MANTENIMIENTO PARA EL USUARIO, MANUAL DE OPERACIÓN EN ESPAÑOL Y EL GRABADO \"S.D.N. MEXICO D.F.\". CODIGO 527700000.",
-      "priceN": 39944.72,
+      "priceN": 40233.58,
       "qty": 4,
       "fichaId": 74
     },
@@ -87,7 +87,7 @@
       "idx": 11,
       "name": "RIFLE CAL.223\" REM BENELLI MR1 CARG. 30",
       "desc": "RIFLE SEMIAUTOMATICO CAL. 0.223\" REM. MARCA BENELLI MODELO MR1 DE ASALTO, CAÑON DE 12.5\" + 2\", CON 2 CARGADORES CON CAPACIDAD DE 30 CARTUCHOS, CULATA TELESCOPICA, RIEL PICATINY Y LA LEYENDA GRABADA \"S.D.N. MÉXICO CD. MX.\"",
-      "priceN": 23801.97,
+      "priceN": 24060.4,
       "qty": 13,
       "fichaId": 143
     },
@@ -95,7 +95,7 @@
       "idx": 12,
       "name": "SUBAMETRALLADORA CAL9 mm CESKA SCOR EVO",
       "desc": "",
-      "priceN": 33068.52,
+      "priceN": 33307.66,
       "qty": 1,
       "fichaId": 113
     },
@@ -103,7 +103,7 @@
       "idx": 13,
       "name": "RIFLE CAL.300 WIN BENELLI ARGO-E CONFORT",
       "desc": "",
-      "priceN": 29172.41,
+      "priceN": 29489.15,
       "qty": 1,
       "fichaId": 144
     },
@@ -117,278 +117,270 @@
     },
     {
       "idx": 15,
-      "name": "RIF.CAL.22 LR.TIPPM. ARMS, MO.M4-22,ELI",
-      "desc": "RIFLE CAL. 22 LR MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN ELITE L-FDE, INCLUYE: UNA CAJA DE CARTÓN CORRUGADO, UN CARGADOR DE 25 TIROS, MANUAL DE USO EN ESPAÑOL, CANDADO Y BANDERIN DE SEGURIDAD, MIRAS ABATIBLES Y GRABADA CON LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 25678.75,
-      "qty": 1,
-      "fichaId": 265
-    },
-    {
-      "idx": 16,
       "name": "RIF.CAL.22 WMR.TIPP.ARMS, M4-22WMR MAGNU",
       "desc": "RIFLE CAL. 22 WMR MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN WMR MAGNUM ELITE, INCLUYE: UNA CAJA DE CARTÓN CORRUGADO, UN CARGADOR DE 15 TIROS, MANUAL DE USO EN ESPAÑOL, CANDADO Y BANDERIN DE SEGURIDAD, MIRAS ABATIBLES Y GRABADA CON LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 37091.52,
+      "priceN": 37359.76,
       "qty": 5,
       "fichaId": 266
     },
     {
-      "idx": 17,
+      "idx": 16,
       "name": "RIF.CAL.22LR TIPP. ARMS,M4-22 VER.EL-L",
       "desc": "RIFLE CAL. 22 LR MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN ELITE-L CON MIRA TELESCÓPICA, INCLUYE: UN ESTUCHE DE PLÁSTICO RÍGIDO, UN CARGADOR DE 25 TIROS, UNA MIRA TELESCÓPICA 3-9 X 40 (HAWKE), MANUAL DE USO EN ESPAÑOL, CANDADO Y BANDERIN DE SEGURIDAD, MIRAS ABATIBLES Y GRABADA CON LA LEYENDA \"D.C.A.M., Cd. Mx.\".",
-      "priceN": 32811.73,
+      "priceN": 33049.02,
       "qty": 5,
       "fichaId": 80
     },
     {
-      "idx": 18,
+      "idx": 17,
       "name": "RIF.CAL.22 LR MAR.TIP. ARMS,M4-22.VERRED",
       "desc": "RIFLE CAL. 22 LR MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN REDLINE INCLUYE: UN ESTUCHE DE PLÁSTICO RÍGIDO, UN CARGADOR DE 25 TIROS, UNA MIRA TIPO REFLEX, MANUAL DE USO EN ESPAÑOL, CANDADO Y BANDERIN DE SEGURIDAD, MIRAS ABATIBLES Y GRABADA CON LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 29958.54,
+      "priceN": 30175.19,
       "qty": 4,
       "fichaId": 81
     },
     {
-      "idx": 19,
+      "idx": 18,
       "name": "RIF.CAL.22 LR MAR.TIP.ARMS,M4-22VER.LTEA",
       "desc": "RIFLE CAL. 22 LR MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN LTE ACCENTS-WOLF GREY, INCLUYE: UN ESTUCHE DE PLÁSTICO RÍGIDO, UN CARGADOR DE 25 TIROS, MANUAL DE USO EN ESPAÑOL, CANDADO Y BANDERIN DE SEGURIDAD, MIRAS ABATIBLES Y GRABADA CON LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 17689.8,
+      "priceN": 17817.73,
       "qty": 2,
       "fichaId": 267
     },
     {
-      "idx": 20,
+      "idx": 19,
       "name": "PISTOLA CAL.380 ACP GRAND P. MOD.STRIBO",
       "desc": "PISTOLA DE CAÑÓN LARGO SEMIAUTOMÁTICA CALIBRE .380 ACP MARCA GRAND POWER – MODELO STRIBOG SP380 A2 VERSIÓN CON CAÑÓN DE 8” PULGADAS CON ROMPE FLAMAS, CULATA PLEGABLE, CON 4 CARGADORES DE 30 CARTUCHOS, ESTUCHE DE PLÁSTICO Y ACCESORIOS Y GRABADA LA LEYENDA \" D.C.A.M., Cd. Mx.\"",
-      "priceN": 31150.2,
+      "priceN": 31488.42,
       "qty": 1,
+      "fichaId": 129
+    },
+    {
+      "idx": 20,
+      "name": "PISTOLA 380 ACP G. P., MOD. STRIBOG SP",
+      "desc": "PISTOLA DE CAÑÓN LARGO SEMIAUTOMÁTICA CALIBRE .380 ACP MARCA GRAND POWER – MODELO STRIBOG SP380 A2 VERSIÓN CON CAÑÓN DE 8” PULGADAS CON ROMPE FLAMAS, CULATA TELESCOPICA, CON 4 CARGADORES DE 30 CARTUCHOS, ESTUCHE DE PLÁSTICO Y ACCESORIOS.",
+      "priceN": 37436.23,
+      "qty": 4,
       "fichaId": 129
     },
     {
       "idx": 21,
-      "name": "PISTOLA 380 ACP G. P., MOD. STRIBOG SP",
-      "desc": "PISTOLA DE CAÑÓN LARGO SEMIAUTOMÁTICA CALIBRE .380 ACP MARCA GRAND POWER – MODELO STRIBOG SP380 A2 VERSIÓN CON CAÑÓN DE 8” PULGADAS CON ROMPE FLAMAS, CULATA TELESCOPICA, CON 4 CARGADORES DE 30 CARTUCHOS, ESTUCHE DE PLÁSTICO Y ACCESORIOS.",
-      "priceN": 37034.13,
-      "qty": 4,
-      "fichaId": 129
-    },
-    {
-      "idx": 22,
       "name": "ESCOPETA 12 STOEGER M3500 LIN SYNTHE",
       "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA STOEGER, MODELO M3500, LÍNEA SYNTHETIC, CAÑÓN DE 28\" (71 CM). INCLUYE MANUAL DE USUARIO Y ACCESORIOS Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 16198.11,
+      "priceN": 16373.98,
       "qty": 2,
       "fichaId": 193
     },
     {
-      "idx": 23,
+      "idx": 22,
       "name": "ESCO.SEMIA.CAL.12GA MAR.STO.MOD.M3000,",
       "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA STOEGER MODELO M3000, LÍNEA SYNTHETIC SPORTING, CAÑÓN DE 30\" (76 CM). INCLUYE MANUAL DE USUARIO Y ACCESORIOS Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 15575.1,
-      "qty": 8,
+      "priceN": 15744.21,
+      "qty": 5,
       "fichaId": 180
     },
     {
-      "idx": 24,
+      "idx": 23,
       "name": "ESCOPETA BOM 12 STOEGER P3500 LIN SYNTHE",
       "desc": "ESCOPETA A BOMBA CAL. 12GA MARCA STOEGER MODELO P3500, LÍNEA SYNTHETIC, CAÑÓN DE 28\" (71 CM). INCLUYE MANUAL DE USUARIO Y ACCESORIOS Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 10175.73,
-      "qty": 4,
+      "priceN": 10286.22,
+      "qty": 3,
+      "fichaId": 181
+    },
+    {
+      "idx": 24,
+      "name": "ESCOPETA BOM 12 STOEGER P3500 CAMO MAX5",
+      "desc": "ESCOPETA A BOMBA CAL. 12 GA MARCA STOEGER MODELO P3500, CON RECUBRIMIENTO TIPO CAMO MAX7, CAÑÓN DE 28\" (71 CM). INCLUYE MANUAL DE USUARIO Y ACCESORIOS Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
+      "priceN": 12280.48,
+      "qty": 7,
       "fichaId": 181
     },
     {
       "idx": 25,
-      "name": "ESCOPETA BOM 12 STOEGER P3500 CAMO MAX5",
-      "desc": "ESCOPETA A BOMBA CAL. 12 GA MARCA STOEGER MODELO P3500, CON RECUBRIMIENTO TIPO CAMO MAX7, CAÑÓN DE 28\" (71 CM). INCLUYE MANUAL DE USUARIO Y ACCESORIOS Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 12148.58,
-      "qty": 8,
-      "fichaId": 181
-    },
-    {
-      "idx": 26,
       "name": "PISTOLA CAL.380 ACP GRAND P. MOD.STRIBO",
       "desc": "PISTOLA DE CAÑON LARGO SEMIAUTOMÁTICA CALIBRE 0.380\" ACP MARCA GRAND POWER MODELO STRIBOG SP380 A2, VERSIÓN CON CAÑÓN DE 8\" PULGADAS, ROMPE FLAMAS, CULATA PLEGABLE CON 4 CARGADORES DE 30 CARTUCHOS, ESTUCHE DE PLÁSTICO, ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD. MEX.\"",
-      "priceN": 27478.93,
+      "priceN": 27777.28,
       "qty": 1,
       "fichaId": 129
     },
     {
-      "idx": 27,
+      "idx": 26,
       "name": "RIF.CRJ.WEATHERBY,VANGUARD,CAL.22-250 RE",
       "desc": "RIFLE DE CERROJO MARCA WEATHERBY, MODELO VANGUARD OBSIDIAN O VANGUARD, CALIBRE 22- 250 REM, CULATA SINTÉTICA, CAÑÓN DE 24 PULGADAS, CON ACCESORIOS.",
-      "priceN": 17005.04,
+      "priceN": 17128.01,
       "qty": 1,
       "fichaId": 184
     },
     {
-      "idx": 28,
+      "idx": 27,
       "name": "ESCOPETA 12 BERETTA DT11 BLACK EDITION S",
       "desc": "ESCOPETA SOBREPUESTA MARCA BERETTA MODELO DT11 (BLACK DLC PRO) TIPO SKEET, CULATA TIPO TSK, CAL. 12 GA, CAÑÓN DE 30\", INCLUYE MANUAL DIGITAL QR, SET DE CHOKES Y ACCESORIOS Y GRABADA LA LEYENDA “ S.D.N. MÉXICO, CD. MX.” ,",
-      "priceN": 228960.18,
+      "priceN": 231446.12,
       "qty": 1,
       "fichaId": 223
     },
     {
-      "idx": 29,
+      "idx": 28,
       "name": "FUSIL 7.62x51 MM, IWI, ARAD 7 DE 14.5\"",
       "desc": "FUSIL DE ASALTO CALIBRE 7.62 X 51 mm MARCA I.W.I. MODELO ARAD 7, SEMIAUTOMÁTICO, CON CAÑÓN DE 14.5\", INCLUYE RIEL PICATINY SUPERIOR, MIRAS AUXILIARES TIPO FLIP UP 5 (CINCO), CARGADORES CON CAPACIDAD DE 20 CARTUCHOS C/U, EMPUÑADURA DE ASALTO, 3 TAPAS DE RIEL, KIT DE LIMPIEZA, PORTAFUSIL Y MANUAL DE OPERACIÓN EN ESPAÑOL, CÓDIGO ARAD762X51CQB, Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 48504.3,
+      "priceN": 48855.07,
       "qty": 2,
       "fichaId": 79
     },
     {
-      "idx": 30,
+      "idx": 29,
       "name": "FUSIL 7.62x51 MM, IWI, ARAD 7 DE 16\"",
       "desc": "FUSIL DE ASALTO CALIBRE 7.62 X 51 mm MARCA I.W.I. MODELO ARAD 7 DMR, SEMIAUTOMÁTICO, CON CAÑÓN DE 16\", INCLUYE RIEL PICATINY SUPERIOR, MIRAS AUXILIARES TIPO FLIP UP 5 (CINCO), CARGADORES CON CAPACIDAD DE 20 CARTUCHOS C/U, BIPIES, 3 TAPAS DE RIEL, KIT DE LIMPIEZA, CAJA DE PORTACIÓN TIPO PELICAN, PORTAFUSIL Y MANUAL DE OPERACIÓN EN ESPAÑOL, CÓDIGO ARAD762X51DMR Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 114127.76,
+      "priceN": 114953.1,
       "qty": 1,
       "fichaId": 128
     },
     {
-      "idx": 31,
+      "idx": 30,
       "name": "ESC.SEMI.MOD.EVO.CAL.12.71CM(28\")",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO EVO, VERSION BASCULA NEGRA, CULATA Y GUARDAMANO SINTETICO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 21014.03,
+      "priceN": 21242.19,
       "qty": 5,
       "fichaId": 244
     },
     {
-      "idx": 32,
+      "idx": 31,
       "name": "ESC.SEMI.MOD.EVO.CAL.12.CAÑ.71CM(28\")",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO EVO, VERSION BASCULA NIQUELADA, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 23022.72,
+      "priceN": 23272.69,
+      "qty": 8,
+      "fichaId": 244
+    },
+    {
+      "idx": 32,
+      "name": "ESC.SEMI.MOD.EVO.CAMO.CAL.12.CAÑ.71CM28\"",
+      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO EVO, VERSION BASCULA CAMO, CULATA Y GUARDAMANO SINTETICOS CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
+      "priceN": 21866.96,
       "qty": 8,
       "fichaId": 244
     },
     {
       "idx": 33,
-      "name": "ESC.SEMI.MOD.EVO.CAMO.CAL.12.CAÑ.71CM28\"",
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO EVO, VERSION BASCULA CAMO, CULATA Y GUARDAMANO SINTETICOS CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 21632.09,
-      "qty": 8,
-      "fichaId": 244
-    },
-    {
-      "idx": 34,
       "name": "ESC.SEMI.MOD.AST.CAL.12.CAÑ.71CM.28\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO ASTRO, VERSION BASCULA NEGRA, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 26885.59,
+      "priceN": 27177.5,
       "qty": 7,
       "fichaId": 245
     },
     {
-      "idx": 35,
+      "idx": 34,
       "name": "ESC.SEMI.MOD.AST.CAMO.CAL.12.71CM.28\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO ASTRO, VERSION BASCULA CAMO, CULATA Y GUARDAMANO SINTETICOS CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 27349.14,
-      "qty": 4,
+      "priceN": 27646.08,
+      "qty": 3,
       "fichaId": 281
+    },
+    {
+      "idx": 35,
+      "name": "ESC.SEM.MOD.B12iT4.CAL.12.71CM28\"",
+      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO B12iT4, VERSION BASCULA GRIS, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
+      "priceN": 36705.25,
+      "qty": 6,
+      "fichaId": 246
     },
     {
       "idx": 36,
       "name": "ESC.SEM.MOD.B12iT4.CAL.12.71CM28\"",
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO B12iT4, VERSION BASCULA GRIS, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 36311.0,
-      "qty": 6,
+      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO B12iT4, VERSION BASCULA NEGRA, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
+      "priceN": 33581.4,
+      "qty": 3,
       "fichaId": 246
     },
     {
       "idx": 37,
-      "name": "ESC.SEM.MOD.B12iT4.CAL.12.71CM28\"",
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO B12iT4, VERSION BASCULA NEGRA, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 33220.7,
-      "qty": 3,
-      "fichaId": 246
-    },
-    {
-      "idx": 38,
       "name": "ESC.SEM.MOD.B12iS.CAL.12.71CM28\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO B12iS, VERSION BASCULA NEGRA, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 36156.49,
-      "qty": 5,
+      "priceN": 36549.06,
+      "qty": 3,
       "fichaId": 247
     },
     {
-      "idx": 39,
+      "idx": 38,
       "name": "ESC.SEM.MOD.ECHO.CAL.12.71CM.28\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO ECHO, VERSION BASCULA NIQUELADA, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 35074.88,
-      "qty": 6,
+      "priceN": 35455.71,
+      "qty": 5,
       "fichaId": 248
     },
     {
-      "idx": 40,
+      "idx": 39,
       "name": "ESC.SEM.MOD.930i.CAL.12.71CM.28\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BREDA, MODELO 930i, VERSION SPORTING CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 46354.47,
-      "qty": 2,
+      "priceN": 46857.76,
+      "qty": 1,
       "fichaId": 251
     },
     {
-      "idx": 41,
+      "idx": 40,
       "name": "RIFLE CAL. 22\"L.R. WINCHESTER XPERT V.S.",
       "desc": "RIFLE DE ACCIÓN DE CERROJO, CALIBRE 0.22\" L.R., DE UN CAÑÓN, MARCA WINCHESTER, MODELO XPERT, VERSIÓN SINTÉTICO, CULATA Y GUARDAMANO SINTÉTICOS, 2 CARGADORES DE 10 CARTUCHOS DE CAPACIDAD, ACCESORIOS, MANUAL DE USO Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 14699.66,
-      "qty": 8,
+      "priceN": 14805.96,
+      "qty": 7,
       "fichaId": 145
     },
     {
-      "idx": 42,
+      "idx": 41,
       "name": "RIFLE CAL. 22\"LR WINCHESTER XPERT THUMBH",
       "desc": "RIFLE DE ACCIÓN DE CERROJO, CALIBRE 0.22\" L.R., DE UN CAÑÓN, MARCA WINCHESTER, MODELO XPERT, VERSIÓN THUMBHOLE, CULATA Y GUARDAMANO DE MADERA, 2 CARGADORES DE 10 CARTUCHOS DE CAPACIDAD, ACCESORIOS, MANUAL DE USO Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 18694.13,
-      "qty": 9,
+      "priceN": 18829.32,
+      "qty": 7,
       "fichaId": 234
     },
     {
-      "idx": 43,
+      "idx": 42,
       "name": "RIFLE CAL.22\"LR WINCHESTER MODELO RANGER",
       "desc": "RIFLE DE ACCIÓN DE PALANCA DE UN CAÑÓN, MARCA WINCHESTER, MODELO RANGER, VERSIÓN MADERA, CULATA Y GUARDAMANO MADERA, CALIBRE 0.22\" L.R., ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 18853.91,
-      "qty": 5,
+      "priceN": 18990.25,
+      "qty": 3,
       "fichaId": 146
     },
     {
-      "idx": 44,
+      "idx": 43,
       "name": "ESCOP.SEMI.BROWNING.MAXUS.B.G.CAL12.LC71",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN MARCA BROWNING, MODELO MAXUS, VERSIÓN BLACK GOLD, (GENERACIÓN 2), CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS ESPECIALES, MANUAL DE USO Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 43796.53,
+      "priceN": 44113.25,
       "qty": 1,
       "fichaId": 269
     },
     {
-      "idx": 45,
+      "idx": 44,
       "name": "RIF.,SEMI.AU.MAR.BROW.MO.BAR.MK4.CAL.308",
       "desc": "RIFLE SEMIAUTOMÁTICO DE UN CAÑÓN MARCA BROWNING, MODELO BAR MK4, VERSIÓN CULATA Y GUARDAMANO SINTÉTICOS, CALIBRE 0.308\" WIN., DOS CARGADORES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M. CD. MX.\".",
-      "priceN": 42797.91,
-      "qty": 5,
+      "priceN": 43107.41,
+      "qty": 2,
       "fichaId": 148
     },
     {
-      "idx": 46,
+      "idx": 45,
       "name": "RIFLE.A.BOM.CAL308.WINCHESTER.SXR2.P.SIN",
       "desc": "RIFLE DE ACCIÓN DE BOMBA DE UN CAÑON MARCA WINCHESTER, MODELO SXR2 PUMP, VERSIÓN CULATA Y GUARDAMANO SINTÉTICOS, CALIBRE 0.308\" WIN., 2 CARGADORES, ACCESORIOS, MANUAL DE USO Y EYENDA D.C.A.M. CD. MX.",
-      "priceN": 33097.05,
+      "priceN": 33336.4,
       "qty": 8,
       "fichaId": 149
     },
     {
-      "idx": 47,
+      "idx": 46,
       "name": "MODELO RM22-6000 ACABADO CAMUFLAJE SQUAD",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SQUAD RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 10687.93,
-      "qty": 5,
+      "qty": 4,
       "fichaId": 52
     },
     {
-      "idx": 48,
+      "idx": 47,
       "name": "MODELO RM22-6000 ACABADO CAMUFLAJE",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SAFARI RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 10687.93,
-      "qty": 3,
+      "qty": 1,
       "fichaId": 53
     },
     {
-      "idx": 49,
+      "idx": 48,
       "name": "MODELO RM22-3000 NOGAL",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-3000 NOGAL RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 10139.41,
@@ -396,7 +388,7 @@
       "fichaId": 268
     },
     {
-      "idx": 50,
+      "idx": 49,
       "name": "MODELO RM22-3000 SAFARI",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-3000 SAFARI RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 11863.1,
@@ -404,7 +396,7 @@
       "fichaId": 54
     },
     {
-      "idx": 51,
+      "idx": 50,
       "name": "MODELO RM22-3000 SQUAD",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-3000 SQUAD RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 11863.1,
@@ -412,7 +404,7 @@
       "fichaId": 264
     },
     {
-      "idx": 52,
+      "idx": 51,
       "name": "RM22-3000 COMMANDER",
       "desc": "RIFLE SEMIAUTOMATICO CALIBRE .22” , MARCA MENDOZA, MODELO RM22-3000 COMMANDER RIEL PICATINNY, SUS RESPECTIVOS ACCESORIOS Y LA LEYENDA “ D.C.A.M., Cd.Mx.”",
       "priceN": 11863.1,
@@ -420,1131 +412,1043 @@
       "fichaId": 54
     },
     {
-      "idx": 53,
-      "name": "ESCOPETA BROWNING MAXUS CAMO2 28\"",
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BROWNING, MODELO MAXUS, VERSION CAMO, (GENERACIÓN 2), CULATA Y GUARDAMANO CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 44509.83,
-      "qty": 1,
-      "fichaId": 270
-    },
-    {
-      "idx": 54,
+      "idx": 52,
       "name": "ESCOP.SEMI.BROWNING.MAXUS.B.G.CAL12.LC71",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BROWNING, MODELO MAXUS, VERSION BLACK GOLD, (GENERACIÓN 2), CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM.(28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 45365.78,
-      "qty": 5,
+      "priceN": 45693.86,
+      "qty": 3,
       "fichaId": 269
     },
     {
-      "idx": 55,
+      "idx": 53,
       "name": "ESCOPETA CAL.12 BROWNING MAXUS MAD REF28",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BROWNING, MODELO MAXUS, VERSION HUNTER, (GENERACIÓN 2), CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\".",
-      "priceN": 43796.53,
+      "priceN": 44113.25,
       "qty": 2,
       "fichaId": 273
     },
     {
-      "idx": 56,
+      "idx": 54,
       "name": "ESC.MOD.MAX.VER.SIN.SC.CAL.12.71CM",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA BROWNING, MODELO MAXUS, VERSION SINTETICA SC, (GENERACIÓN 2), CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 51642.81,
-      "qty": 4,
+      "priceN": 52016.28,
+      "qty": 1,
       "fichaId": 274
     },
     {
-      "idx": 57,
-      "name": "ESCOPETA 12 WINCHESTER SX4 FIELD",
-      "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA WINCHESTER, MODELO SX4, VERSION FIELD, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 32383.75,
-      "qty": 2,
-      "fichaId": 222
-    },
-    {
-      "idx": 58,
+      "idx": 55,
       "name": "ESCOPETA 12 WINCHESTER SX4 SINTETICA",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA WINCHESTER, MODELO SX4, VERSION SINTETICA, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 31099.81,
-      "qty": 5,
+      "priceN": 31324.72,
+      "qty": 4,
       "fichaId": 94
     },
     {
-      "idx": 59,
+      "idx": 56,
       "name": "ESCOPETA 12 WINCHESTER SX4 SILVER",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA WINCHESTER, MODELO SX4 SILVER PERFORMANCE, VERSION CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 32241.09,
-      "qty": 4,
+      "priceN": 32474.25,
+      "qty": 3,
       "fichaId": 271
     },
     {
-      "idx": 60,
+      "idx": 57,
       "name": "RIFLE.A.BOM.CAL308.WINCHESTER.SXR2.P.SIN",
       "desc": "RIFLE DE ACCION DE BOMBA DE UN CAÑÓN, MARCA WINCHESTER, MODELO SXR2 PUMP, VERSION CULATA Y GUARDAMANO SINTETICOS, CALIBRE 0.308\" WIN., 2 CARGADORES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA \"D.C.A.M., Cd. Mx.\"",
-      "priceN": 33097.05,
+      "priceN": 33336.4,
       "qty": 5,
       "fichaId": 149
     },
     {
-      "idx": 61,
+      "idx": 58,
       "name": "RIFLE BENELLI CAL. 223REM MR1 CAÑ. 16\"",
       "desc": "RIFLE SEMIAUTOMÁTICO MARCA BENELLI CAL. .223 REM, MODELO MR1, CAÑON DE 16” , CULATA FIJA, RIEL PICATINNY. INCLUYE: UN CARGADOR DE SERVICIO Y UNO ADICIONAL CON CAPACIDAD DE 5 CARTUCHOS, KIT DE LIMPIEZA, ACCESORIOS Y MANUALES DE USO. CÓDIGO A0488100. Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 37948.86,
-      "qty": 5,
+      "priceN": 38360.89,
+      "qty": 4,
       "fichaId": 231
     },
     {
-      "idx": 62,
+      "idx": 59,
       "name": "RIF.CAÑ.COR.CAL.223.W YLDE,.FOL.MOBETTA",
       "desc": "RIFLE DE CAÑON CORTO, CALIBRE .223 WYLDE, MARCA FOLDAR MOBETTA 2024, MODELO CCR, AUTOMATICO, CON 2 CARGADORES DE SERVICIO, 1 (UNO) DE 15 MUNICIONES Y 1 (UNO) DE 30 MUNICIONES, ACCESORIOS: INCLUYE UNA MOCHILA, LEYENDA GRABADA DE \"D.C.A.M.\", Cd. MX.",
-      "priceN": 190878.68,
+      "priceN": 192259.06,
       "qty": 2,
       "fichaId": 252
     },
     {
-      "idx": 63,
+      "idx": 60,
       "name": "RIF.CAÑ.COR.CAL.223WYLDEMOD.FOL.TENEP",
       "desc": "RIFLE DE CAÑON CORTO, CALIBRE .223 WYLDE, MARCA FOLDAR TNEP 2025, MODELO CCR, AUTOMATICO, CON 2 CARGADORES DE SERVICIO, 1 (UNO) DE 15 MUNICIONES Y 1 (UNO) DE 30 MUNICIONES, ACCESORIOS: INCLUYE UNA MOCHILA, LEYENDA GRABADA DE \"D.C.A.M.\", Cd. MX.",
-      "priceN": 190878.68,
+      "priceN": 192259.06,
       "qty": 3,
       "fichaId": 252
     },
     {
-      "idx": 64,
+      "idx": 61,
       "name": "RIF.CAÑ.COR.CAL.223 WYLDE.FOL.MOFLDR1F",
       "desc": "RIFLE DE CAÑON CORTO, CALIBRE .223 WYLDE, MARCA FOLDAR MOBETTA 2024, MODELO FLDR15F, AUTOMATICO, CON 2 CARGADORES DE SERVICIO, 1 (UNO) DE 15 MUNICIONES Y 1 (UNO) DE 30 MUNICIONES, ACCESORIOS: INCLUYE UNA MOCHILA, LEYENDA GRABADA DE \"D.C.A.M.\", Cd. MX.",
-      "priceN": 190878.68,
+      "priceN": 192259.06,
       "qty": 2,
       "fichaId": 255
     },
     {
-      "idx": 65,
+      "idx": 62,
       "name": "FUSIL CAL. 5.56x45 mm CESKA CZ BREN2 C8\"",
       "desc": "FUSIL AUTOMATICO CALIBRE 5.56X45 MM. NATO MARCA CZ, MODELO CZ BREN 2 CON LONGITUD DEL CAÑON DE 8” ,CON 5 CARGADORES CON CAPACIDAD DE 30 CARTUCHOS, CULATA PEGABLE, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO “ S.D.N. MÉXICO, CD.MX.” .",
-      "priceN": 57491.86,
+      "priceN": 57907.62,
       "qty": 2,
       "fichaId": 221
     },
     {
-      "idx": 66,
+      "idx": 63,
       "name": "FUSIL 5.56x45 mm CESKA CZ BREN2 C11\"",
       "desc": "FUSIL AUTOMATICO CALIBRE 5.56X45 MM. NATO, MARCA CESKA ZBROJOVKA, MODELO CZ BREN 2 CON LONGITUD DEL CAÑON DE 11” , CON 5 CARGADORES CON CAPACIDAD DE 30 CARTUCHOS, CULATA PEGABLE, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO “ S.D.N. MÉXICO, CD.MX.” .",
-      "priceN": 57491.86,
+      "priceN": 57907.62,
       "qty": 10,
       "fichaId": 221
     },
     {
-      "idx": 67,
+      "idx": 64,
       "name": "ESCOP.SEMI.CAL.12GA.BENELLI.M4,CAÑÓN14\"",
       "desc": "ESCOPETA SEMIAUTOMÁTICA, CAL. 12GA MARCA BENELLI, MODELO M4, CAÑÓN DE 14\", INCLUYE: KIT DE LIMPIEZA, ACCESORIOS, MANUAL DE USO Y GARANTÍA, Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 38010.67,
+      "priceN": 38423.37,
       "qty": 5,
       "fichaId": 162
     },
     {
-      "idx": 68,
+      "idx": 65,
       "name": "ESC.SB.2C.CAL.12.BROWNING.825.SPR.MAD.71",
       "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 87878.38,
+      "priceN": 88513.89,
       "qty": 2,
       "fichaId": 159
     },
     {
-      "idx": 69,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.SPR.MAD.76",
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 76 CM. (30 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 87878.38,
+      "idx": 66,
+      "name": "ESC.SBP.2C.CAL12.BROWNING.825.SPR.MAD.81",
+      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 81 CM. (32 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
+      "priceN": 88513.89,
       "qty": 3,
       "fichaId": 159
     },
     {
-      "idx": 70,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.SPR.MAD.81",
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 81 CM. (32 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 87878.38,
-      "qty": 4,
-      "fichaId": 159
-    },
-    {
-      "idx": 71,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.71",
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (PRO SPORT), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 131977.34,
-      "qty": 1,
-      "fichaId": 282
-    },
-    {
-      "idx": 72,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.825.PRS.MAD.76",
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO 825 (PRO SPORT), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 76 CM. (30 PULG.), BOQUILLAS INTERCAMBIABLES Y ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 131977.34,
-      "qty": 2,
-      "fichaId": 282
-    },
-    {
-      "idx": 73,
-      "name": "RIF.SEMI.,CAL.0.22\" L.R.,1CÑN,WINCHESTER",
-      "desc": "RIFLE SEMIAUTOMATICO, CALIBRE 0.22\" L.R., DE UN CAÑON, MARCA WINCHESTER, MODELO WILDCAT, VERSION SINTETICO, 2 CARGADORES DE 10 CARTUCHOS DE CAPACIDAD, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 15818.11,
-      "qty": 4,
-      "fichaId": 283
-    },
-    {
-      "idx": 74,
+      "idx": 67,
       "name": "RIFLE CAL.0.22\" L.R CESKA CZ 457 AMERICA",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 AMERICAN CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 14808.08,
+      "priceN": 14915.16,
       "qty": 11,
       "fichaId": 57
     },
     {
-      "idx": 75,
+      "idx": 68,
       "name": "RIF.MAR.CES.ZB.TIP.CERR.CZ457AMERICAN",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 AMERICAN LH (PARA ZURDOS) CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 14808.08,
+      "priceN": 14915.16,
       "qty": 8,
       "fichaId": 57
     },
     {
-      "idx": 76,
+      "idx": 69,
       "name": "RIFLE CESKA Z.,CZ 457 PREMIUM, C. 22 LR",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 PREMIUM CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 22968.21,
-      "qty": 7,
+      "priceN": 23134.31,
+      "qty": 6,
       "fichaId": 236
     },
     {
-      "idx": 77,
+      "idx": 70,
       "name": "RIF.CESKA.CZ457PREMIUMLH(PARA ZURDOS)",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 PREMIUM LH (PARA ZURDOS) CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 22968.21,
+      "priceN": 23134.31,
       "qty": 8,
       "fichaId": 236
     },
     {
-      "idx": 78,
+      "idx": 71,
       "name": "RIFLE 0.22\" L.R. CESKA CZ 457 VARMINTMTR",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 VARMINT MTR CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 22140.79,
+      "priceN": 22300.9,
       "qty": 6,
       "fichaId": 227
     },
     {
-      "idx": 79,
+      "idx": 72,
       "name": "RIF.CESKA.CZ457VARMINT LH CAL. 22 LR",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 VARMINT LH CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 17575.68,
+      "priceN": 17702.78,
       "qty": 5,
       "fichaId": 237
     },
     {
-      "idx": 80,
-      "name": "RIFLE CESKA457 VARMINT SYNTET CAL. 22 LR",
-      "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 VARMINT SYNTHET IC CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 15435.78,
-      "qty": 1,
-      "fichaId": 238
-    },
-    {
-      "idx": 81,
+      "idx": 73,
       "name": "RIFLE .22 CESKA ZBRO M CZ 457 THUMBHOLE",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 THUMBHOLE CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANT ÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 21513.08,
-      "qty": 6,
+      "priceN": 21668.66,
+      "qty": 5,
       "fichaId": 241
     },
     {
-      "idx": 82,
+      "idx": 74,
       "name": "RIFLE CESKA Z. CZ 457 AT-ONE CAL. 22 LR",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 457 AT-ONE CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO D.C.A.M., Cd. Mx.",
-      "priceN": 25650.21,
-      "qty": 6,
+      "priceN": 25835.71,
+      "qty": 4,
       "fichaId": 242
     },
     {
-      "idx": 83,
+      "idx": 75,
       "name": "RIFLE CESKA Z. CZ 457 STAINLESS CAL. 22",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERRROJO, MODELO CZ 457 STAINLESS CALIBRE 22 LR, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 16377.33,
-      "qty": 5,
+      "priceN": 16495.77,
+      "qty": 4,
       "fichaId": 229
     },
     {
-      "idx": 84,
+      "idx": 76,
       "name": "ESCOPETA CAL.12 FRANCHI AFFINITY3CA/OP/",
       "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA FRANCHI, MODELO AFFINITY 3. CON RECUBRIMIENTO CAMO OPTIFADE MARSH, CAÑÓN DE 28” . INCLUYE MANUAL DE USUARIO, CHOKES Y ACCESORIOS. CÓDIGO A0526900, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 21632.09,
+      "priceN": 21866.96,
       "qty": 1,
       "fichaId": 197
     },
     {
-      "idx": 85,
+      "idx": 77,
       "name": "ESCOPETA CAL.12 FRANCHI AFFINITY3.5BLA/S",
       "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA FRANCHI, MODELO AFFINITY 3.5. LÍNEA BLACK SYNT, CAÑÓN DE 28” . INCLUYE MANUAL DE USUARIO, CHOKES Y ACCESORIOS. CÓDIGO A0546700, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 20983.12,
-      "qty": 5,
+      "priceN": 21210.95,
+      "qty": 3,
       "fichaId": 197
     },
     {
-      "idx": 86,
+      "idx": 78,
       "name": "ESCOPETA CAL.12 FRANCHI FEELING LIN/STE",
       "desc": "ESCOPETA SOBREPUESTA CAL. 12GA MARCA FRANCHI, MODELO FEELING. LÍNEA STEEL, CAÑÓN DE 28” . INCLUYE MANUAL DE USUARIO, CHOKES Y ACCESORIOS. CÓDIGO A0435500, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 32200.91,
+      "priceN": 32550.53,
       "qty": 5,
       "fichaId": 198
     },
     {
-      "idx": 87,
+      "idx": 79,
       "name": "ESCOPETA CAL.12 FRANCHI FEELING LIN/ALL",
       "desc": "ESCOPETA SOBREPUESTA CAL. 12GA MARCA FRANCHI, MODELO FEELING. LÍNEA ALLOY, CAÑÓN DE 28” . INCLUYE MANUAL DE USUARIO, CHOKES Y ACCESORIOS. CÓDIGO A0434500, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 35507.52,
-      "qty": 6,
+      "priceN": 35893.05,
+      "qty": 5,
       "fichaId": 198
     },
     {
-      "idx": 88,
+      "idx": 80,
       "name": "RIFLE CERROJO CAL.223 WIN FRANCHI HORIZ",
       "desc": "RIFLE DE CERROJO CAL. 223 REM MARCA FRANCHI MODELO HORIZON, TIPO WHITE, CAÑÓN 22” . INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL MANUAL, DE USUARIO Y ACCESORIOS. CÓDIGO A0512700, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 19530.68,
+      "priceN": 19742.74,
       "qty": 1,
       "fichaId": 200
     },
     {
-      "idx": 89,
+      "idx": 81,
       "name": "RIFLE .300 WIN MAG. FRANCHI HORIZON WHIT",
       "desc": "RIFLE DE CERROJO CAL. 300 WIN MAG MARCA FRANCHI MODELO HORIZON, TIPO ELITE CON RECUBRIMIENTO CAMO STRATA, CAÑÓN 24” . INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL, MANUAL DE USUARIO Y ACCESORIOS. CÓDIGO A0553100, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 20705.0,
+      "priceN": 20929.8,
       "qty": 6,
       "fichaId": 201
     },
     {
-      "idx": 90,
-      "name": "RIFLE 243 WIN FRANCHI HORIZON ELITE GRAY",
-      "desc": "RIFLE DE CERROJO CAL. 243 WIN MARCA FRANCHI MODELO HORIZON, TIPO ELITE GRAY, CAÑÓN 22” . INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL, MANUAL DE USUARIO Y ACCESORIOS. CÓDIGO A0556100, GRABADO: \"D.C.A.M. Cd. M.x.\",",
-      "priceN": 20334.16,
-      "qty": 1,
-      "fichaId": 60
-    },
-    {
-      "idx": 91,
+      "idx": 82,
       "name": "FUSIL CAL. 5.56MM IWI US Z-15 CAÑ. 11.5\"",
       "desc": "FUSIL DE ASALTO, MARCA IWI US INC, MODELO Z-15 CON CAÑÓN DE 11.5\", CAL. 5.56X45 MM, SEMIAUTOMÁTICO, INCLUYE: RIEL PICATINNY SUPERIOR, MIRAS AUXILIARES, 5 (CINCO) CARGADORES CON CAPACIDAD DE 30 CARTUCHOS C/U, EMPUÑADURAS DE ASALTO, KIT DE LIMPIEZA, PORTAFUSIL Y MANUAL DE OPERACIÓN EN ESPAÑOL. CÓDIGO Z15556MX115 Y LEYENDA D.C.A.M. CD. MX.",
-      "priceN": 32811.73,
-      "qty": 5,
+      "priceN": 33049.02,
+      "qty": 4,
       "fichaId": 150
     },
     {
-      "idx": 92,
+      "idx": 83,
       "name": "FUSIL.IWI.GALIL.ACE.21N.S.A.8.5.CAL.5.56",
       "desc": "FUSIL DE ASALTO, MARCA IWI, MODELO GALIL ACE 2IN S.A., CAÑÓN DE 8.5” , CAL. 5.56X45 MM, SEMIAUTOMÁTICO, INCLUYE 5 (CINCO) CARGADORES TIPO OTAN CON CAPACIDAD DE 30 CARTUCHOS C/U., EMPUÑADURA DE ASALTO, 3 TAPAS DE RIEL, KIT DE LIMPIEZA, PORTAFUSIL Y MANUAL DE OPERACIÓN EN ESPAÑOL. CÓDIGO: 117700000NSA1 Y LA LEYENDA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 41941.95,
+      "priceN": 42245.26,
       "qty": 2,
       "fichaId": 112
     },
     {
-      "idx": 93,
+      "idx": 84,
       "name": "FUSIL 7.62X39 mm IWI M GALIL ACE 31 C8.5",
       "desc": "FUSIL DE ASALTO, MARCA IWI, MODELO GALIL ACE 31 CON CAÑÓN DE 8.5” , CAL. 7.62X39 MM, SEMIAUTOMÁTICO-AUTOMÁTICO, INCLUYE: 5 (CINCO) CARGADORES CON CAPACIDAD DE 30 (TREINTA) CARTUCHOS C/U., EMPUÑADURA DE ASALTO, KIT DE LIMPIEZA Y MANTENIMIENTO PARA EL USUARIO, PORTA FUSIL Y MANUAL DE OPERACIÓN EN ESPAÑOL. CÓDIGO 317700000AUTO Y LA LEYENDA “ D.C.A.M., CD. MX.”",
-      "priceN": 45708.17,
+      "priceN": 46038.72,
       "qty": 4,
       "fichaId": 75
     },
     {
-      "idx": 94,
+      "idx": 85,
       "name": "FUSIL CAL 5.56 X 45mm SD-15TAC SYSTEM D",
       "desc": "FUSIL DE ASALTO SD-15/TACTICAL, MARCA SYSTEM DEFENCE, CAL. 5.56 X 45 MM OTAN, CAÑÓN 11\", UN CARGADOR DE SERVICIO Y UNO ADICIONAL CON CAPACIDAD DE 30 CARTUCHOS, CULATA: RETRÁCTIL AJUSTABLE DE 6 POSICIONES, GUARDAMANOS: M-LOK, TYBE, MALETÍN RÍGIDO, MANUAL DE USO, CORREA Y KIT DE LIMPIEZA. Y LA LEYENDA \"S.D.N. MÉXICO CD. MX\".",
-      "priceN": 29209.63,
+      "priceN": 29420.87,
       "qty": 1,
       "fichaId": 191
     },
     {
-      "idx": 95,
+      "idx": 86,
       "name": "ESCOPETA CAL. 12 DERYA MR-300 C. 28\"",
       "desc": "ESCOPETA SOBREPUESTA MARCA DERYA, MODELO MR-300, CALIBRE 12, CAÑÓN DE 28\" , RECÁMARA 3\" , CAPACIDAD 1+1, 5 CHOKES Y LLAVE, MANUAL DE USO Y GARANT ÍA EN IDIOMA INGLÉS Y GRABADA LA LEYENDA \" S.D.N. MÉXICO CD. MX.\"",
-      "priceN": 28760.2,
+      "priceN": 28968.18,
       "qty": 1,
       "fichaId": 122
     },
     {
-      "idx": 96,
+      "idx": 87,
       "name": "ESCOPETA CAL. 410 DERYA AG410 C. 26\"",
       "desc": "ESCOPETA ACCIÓN DE BOMBA MARCA DERYA, MODELO AG410, CALIBRE 0.410\", CAÑÓN DE 26 \", RECÁMARA 3\", CAPACIDAD 5+1, 3 CHOKES Y LLAVE, MANUAL DE USO Y GARANTÍA EN IDIOMA INGLÉS.",
-      "priceN": 15658.33,
-      "qty": 6,
+      "priceN": 15771.57,
+      "qty": 5,
       "fichaId": 103
     },
     {
-      "idx": 97,
+      "idx": 88,
       "name": "RIFLE CESKA CZ 600 LUX CAL.308 WIN.",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 LUX CALIBRE 308 WIN, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 28874.32,
-      "qty": 5,
+      "priceN": 29083.13,
+      "qty": 3,
       "fichaId": 204
     },
     {
-      "idx": 98,
+      "idx": 89,
       "name": "RIFLE CESKA CZ 600 LUX CAL.223REM.",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 LUX CALIBRE 223 REM, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 29616.15,
+      "priceN": 29830.33,
       "qty": 7,
       "fichaId": 205
     },
     {
-      "idx": 99,
-      "name": "RIFLE CESKA CZ 600 ERGO CAL.308WIN.",
-      "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 ERGO CALIBRE 308 WIN, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 29730.28,
-      "qty": 1,
-      "fichaId": 207
-    },
-    {
-      "idx": 100,
+      "idx": 90,
       "name": "RIFLE CESKA CZ 600 ERGO CAL.223 REM.",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 ERGO CALIBRE 223 REM, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 29730.28,
-      "qty": 2,
+      "priceN": 29945.28,
+      "qty": 1,
       "fichaId": 208
     },
     {
-      "idx": 101,
+      "idx": 91,
       "name": "RIFLE CESKA CZ 600 AMERICAN CSL. 223 REM",
       "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 AMERICAN CALIBRE 223 REM, CON 1 CARGADOR DE 5 CARTUCHOS, 1 JUEGO DE ANILLOS, ESTUCHE, MANUAL, GARANTÍA Y EL GRABADO S.D.N. MÉXICO CD. MX.",
-      "priceN": 25450.49,
+      "priceN": 25634.54,
       "qty": 3,
       "fichaId": 209
     },
     {
-      "idx": 102,
+      "idx": 92,
       "name": "RIFLE CAL22 TIPPMANN M4-22 REDLINE",
       "desc": "RIFLE CAL. 22 MARCA TIPPMANN ARMS, MODELO M4-22, VERSIÓN REDLINE INCLUYE: UN ESTUCHE DE PLÁSTICO RÍGIDO, UN CARGADOR DE 25 TIROS, UNA MIRA TIPO REFLEX, MANUAL DE USO EN ESPAÑOL, CANDADO DE SEGURIDAD, MIRAS ABATIBLES. Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD.MX.\"",
-      "priceN": 29958.54,
+      "priceN": 30175.19,
       "qty": 5,
       "fichaId": 81
     },
     {
-      "idx": 103,
+      "idx": 93,
       "name": "ESCP.2C.OPTIMUM.ARMS.OPTN212.CAL12,28\"NT",
       "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES, MARCA OPTIMUM ARMS, MODELO OPT N 212, CALIBRE 12 GA, CAÑÓN DE 28\", CON LA LEYENDA GRABADA \"D.C.A.M. Cd. Mx.\", JUEGO DE BOQUILLAS INTERCAMBIABLES, ACABADO NOGAL TURCO, CINTA VENTILADA, ACCESORIOS, MANUAL DE USO EN ESPAÑOL Y GARANTÍA.",
-      "priceN": 24605.95,
+      "priceN": 24783.89,
       "qty": 1,
       "fichaId": 284
     },
     {
-      "idx": 104,
+      "idx": 94,
       "name": "ESCOP.AP.OPTIMUM.ARMS.LRT12AL.CAL12,18.5",
       "desc": "ESCOPETA DE ACCIÓN DE PALANCA, MARCA OPTIMUM ARMS, MODELO LRT 12 AL, CALIBRE 12 GA, CAÑÓN DE 18.5\", CON LA LEYENDA GRABADA \"D.C.A.M. Cd. Mx.\", JUEGO DE BOQUILLAS INTERCAMBIABLES, ACABADO NEGRO Y NOGAL TURCO, ACCESORIOS, MANUAL DE USO EN ESPAÑOL Y GARANTÍA.",
-      "priceN": 20132.14,
+      "priceN": 20277.73,
       "qty": 4,
       "fichaId": 165
     },
     {
-      "idx": 105,
+      "idx": 95,
       "name": "ESCP.OPTIMUMARMS.OPT200PRO.CAL12,20\"N",
       "desc": "ESCOPETA SEMIAUTOMÁTICA PLEGABLE, MARCA OPTIMUM ARMS, MODELO OPT 200 PRO, CALIBRE 12 GA, CAÑÓN DE 20\", CON LA LEYENDA GRABADA \"D.C.A.M. Cd. Mx.\", JUEGO DE BOQUILLAS INTERCAMBIABLES, ACABADO NEGRO, ACCESORIOS, MANUAL DE USO EN ESPAÑOL Y GARANTÍA.",
-      "priceN": 22369.04,
+      "priceN": 22530.81,
       "qty": 5,
       "fichaId": 166
     },
     {
-      "idx": 106,
+      "idx": 96,
       "name": "ESCP.OPTIMUMARMS.OPTVMG2.CAL.12,18.5\"ND",
       "desc": "ESCOPETA SEMIAUTOMÁTICA, MARCA OPTIMUM ARMS, MODELO OPT VM G2, CALIBRE 12 GA, CAÑÓN DE 18.5\", CON LA LEYENDA GRABADA \"D.C.A.M. Cd. Mx.\", CULATA RETRÁCTIL, ACABADO NEGRO CON DESIERTO, CON 2 CARGADORES DE 5 CARTUCHOS DE CAPACIDAD CADA UNO, ACCESORIOS, MANUAL DE USO EN ESPAÑOL Y GARANTÍA.",
-      "priceN": 25564.62,
+      "priceN": 25749.49,
       "qty": 1,
       "fichaId": 167
     },
     {
-      "idx": 107,
+      "idx": 97,
       "name": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.C.",
       "desc": "ESCOPETA CALIBRE 12, SEMIAUTOMÁTICA DE UN CAÑÓN MARCA ARMSAN (ARMSAN SILAH A.S.) MODELO PHENOMA, CAÑÓN DE 71 CM, ACABADO CAMO, CINTA VENTILADA, CON ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 19109.55,
+      "priceN": 19247.75,
       "qty": 3,
       "fichaId": 211
     },
     {
-      "idx": 108,
-      "name": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.S.N.",
-      "desc": "ESCOPETA CALIBRE 12, SEMIAUTOMÁTICA DE UN CAÑÓN MARCA ARMSAN (ARMSAN SILAH A.S.) MODELO PHENOMA, CAÑÓN DE 71 CM, ACABADO SINTÉTICO NEGRO, CINTA VENTILADA, CON ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 15594.42,
-      "qty": 2,
-      "fichaId": 211
-    },
-    {
-      "idx": 109,
+      "idx": 98,
       "name": "ESCOPETA CAL. 12 ARMSAN P612 A.C.",
       "desc": "ESCOPETA CALIBRE 12, DE BOMBA DE UN CAÑÓN, MARCA ARMSAN (ARMSAN SILAH A.S.), MODELO P612, CAÑÓN 71 CM, ACABADO SINTÉTICO NEGRO, CINTA VENTILADA, CON ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 10992.79,
+      "priceN": 11072.28,
       "qty": 7,
       "fichaId": 91
     },
     {
-      "idx": 110,
+      "idx": 99,
       "name": "ESCOPETA CAL. 12 ARMSAN P612 A.C.",
       "desc": "ESCOPETA CALIBRE 12, DE BOMBA DE UN CAÑÓN, MARCA ARMSAN (ARMSAN SILAH A.S.), MODELO. P612, CAÑÓN DE 71 CM, ACABADO CAMO, CINTA VENTILADA, CON ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 12462.75,
+      "priceN": 12552.88,
       "qty": 5,
       "fichaId": 92
     },
     {
-      "idx": 111,
+      "idx": 100,
       "name": "ESCOPETA CAL. 16 ARMSAN P616 A.C.",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA ARMSAN (ARMSAN SILAH A.S.), MOD. A616 (A SIX SIXTEEN), CALIBRE 16, CAÑÓN DE 71 CM, ACABADO MADERA, CINTA VENTILADA CON ACCESORIOS Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 16840.69,
+      "priceN": 16962.48,
       "qty": 1,
       "fichaId": 214
     },
     {
-      "idx": 112,
+      "idx": 101,
       "name": "ESCOPETA SEMI CAL. 12 HUGLU RENOVA VBN",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA HUGLU, MODELO RENOVA, VERSIÓN CULATA Y GUARDAMANO DE MADERA CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 18694.13,
+      "priceN": 18829.32,
       "qty": 3,
       "fichaId": 178
     },
     {
-      "idx": 113,
+      "idx": 102,
       "name": "ESCOPETA SEMI CAL. 12 HUGLU RENOVA VBN",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA HUGLU, MODELO RENOVA, VERSIÓN BASCULA NEGRA, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 18278.7,
+      "priceN": 18410.89,
       "qty": 5,
       "fichaId": 178
     },
     {
-      "idx": 114,
+      "idx": 103,
       "name": "ESCOPETA SEMIAUT. CAL12 HUGLU RENOV CAMO",
       "desc": "ESCOPETA SEMIAUTOMÁTICA DE UN CAÑÓN, MARCA HUGLU, MODELO RENOVA, VERSIÓN CAMO, CULATA Y GUARDAMANO CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 20291.92,
+      "priceN": 20438.66,
       "qty": 5,
       "fichaId": 226
     },
     {
-      "idx": 115,
+      "idx": 104,
       "name": "ESCOPETA BOMBA 12 HUGLU ATROX C. 28\"",
       "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN SINTETICA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 13101.87,
-      "qty": 4,
+      "priceN": 13196.62,
+      "qty": 3,
       "fichaId": 99
     },
     {
-      "idx": 116,
+      "idx": 105,
       "name": "ESCOPETA BOMBA 12 HUGLU ATROX C. 28\"",
       "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN CAMO, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 15178.99,
+      "priceN": 15288.76,
       "qty": 5,
       "fichaId": 99
     },
     {
-      "idx": 117,
+      "idx": 106,
       "name": "ESCOPETA BOMBA 12 HUGLU ATROX MAD 28\"",
       "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN CULATA Y GUARDAMANO DE MADERA, CALIBRE 12, LONGITUD DE CAÑÓN 71 CM. (28\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 15178.99,
+      "priceN": 15288.76,
       "qty": 2,
       "fichaId": 99
     },
     {
-      "idx": 118,
+      "idx": 107,
       "name": "ESCOPETA BOMBA 12 HUGLU ATROX SB 26\"",
       "desc": "ESCOPETA DE ACCIÓN DE BOMBA DE UN CAÑÓN, MARCA HUGLU, MODELO ATROX, VERSIÓN SPORT BLACK, CULATA Y GUARDAMANO SINTETICOS, CALIBRE 12, LONGITUD DE CAÑÓN 66 CM. (26\"), BOQUILLAS INTERCAMBIABLES, ACCESORIOS, MANUAL DE USO Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
-      "priceN": 14380.1,
-      "qty": 5,
+      "priceN": 14484.09,
+      "qty": 3,
       "fichaId": 99
     },
     {
-      "idx": 119,
+      "idx": 108,
       "name": "PISTOLA CAL .380 TAURUS PT58 PLUS PAVON",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA TAURUS MODELO PT 58 HC PLUS, COLOR PAVON CON 3 CARGADORES CON CAPACIDAD DE 19 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTIA Y EL GRABADO \"S.D.N MEXICO CD. MX.\"",
-      "priceN": 11298.65,
-      "qty": 15,
+      "priceN": 11380.36,
+      "qty": 8,
       "fichaId": 2
     },
     {
-      "idx": 120,
+      "idx": 109,
       "name": "PISTOLA CAL .380\" RUGER LCP NEGRO",
       "desc": "PISTOLA CALIBRE 0.380\" AUTO MARCA RUGER MODELO LCP, ACERO ALEADO, ACABADO NEGRO, LONGITUD DEL CAÑON 2.75\", LONGITUD TOTAL 5.16\" CON UN CARGADOR CON CAPACIDAD DE 6+1, CON LA LEYENDA GRABADA \"S.D.N. MÉXICO CDMX\". INCLUYE ACCESORIOS.",
-      "priceN": 10428.99,
+      "priceN": 10504.41,
       "qty": 1,
       "fichaId": 5
     },
     {
-      "idx": 121,
+      "idx": 110,
       "name": "PISTOLA CAL 9 mm TAURUS TS9 PAVON",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 9 mm MARCA TAURUS MODELO TS9, COLOR PAVÓN CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, 3 PARTES TRASERAS DE LA EMPUÑADURA, LLAVE ALLEN, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTIA Y EL GRABADO \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 10100.31,
+      "priceN": 10173.35,
       "qty": 2,
       "fichaId": 23
     },
     {
-      "idx": 122,
+      "idx": 111,
       "name": "PISTOLA CAL 9 mm TAURUS GX4 CO PAVON",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 9 mm MARCA TAURUS MODELO GX4, COLOR PAVÓN CON 2 CARGADORES CON CAPACIDAD DE 11 CARTUCHOS, 1 PARTE TRASERA DE LA EMPUÑADURA, LLAVE ALLEN, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTIA Y EL GRABADO \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 9224.49,
+      "priceN": 9291.2,
       "qty": 6,
       "fichaId": 24
     },
     {
-      "idx": 123,
+      "idx": 112,
       "name": "PISTOLA CAL 9 mm TAURUS GX4XL CO PAVON",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 9 mm MARCA TAURUS MODELO GX4XL, COLOR PAVÓN CON 1 CARGADOR CON CAPACIDAD DE 13 CARTUCHOS Y 1 CARGADOR CON CAPACIDAD DE 11 CARTUCHOS, 1 PARTE TRASERA DE LA EMPUÑADURA, LLAVES ALLEN, PLACAS DE MONTAJE, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTIA Y EL GRABADO \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 10893.49,
+      "priceN": 10972.27,
       "qty": 15,
       "fichaId": 25
     },
     {
-      "idx": 124,
+      "idx": 113,
       "name": "PISTOLASEMI CAL9 mm SPRINGFIELD XD-M 4.5",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 9 X 19 mm MARCA SPRINGFIELD ARMORY MODELO XD-M ELITE 4.5\"; PERCUTOR LANZADO, INCLUYE CARGADOR DE SERVICIO Y 2 ADICIONALES CON CAPACIDAD DE 19+3, CARTUCHOS CADA UNO, MIRA FRONTAL DE FIBRA ÓPTICA Y TÁCTICAL RACK U-DOT™ TRASERO, KIT DE LIMPIEZA 3 BACK STRAP (UNO YA INSTALADO), ACCESORIOS PARA CAMBIO DE DISEÑO Y TAMAÑO DE EMPUÑADURA), ACCESORIOS, MANUAL DE USO EN ESPAÑOL, ESTUCHE PLASTICO CON ESPONJA INTERNA, GARANTÍA Y LEYENDA \"S.D.N. MÉXICO CD. MX.\", DOS CASCOS PERCUTIDOS PARA HUELLA BALÍSTICA. # DE MFG: XDME9459BHC",
-      "priceN": 11758.81,
-      "qty": 35,
+      "priceN": 11843.85,
+      "qty": 33,
       "fichaId": 36
     },
     {
-      "idx": 125,
+      "idx": 114,
       "name": "PIST.SEMI.,CAL.9X19MMGLOCK,17GEN4,L.CÑ17",
       "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 9X19MM, MARCA: GLOCK, MODELO 17 GEN4, LONGITUD DE CAÑÓN: 114 MM, CON TRES CARGADORES DE SERVICIO CON CAPACIDAD DE 17 CARTUCHOS, CON MIRAS DE ACERO, ACCESORIOS: ADITAMENTO PARA CARGA RÁPIDA, DOS AUMENTOS DE EMPUÑADURA, KIT DE LIMPIEZA: UN CEPILLO DE LIMPIEZA Y UNA VARILLA CON PORTAPARCHE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTIA EN IDIOMA ESPAÑOL, GRABADO: S.D.N. MEXICO CD. MX., BALLISTIC PROOF, CÓDIGO: 33317.",
-      "priceN": 12411.39,
+      "priceN": 12501.15,
       "qty": 36,
       "fichaId": 132
     },
     {
-      "idx": 126,
+      "idx": 115,
       "name": "PIST.SEMIA.CAL.9X19MMGLOCK,19GEN4,LC:102",
       "desc": "PISTOLA SEMIAUTOMÁTICA CALIBRE 9X19 MM, MARCA: GLOCK, MODELO: 19 GEN4, LONGITUD DE CAÑÓN: 102 MM, CON TRES CARGADORES DE SERVICIO CON CAPACIDAD DE 15 CARTUCHOS, CON MIRAS DE ACERO, ACCESORIOS: ADITAMENTO PARA CARGA RÁPIDA, DOS AUMENTOS DE EMPUÑADURAS, KIT DE LIMPIEZA: UN CEPILLO DE LIMPIEZA Y UNA VARILLA CON PORTAPARCHE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTÍA EN IDIOMA ESPAÑOL, GRABADO: S.D.N. MÉXICO CD. MX; BALLISTIC PROOF, CODÍGO: 33320",
-      "priceN": 12411.39,
-      "qty": 27,
+      "priceN": 12501.15,
+      "qty": 26,
       "fichaId": 40
     },
     {
-      "idx": 127,
+      "idx": 116,
       "name": "PISTOLA CAL. 22 GLOCK, MOD. 44, L.C. 102",
       "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: .22 L.R., MARCA: GLOCK, MODELO 44, LONGITUD DE CAÑÓN: 102 MM, CON TRES CARGADORES DE SERVICIO CON CAPACIDAD DE 10 CARTUCHOS, CON MIRAS DE ACERO, ACCESORIOS: DOS AUMENTOS DE EMPUÑADURA, KIT DE LIMPIEZA: UN CEPILLO DE LIMPIEZA Y UNA VARILLA CON PORTAPARCHE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTIA EN IDIOMA ESPAÑOL, GRABADO: D.C.A.M., Cd. Mx., BALLISTIC PROOF, CÓDIGO: 50481.",
-      "priceN": 8844.9,
-      "qty": 16,
+      "priceN": 8908.87,
+      "qty": 13,
       "fichaId": 133
     },
     {
-      "idx": 128,
+      "idx": 117,
       "name": "PISTOLA CAL. 9MM GLOCK, MOD. 19X, 102MM",
       "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 9X19MM, MARCA: GLOCK, MODELO 19X, COLOR COYOTE, LONGITUD DE CAÑÓN: 102 MM, CON UN CARGADOR DE SERVICIO CON CAPACIDAD DE 17 CARTUCHOS Y DOS CARGADORES DE SERVICIO DE 19 CARTUCHOS, CON MIRAS DE ACERO NOCTURNAS (TRITIO), ACCESORIOS: ADITAMENTO PARA CARGA RÁPIDA, DOS AUMENTOS DE EMPUÑADURA, KIT DE LIMPIEZA: UN CEPILLO DE LIMPEZA Y UNA VARILLA CON PORTAPARCHE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTÍA EN IDIOMA ESPAÑOL, GRABADO: D.C.A.M., Cd. Mx., BALLISTIC PROOF, CÓDIGO. 47206.",
-      "priceN": 15264.59,
-      "qty": 28,
+      "priceN": 15374.98,
+      "qty": 27,
       "fichaId": 124
     },
     {
-      "idx": 129,
+      "idx": 118,
       "name": "PISTOLA CAL. 22LR BERETTA 92 FS 22LR NEG",
       "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE .22LR, MARCA BERETTA MODELO 92 FS 22LR, COLOR NEGRO. INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL CON CAPACIDAD DE 10 CARTUCHOS, MANUAL DE INSTRUCCIONES CONVERSIÓN KIT, GARANTÍA DEL USUARIO Y ACCESORIOS, Y LEYENDA S.D.N. México Cd. Mx.",
-      "priceN": 20334.16,
-      "qty": 16,
+      "priceN": 20554.94,
+      "qty": 12,
       "fichaId": 134
     },
     {
-      "idx": 130,
+      "idx": 119,
       "name": "PISTOLA CESKA Z. CZ SHADOW 2 CAL. 0.380\"",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA CESKA ZBROJOVKA MODELO CZ SHADOW 2, CON 3 CARGADORES CON CAPACIDAD DE 18 CARTUCHOS, KIT DE BUFFERS, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTÍA Y EL GRABADO \"S.D.N. MÉXICO CD. MX\"",
-      "priceN": 37062.99,
-      "qty": 8,
+      "priceN": 37331.02,
+      "qty": 7,
       "fichaId": 10
     },
     {
-      "idx": 131,
+      "idx": 120,
       "name": "PISTOLA CAL .380\" CESKA CZ P-10 C 15C",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA CESKA ZBROJOVKA MODELO CZ P-10 C . CON 3 CARGADORES CAP. DE 15 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, 2 LLAVES ALLEN, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO, MANUAL, GARANTIA Y EL GRABADO \"S.D.N. MÉXICO, CD. MX.\" .",
-      "priceN": 13381.48,
-      "qty": 24,
+      "priceN": 13478.25,
+      "qty": 1,
       "fichaId": 9
     },
     {
-      "idx": 132,
+      "idx": 121,
       "name": "PISTOLA CAL. 380\" CESKA CZ SHADOW 2",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE .380, MARCA CESKA ZBROJOVKA MODELO CZ SHADOW 2, CON 3 CARGADORES CON CAP. DE 18 CARTUCHOS, KIT DE BUFFERS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ S.D.N. MÉXICO CD. MX.”",
-      "priceN": 37062.99,
-      "qty": 42,
+      "priceN": 37331.02,
+      "qty": 34,
       "fichaId": 10
     },
     {
-      "idx": 133,
+      "idx": 122,
       "name": "PIS. 9mm CESK ZB. MOD. CZP-09 NOCTU 15 C",
       "desc": "PISTOLA SEMIAUTOMATICA, MARCA CZ, MODELO CZ P-09C NOCTURNE, CALIBRE 9X19 MM, LONGITUD DE CAÑON DE 95 MM, CON SEGURO MANUAL/DECOCKER DESMONTABLE, SIMPLE ACCIÓN/DOBLE ACCION, CONTROLES AMBIDIESTROS, RIEL PICATINY EN LA PARTE INFERIOR, INCLUYE 3 CARGADORES CON CAPACIDAD DE 15 CARTUCHOS, 2 INSERTOS (ACCESORIOS PARA CAMBIAR TAMAÑO DE EMPUÑADURA) , ACCESORIOS, KIT DE LIMPIEZA, MANUAL Y GARANTIA, CON LA LEYENDA GRABADA \"D.C.A.M., CD. MX.\"",
-      "priceN": 13952.12,
-      "qty": 15,
+      "priceN": 14053.02,
+      "qty": 9,
       "fichaId": 285
     },
     {
-      "idx": 134,
+      "idx": 123,
       "name": "PISTOLA CAL. 22\" L.R. TREJO MOD. 2GT",
       "desc": "PISTOLAS SEMIAUTOMÁTICAS CAL. 0.22\" L.R., MARCA TREJO MOD. 2GT DE 11 CARTUCHOS, ACCIÓN SIMPLE, TOTALMENTE DE ACERO, ACABADO EN PAVÓN NEGRO, CADA ARMA INCLUYE: 2 CARGADORES, UN ESTUCHE DE PLÁSTICO, UN INSTRUCTIVO, UNA PÓLIZA Y UN ESCOBILLÓN DE LIMPIEZA Y GRABADA LA LEYENDA D.C.A.M., Cd. Mx.",
       "priceN": 12369.47,
-      "qty": 14,
+      "qty": 12,
       "fichaId": 216
     },
     {
-      "idx": 135,
+      "idx": 124,
       "name": "PISTOLA 9MM MCA IWI MOD JERICHO II C4.4",
       "desc": "PISTOLA CALIBRE 9 X 19 mm MARCA I.W.I. MODELO JERICHO II, CAÑON DE 4.4\" CODIGO: 046681058MEXICO. INCLUYE: 3 (TRES) CARGADORES CON CAPACIDAD DE 17 CARTUCHOS C/U, 3 AUMENTOS DE EMPUÑADURA, KIT DE LIMPIEZA, ESTUCHE DE PLASTICO Y MANUAL DE OPERACIÓN EN ESPAÑOL Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD. MX.\"",
-      "priceN": 12668.18,
-      "qty": 25,
+      "priceN": 12759.79,
+      "qty": 24,
       "fichaId": 38
     },
     {
-      "idx": 136,
+      "idx": 125,
       "name": "PISTOLA, CAL .380 A,GLOCK, MOD: 25",
       "desc": "PISTOLA SEMIATUMÁTICA, CALIBRE .380 AUTO, MARCA: GLOCK, MODELO: 25, LONGITUD DE CAÑÓN: 102 mm, CON TRES CARGADORES DE SERVICIO CON CAPACIDAD DE 15 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA: UN CEPILLO DE LIMPIEZA Y UNA VARILLA CON PORTAPARCHE, CON MIRAS DE ACERO, FUNDA DE DEPORTE/COMBATE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTÍA EN IDIOMA ESPAÑOL, GRABADO: S.D.N. MÉXICO CD. MX., BALLISTIC PROOF CÓDIGO: 333857",
-      "priceN": 12411.39,
+      "priceN": 12501.15,
       "qty": 2,
       "fichaId": 11
     },
     {
-      "idx": 137,
+      "idx": 126,
       "name": "PISTOLA CAL. 40S&W GLOCK MOD. 22 GEN4",
       "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 40 S&W, MARCA : GLOCK, MODELO 22 GEN4, LONGITUD DE CAÑÓN: 114 mm, CON TRES CARGADORES DE SERVICIO CON CAPACIDAD DE 15 CARTUCHOS, CON MIRAS DE ACERO, ACCESORIOS: ADITAMENTO PARA CARGA RÁPIDA, DOS AUMENTOS DE EMPUÑADURA, KIT DE LIMPIEZA: UN CEPILLO DE LIMPIEZA Y UNA VARILLA CON PORTAPARCHE, ESTUCHE DE PLÁSTICO, MANUAL DE USO Y GARANTÍA EN IDIOMA ESPAÑOL, GRABADO: S.D.N. MEXICO CD. MX., BALLISTIC PROOF, CÓDIGO: 50862.",
-      "priceN": 12411.39,
-      "qty": 15,
+      "priceN": 12501.15,
+      "qty": 14,
       "fichaId": 47
     },
     {
-      "idx": 138,
+      "idx": 127,
       "name": "PISTOLA CESKA CZ P-09F NOC CAL. 9MM 115",
       "desc": "PISTOLA SEMIATOMATICA, MARCA CZ, MODELO CZ P-09F NOCTURNE, CON SEGURO MANUAL, CALIBRE 9X19 MM, LONIGITUD DE CAÑON DE 115 MM, CON 3 CARGADORES CON CAPACIDAD DE 19 CARTUCHOS, INCLUYE ACCESORIOS, KIT DE LIMPIEZA, MANUAL, GARANTIA, CON LA LEYENDA GRABADA D.C.A.M. CD. MX.",
-      "priceN": 13952.12,
+      "priceN": 14053.02,
       "qty": 1,
       "fichaId": 233
     },
     {
-      "idx": 139,
+      "idx": 128,
       "name": "PISTOLA CAL 9MM SIG SAUER P320 FULL SIZE",
       "desc": "PISTOLA SEMIAUTOMÁTICA, MARCA SIG SAUER, MODELO P320 FULL SIZE, CALIBRE 9X19 MM, ACABADO NITRON NEGRO, MIRAS DE CONTRASTE, 3 (TRES) CARGADORES CON CAPACIDAD DE 17 (DIECISIETE) CARTUCHOS CADA UNO. INCLUYE ACCESORIOS. CON LA LEYENDA GRABADA \"S.D.N. MÉXICO CD.MX\".",
-      "priceN": 16405.87,
+      "priceN": 16524.51,
       "qty": 18,
       "fichaId": 41
     },
     {
-      "idx": 140,
+      "idx": 129,
       "name": "PIST.F.C.TAURUSPT 59,CAL.0.380",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS, MODELO PT 59, CALIBRE 0.380, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 19 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 18722.2,
+      "priceN": 18857.6,
       "qty": 7,
       "fichaId": 3
     },
     {
-      "idx": 141,
+      "idx": 130,
       "name": "PIST.F.C.TAURUS,PT 59,CAL.0.380",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS, MODELO PT 59, CALIBRE 0.380, COLOR ACERO INOXIDABLE, CON 3 CARGADORES CON CAPACIDAD DE 19 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 18850.03,
-      "qty": 6,
+      "priceN": 18986.34,
+      "qty": 4,
       "fichaId": 3
     },
     {
-      "idx": 142,
+      "idx": 131,
       "name": "PIST. F.C.TAURUS TH380 GRAPHE,CAL.0.380",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS, MODELO TH380 GRAPHENE, CALIBRE 0.380, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 18 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 13034.07,
+      "priceN": 13128.33,
       "qty": 1,
       "fichaId": 279
     },
     {
-      "idx": 143,
-      "name": "PIST. DE F.C.TAURGX4 CARR.GRAP,CAL.380",
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS, MODELO GX4 CARRY GRAPHENE, CALIBRE 0.380, COLOR PAVÓN, CON 1 CARGADOR CON CAPACIDAD DE 17 CARTUCHOS Y 1 CARGADOR CON CAPACIDAD DE 15 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, PLACA DE MONTAJE, LLAVERO, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 9423.07,
-      "qty": 1,
-      "fichaId": 280
-    },
-    {
-      "idx": 144,
+      "idx": 132,
       "name": "REVL.F.C.TAURUS889,C. 4” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 889, CAÑÓN DE 4\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 15686.4,
+      "priceN": 15799.84,
       "qty": 7,
       "fichaId": 141
     },
     {
-      "idx": 145,
+      "idx": 133,
       "name": "REVL.F.C.TAURUS889,C.6” C.38SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 889, CAÑÓN DE 6\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE MATE, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 15686.4,
+      "priceN": 15799.84,
       "qty": 9,
       "fichaId": 141
     },
     {
-      "idx": 146,
+      "idx": 134,
       "name": "REVL.F.C.TAURUS838,C.4” CAL .38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 838, CAÑÓN DE 4\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 8 CARTUCHOS, COLOR ACERO INOXIDABLE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 16613.12,
+      "priceN": 16733.26,
       "qty": 7,
       "fichaId": 173
     },
     {
-      "idx": 147,
+      "idx": 135,
       "name": "REVL.TAURUSMATE838,C.6.5” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 838, CAÑÓN DE 6.5\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 8 CARTUCHOS, COLOR ACERO INOXIDABLE MATE, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 16613.12,
+      "priceN": 16733.26,
       "qty": 4,
       "fichaId": 173
     },
     {
-      "idx": 148,
+      "idx": 136,
       "name": "REVL.F.C.TAURUS838,C.6.5” CAL .38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 838, CAÑÓN DE 6.5\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 8 CARTUCHOS, COLOR ACERO INOXIDABLE, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 16836.81,
-      "qty": 6,
+      "priceN": 16958.57,
+      "qty": 5,
       "fichaId": 173
     },
     {
-      "idx": 149,
+      "idx": 137,
       "name": "REVL.F.C.TAURUS82S,C.4” .38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 82S, CAÑÓN DE 4\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 12011.49,
+      "priceN": 12098.35,
       "qty": 6,
       "fichaId": 126
     },
     {
-      "idx": 150,
+      "idx": 138,
       "name": "REVL.F.C.TAURUS85S,C.2” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 85S, CAÑÓN DE 2\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 5 CARTUCHOS, COLOR ACERO INOXIDABLE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 11404.79,
+      "priceN": 11487.26,
       "qty": 9,
       "fichaId": 142
     },
     {
-      "idx": 151,
+      "idx": 139,
       "name": "REVL.F.C.TAURUS85S,CÑ.3” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 85S, CAÑÓN DE 3\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 5 CARTUCHOS, COLOR PAVÓN, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 11181.1,
+      "priceN": 11261.96,
       "qty": 9,
       "fichaId": 142
     },
     {
-      "idx": 152,
+      "idx": 140,
       "name": "REVL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 856, CAÑÓN DE 2\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR PAVÓN MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 10957.41,
+      "priceN": 11036.65,
       "qty": 7,
       "fichaId": 20
     },
     {
-      "idx": 153,
+      "idx": 141,
       "name": "RVOL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
       "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 856, CAÑÓN DE 2\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 11404.79,
+      "priceN": 11487.26,
       "qty": 9,
       "fichaId": 19
     },
     {
-      "idx": 154,
+      "idx": 142,
       "name": "REVL.F.A.TAURUS970T.,CÑ.6.5” CAL .22 LR",
       "desc": "REVÓLVER DE FUEGO ANULAR MARCA TAURUS, MODELO 970 TRACKER, CAÑÓN DE 6.5\", CALIBRE .22 LR CON CAPACIDAD DE 7 CARTUCHOS, COLOR ACERO INOXIDABLE MATE, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"D.C.A.M., CD. MX.\".",
-      "priceN": 13162.35,
+      "priceN": 13257.54,
       "qty": 4,
       "fichaId": 276
     },
     {
-      "idx": 155,
+      "idx": 143,
       "name": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
       "desc": "PISTOLA, CAL. 9X19 MM, MARCA AREX, COLOR NEGRO, MODELO DELTA L, LARGO DEL CAÑÓN DE 4.5” CON MIRAS DE CONTRASTE, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS CADA UNO. INCLUYE ACCESORIOS, KIT DE LIMPIEZA Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 14215.37,
+      "priceN": 14369.71,
       "qty": 7,
       "fichaId": 136
     },
     {
-      "idx": 156,
+      "idx": 144,
       "name": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
       "desc": "PISTOLA, CAL. 9X19 MM, MARCA AREX, COLOR NEGRO, MODELO DELTA L, LARGO DEL CAÑÓN DE 4.5” CON SEGURO MANUAL, CON MIRAS DE CONTRASTE, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS CADA UNO. INCLUYE ACCESORIOS, KIT DE LIMPIEZA Y LA LEYENDA GRABADA “ D.C.A.M., Cd. Mx.”",
-      "priceN": 14524.4,
+      "priceN": 14682.1,
       "qty": 8,
       "fichaId": 136
     },
     {
-      "idx": 157,
+      "idx": 145,
       "name": "PISTOLA 9 mm CESKA CZ P-09",
       "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 9X19 MM, MARCA CZ, MODELO CZ P-09, CON 3 CARGADORES CON CAP. DE 19 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, 1 SEGURO MANUAL, 1 LLAVE ALLEN, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ S.D.N. MÉXICO, CD.MX.” .",
-      "priceN": 13666.8,
+      "priceN": 13765.63,
       "qty": 7,
       "fichaId": 31
     },
     {
-      "idx": 158,
+      "idx": 146,
       "name": "PISTOLA CAL. 9 MM. BERETTA M PX4 STORM",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 9 X 19 mm MARCA BERETTA MODELO Px4 STORM, INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL, CON CAPACIDAD DE 20 CARTUCHOS, KIT DE LIMPIEZA, ACCESORIOS, MANUAL DE USO Y GARANTÍA Y GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\",",
-      "priceN": 11372.3,
-      "qty": 4,
+      "priceN": 11495.77,
+      "qty": 3,
       "fichaId": 45
     },
     {
-      "idx": 159,
+      "idx": 147,
       "name": "PISTOLA CAL.40 S & W BERETTA PX4 STORM",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.40 S&W MARCA BERETTA MODELO PX4 STORM., INCLUYE UN CARGADOR DE SERVICIO Y CON UNO ADICIONAL CON CAPACIDAD DE 14 CARTUCHOS, KIT DE LIMPIEZA, ACCESORIOS, MANUAL DE USO Y GARANTIA Y GRABADA LA LEYENDA \"S.D.N. MEXICO CD. MEX.\"",
-      "priceN": 11681.33,
+      "priceN": 11808.16,
       "qty": 5,
       "fichaId": 48
     },
     {
-      "idx": 160,
+      "idx": 148,
       "name": "PIST.CAL .22 LR CESKA CZ P-07 KADET.",
       "desc": "PISTOLA MARCA CESKA ZBROJOVKA MODELO CZ P-07 KADET, CALIBRE .22 LR, CON 3 CARGADORES DE 10 TIROS CADA UNO, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"S.D.N. MEXICO CD. MX.\".",
-      "priceN": 12268.73,
-      "qty": 20,
+      "priceN": 12357.46,
+      "qty": 19,
       "fichaId": 217
     },
     {
-      "idx": 161,
+      "idx": 149,
       "name": "PISTOLA CALIBRE .380\" CESKA CZ P07",
       "desc": "PISTOLA MARCA CESKA ZBROJOVKA MODELO CZ P-07, CALIBRE .380, CON 3 CARGADORES DE 15 TIROS CADA UNO, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO \"S.D.N. MEXICO, CD. MX.\"",
-      "priceN": 13067.63,
-      "qty": 40,
+      "priceN": 13162.13,
+      "qty": 17,
       "fichaId": 8
     },
     {
-      "idx": 162,
+      "idx": 150,
       "name": "PISOLA 38 SUPER COLT GOVERNMENT CONMEMOR",
       "desc": "PISTOLA MARCA COLT MODELO GOVERNMENT CALIBRE .38 SUPER, CONMEMORATIVA, CON UN CARGADOR CON CAPACIDAD DE 9 TIROS Y CON ACCESORIOS Y GRABADA LA LEYENDA \" D.C.A.M. Cd. M.x.\"",
-      "priceN": 171191.64,
+      "priceN": 172429.65,
       "qty": 7,
       "fichaId": 49
     },
     {
-      "idx": 163,
+      "idx": 151,
       "name": "PIST. DE F.C.TAURUSGX4,CAL9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO GX4, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 13 CARTUCHOS, 1 PARTE TRASERA DE LA EMPUÑADURA, LLAVERO, FUNDA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 9712.27,
+      "priceN": 9782.51,
       "qty": 17,
       "fichaId": 24
     },
     {
-      "idx": 164,
+      "idx": 152,
       "name": "PIST.F.C.TAURUS GX4 CARRY,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO GX4 CARRY, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 15 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, LLAVERO, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 8342.74,
+      "priceN": 8403.07,
       "qty": 6,
       "fichaId": 26
     },
     {
-      "idx": 165,
+      "idx": 153,
       "name": "PIST.F.C.TAURUS G3,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO G3, CALIBRE 9 MM, COLOR PAVÓN, CON 2 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS Y 1 CARGADOR CON CAPACIDAD DE 15 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 9541.08,
+      "priceN": 9610.08,
       "qty": 6,
       "fichaId": 137
     },
     {
-      "idx": 166,
+      "idx": 154,
       "name": "PIST.F.C.TAURUS G3,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO G3, CALIBRE 9 MM, COLOR NEGRO/ACERO INOXIDABLE, CON 2 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS Y 1 CARGADOR CON CAPACIDAD DE 15 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 9541.08,
+      "priceN": 9610.08,
       "qty": 7,
       "fichaId": 137
     },
     {
-      "idx": 167,
+      "idx": 155,
       "name": "PIST.F.C.TAURUS G3C, CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO G3C, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 12 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 8000.36,
-      "qty": 10,
+      "priceN": 8058.21,
+      "qty": 8,
       "fichaId": 138
     },
     {
-      "idx": 168,
+      "idx": 156,
       "name": "PIST.F.C.TAURUSG3TAC.,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO G3 TACTICAL, CALIBRE 9 MM, COLOR PAVÓN, CON 2 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 13392.89,
+      "priceN": 13489.75,
       "qty": 10,
       "fichaId": 139
     },
     {
-      "idx": 169,
+      "idx": 157,
       "name": "PIST.F.C.TAURUSGX2,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO GX2, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 13 CARTUCHOS, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 7344.12,
+      "priceN": 7397.23,
       "qty": 15,
       "fichaId": 192
     },
     {
-      "idx": 170,
+      "idx": 158,
       "name": "PIST.F.C.TAURUSTS9,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO TS9, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, 3 PARTES TRASERAS DE LA EMPUÑADURA, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 12879.32,
+      "priceN": 12972.46,
       "qty": 8,
       "fichaId": 23
     },
     {
-      "idx": 171,
+      "idx": 159,
       "name": "PIST.F.C.TAURUSTH9,CAL.9MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO TH9, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, 2 PARTES TRASERAS DE LA EMPUÑADURA, ACCESORIOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 10454.1,
+      "priceN": 10529.7,
       "qty": 18,
       "fichaId": 140
     },
     {
-      "idx": 172,
+      "idx": 160,
       "name": "PIST.F.C.TAURUSPT 92 AF-D,CAL.9 MM",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 92 AF-D, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 12166.02,
+      "priceN": 12254.0,
       "qty": 4,
       "fichaId": 27
     },
     {
-      "idx": 173,
+      "idx": 161,
       "name": "PIST.F.C.TAURUS MODELO PT 92 AFS-D,CAL.9",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 92 AFS-D, CALIBRE 9 MM, COLOR ACERO INOXIDABLE, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 12422.81,
+      "priceN": 12512.64,
       "qty": 9,
       "fichaId": 27
     },
     {
-      "idx": 174,
+      "idx": 162,
       "name": "PIST.F.C.TAURUSPT 59,CAL.0.380",
       "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 59, CALIBRE 0.380, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 19 CARTUCHOS, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 17869.9,
+      "priceN": 17999.13,
       "qty": 4,
       "fichaId": 3
     },
     {
-      "idx": 175,
+      "idx": 163,
       "name": "REVL.F.C.TAURUS82S,C. 4” CAL .38 SPL.",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 82S, CAÑÓN DE 4” CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR PAVÓN, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 11031.82,
+      "priceN": 11111.6,
       "qty": 15,
       "fichaId": 126
     },
     {
-      "idx": 176,
+      "idx": 164,
       "name": "REVL.F.C.TAURUS82S,C. 4” CAL.38 SPL.",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 82S, CAÑÓN DE 4” CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR PAVÓN MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 11031.82,
+      "priceN": 11111.6,
       "qty": 17,
       "fichaId": 126
     },
     {
-      "idx": 177,
+      "idx": 165,
       "name": "REVL.F.C.TAURUS85S,CÑ.3” CAL.38 SPL.",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 85S, CAÑÓN DE 3” CALIBRE .38 SPL. CON CAPACIDAD DE 5 CARTUCHOS, COLOR PAVÓN MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO “ D.C.A.M., CD. MX.”",
-      "priceN": 10839.63,
+      "priceN": 10918.02,
       "qty": 4,
       "fichaId": 142
     },
     {
-      "idx": 178,
+      "idx": 166,
       "name": "REVL.TAURUS.856.,CÑ.3\"CAL.38SPL.AC.IN.MT",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO D.C.A.M., CD. MX.",
-      "priceN": 11031.36,
+      "priceN": 11111.14,
       "qty": 7,
       "fichaId": 19
     },
     {
-      "idx": 179,
+      "idx": 167,
       "name": "REVL.TAURUS.856,CÑ.3\"CAL.38SPL.PV.MT",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR PAVÓN MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO D.C.A.M., CD. MX.",
-      "priceN": 10615.94,
+      "priceN": 10692.71,
       "qty": 8,
       "fichaId": 20
     },
     {
-      "idx": 180,
+      "idx": 168,
       "name": "REVL.TAURUS.856,CÑ.3\"CAL.38SPL.AC.IN.MT",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACERO INOXIDABLE/NEGRO MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO D.C.A.M., CD. MX.",
-      "priceN": 11031.36,
+      "priceN": 11111.14,
       "qty": 17,
       "fichaId": 19
     },
     {
-      "idx": 181,
+      "idx": 169,
       "name": "REVL.TAURUS856,CÑ.3\"CAL.38SPL.TUNGS.N.MT",
       "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR TUNGSTENO/NEGRO MATE, KIT DE LIMPIEZA, ESTUCHE DE PLÁSTICO, MANUAL, GARANTÍA Y EL GRABADO D.C.A.M., CD. MX.",
-      "priceN": 12277.64,
+      "priceN": 12366.42,
       "qty": 12,
       "fichaId": 21
     },
     {
-      "idx": 182,
+      "idx": 170,
       "name": "PISTOLA 380\" BROWNING 1911-380 BLACK LAB",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.380\" ACP, MARCA BROWNING, MODELO 1911-380, VERSION BLACK LABEL MEDALLION, 2 CARGADORES DE 8 CARTUCHOS DE CAPACIDAD, MANUAL DE USO Y ACCESORIOS Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 25724.4,
-      "qty": 30,
+      "priceN": 25910.43,
+      "qty": 22,
       "fichaId": 286
     },
     {
-      "idx": 183,
+      "idx": 171,
       "name": "PIST.SEMIA.CAL. 0.22\"L.R.BROWNING1911-22",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\"L.R., MARCA BROWNING, MODELO 1911-22, VERSION BLACK LABEL, 2 CARGADORES DE 10 CARTUCHOS DE CAPACIDAD, MANUAL DE USO Y ACCESORIOS Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 22848.38,
-      "qty": 20,
+      "priceN": 23013.61,
+      "qty": 19,
       "fichaId": 287
     },
     {
-      "idx": 184,
+      "idx": 172,
       "name": "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME",
       "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\"L.R., MARCA BROWNING, MODELO 1911-22, VERSION BLACK LABEL MEDALLION, 2 CARGADORES DE 10 CARTUCHOS DE CAPACIDAD, MANUAL DE USO Y ACCESORIOS Y GRABADA LA LEYENDA “ D.C.A.M., CD. MX.” ,",
-      "priceN": 21090.81,
-      "qty": 20,
+      "priceN": 21243.33,
+      "qty": 19,
       "fichaId": 288
     },
     {
-      "idx": 185,
+      "idx": 173,
       "name": "PISTOLA CAL. .380\" BERETTA 80X BRONCE",
       "desc": "PISTOLA SEMIAUTOMÁTICA CALIBRE .380 AUTO (9 SHORT), MARCA BERETTA MODELO 80X CHEETAH, COLOR BRONCE. INCLUYE UN CARGADOR DE SERVICIO Y UN ADICIONAL CON CAPACIDAD DE 13 CARTUCHOS, MANUAL DIGITAL (QR), ACCESORIOS Y GARANTÍA DE USUARIOY GRABADA LA LEYENDA \"S.D.N. MEXICO, CD. MX.\".",
-      "priceN": 14895.24,
+      "priceN": 15056.96,
       "qty": 1,
       "fichaId": 218
     },
     {
-      "idx": 186,
+      "idx": 174,
       "name": "PISTOLA 0.38\" SUPER COLT GOVERNMENT",
       "desc": "PISTOLA MARCA COLT, MODELO GOVERNMENT CALIBRE .38 SUPER, CONMEMORATIVA, CON UN CARGADOR CON CAPACIDAD DE 9 TIROS Y CON ACCESORIOS Y LEYENDA S.D.N. MEXICO CD. MX.",
-      "priceN": 171191.64,
+      "priceN": 172429.65,
       "qty": 3,
       "fichaId": 49
     },
     {
-      "idx": 187,
+      "idx": 175,
       "name": "PISTOLA CAL. 9mm SYSTEM DEFENCE C102mm",
       "desc": "PISTOLA C9 COMPACT SEMI AUTOMÁTICA, MARCA SYSTEM DEFENCE, CALIBRE 9X19 MM OTAN, SEMI AUTOMÁTICA, LONGITUD DEL CAÑÓN: 102 MM, ESTRIADO DEL CAÑÓN: 6 RANURAS 6 JUEGOS GIRO A LA DERECHA 1/10, TIPO DE PISTOLA: SEMIAUTOMÁTICA HEXAGONAL, MECANISMO: ACCIÓN SEGURA, CARGADOR: POLÍMERO, CAPACIDAD 15 CARTUCHOS, MIRA DELANTERA: PUNTO DE MIRA FIJO, MIRA TRASERA: PUNTO DE MIRA FIJO, INCLUYE FUNDA ESTÁNDAR, UN CARGADOR DE SERVICIO Y DOS ADICIONALES CON CAPACIDAD DE 15 CARTUCHOS, ESTUCHE RÍGIDO, KIT DE LIMPIEZA , ACCESORIOS Y MANUAL DE USO.",
-      "priceN": 11940.73,
+      "priceN": 12027.08,
       "qty": 13,
       "fichaId": 220
     },
     {
-      "idx": 188,
+      "idx": 176,
       "name": "PISTOLA CAL 9mm SYSTEM DEFENCE C122mm",
       "desc": "PISTOLA C9 FS SEMI AUTOMÁTICA, MARCA SYSTEM DEFENCE, CALIBRE 9X19 MM OTAN, SEMI AUTOMÁTICA, LONGITUD DEL CAÑÓN: 122 MM, ESTRIADO DEL CAÑÓN: 6 RANURAS 6 JUEGOS GIRO A LA DERECHA 1/10. TIPO PISTOLA: SEMIAUTOMÁTICA HEXAGONAL, MECANISMO: ACCIÓN SEGURA, CARGADOR: POLÍMERO, CAPACIDAD 17 CARTUCHOS, MIRA DELANTERA: PUNTO DE MIRA FIJO, MIRA TRASERA: PUNTO DE MIRA FIJO, INCLUYE FUNDA ESTÁNDAR, UN CARGADOR DE SERVICIO Y DOS ADICIONALES CON CAPACIDAD DE 17 CARTUCHOS, ESTUCHE RÍGIDO, KIT DE LIMPIEZA, ACCESORIOS Y MANUAL DE USO.Y LA LEYENDA \"S.D.N. MÉXICO CD. MX\"",
-      "priceN": 12839.37,
+      "priceN": 12932.22,
       "qty": 3,
       "fichaId": 46
     },
     {
-      "idx": 189,
+      "idx": 177,
       "name": "PISTOLA 22 LR SIG SAUER P322, 2 CARGS.",
       "desc": "PISTOLA CALIBRE .22\" LR, MARCA SIG SAUER, MODELO P322, ACABADO NITRON NEGRO, MIRA DELANTERA OPTICA, CON 2 CARGADORES CON CAPACIDAD DE 20 CARTUCHOS CADA UNO, CON UNA MIRA DE PUNTO ROJO MODELO ROMEO RS. INCLUYE ACCESORIOS. CON LA LEYENDA GRABADA \"S.D.N. MÉXICO CD. MX.\"",
-      "priceN": 16263.21,
+      "priceN": 16380.82,
       "qty": 3,
       "fichaId": 18
     },
     {
-      "idx": 190,
+      "idx": 178,
       "name": "PISTOLA 22 LR SIG SAUER P322 COYOTE",
       "desc": "PISTOLA CALIBRE .22” LR MARCA SIG SAUER, MODELO P322, COLOR COYOTE, MIRAS TRASERAS Y DELANTERAS ÓPTICAS, CON 2 CARGADORES CON CAPACIDAD DE 20 CARTUCHOS CADA UNO, INCLUYE ACCESORIOS, MANUAL GARANTÍA CON LA LEYENDA “ D.C.A.M. CD. MX.”",
-      "priceN": 15488.51,
-      "qty": 28,
+      "priceN": 15600.52,
+      "qty": 27,
       "fichaId": 18
     },
     {
-      "idx": 191,
+      "idx": 179,
       "name": "PISTOLA 22 LR SIG SAUER P322 NIT. NEG.",
       "desc": "PISTOLA CALIBRE .22” LR MARCA SIG SAUER, MODELO P322, ACABADO NITRON NEGRO, MIRAS TRASERAS Y DELANTERAS ÓPTICAS, CON 2 CARGADORES CON CAPACIDAD DE 20 CARTUCHOS CADA UNO, INCLUYE ACCESORIOS, CON LA LEYENDA “ D.C.A.M. CD. MX.”",
-      "priceN": 12635.31,
-      "qty": 33,
+      "priceN": 12726.69,
+      "qty": 32,
       "fichaId": 18
     },
     {
-      "idx": 192,
+      "idx": 180,
       "name": "PISTOLA 22 LR SIG SAUER P322 COYOTE",
       "desc": "PISTOLA CALIBRE .22” LR MARCA SIG SAUER, MODELO P322, COLOR COYOTE, MIRA DELANTERA ÓPTICA, CON 2 CARGADORES CON CAPACIDAD DE 20 CARTUCHOS CADA UNO, CON UNA MIRA DE PUNTO ROJO, INCLUYE ACCESORIOS, MANUAL Y GARANTÍA, CON LA LEYENDA “ D.C.A.M. CD. MX.”",
-      "priceN": 15488.51,
-      "qty": 8,
+      "priceN": 15600.52,
+      "qty": 6,
       "fichaId": 18
     },
     {
-      "idx": 193,
+      "idx": 181,
       "name": "PISTOLA 22 LR SIG SAUER P322, 2 CARGS.",
       "desc": "PISTOLA CALIBRE .22” LR MARCA SIG SAUER, MODELO P322, COLOR NEGRO, MIRA DELANTERA ÓPTICA, CON 2 CARGADORES CON CAPACIDAD DE 20 CARTUCHOS CADA UNO, CON UNA MIRA DE PUNTO ROJO, INCLUYE ACCESORIOS, MANUAL Y GARANTÍA CON LA LEYENDA “ D.C.A.M. CD. MX.”",
-      "priceN": 16263.21,
-      "qty": 17,
+      "priceN": 16380.82,
+      "qty": 15,
       "fichaId": 18
     }
   ]
