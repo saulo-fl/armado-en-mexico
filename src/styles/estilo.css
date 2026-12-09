@@ -1963,6 +1963,17 @@
   font-style: italic;
   color: var(--manila-tinta);
 }
+.amx-v2 .amx-copia-credito {
+  margin: var(--e2) 0 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--manila-tinta-2);
+  overflow-wrap: anywhere;
+}
+.amx-v2 .amx-copia-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.amx-v2 .amx-aporta-creditos { margin: var(--e2) 0 0; padding-left: 1.2em; line-height: 1.6; overflow-wrap: anywhere; }
 
 /* ── EL TALÓN DE COMPROBANTE — papel autocopiante rosa ─────────────────────
    El borde de abajo va PICADO, como un talón arrancado de su block. El picado

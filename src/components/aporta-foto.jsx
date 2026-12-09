@@ -448,6 +448,51 @@
   }
   window.AvisoFoto = AvisoFoto;
 
+  // ── El crédito bajo la foto de la ficha ───────────────────────────────────
+  // Solo en las armas cuya foto aportó la comunidad (window.AMX_FOTOS_CREDITO, por id de arma).
+  function CreditoFoto({ armaId }) {
+    const c = window.amxCreditoFoto(armaId);
+    if (!c) return null;
+    return (
+      <p className="amx-copia-credito">
+        Foto: {c.href
+          ? <a href={c.href} target="_blank" rel="noopener noreferrer nofollow">{c.firma}</a>
+          : <span>{c.firma}</span>}
+        {' · '}<a href={c.licencia.url} target="_blank" rel="noopener noreferrer license">{c.licencia.nombre}</a>
+      </p>
+    );
+  }
+  window.CreditoFoto = CreditoFoto;
+
+  // ── Créditos: las fotos de la comunidad que ya están en el catálogo ───────
+  function CreditosFotos() {
+    const fotos = window.amxFotosConCredito();
+    const slugs = window.amxSlugIndex ? window.amxSlugIndex().slugPorA : {};
+    return (
+      <section className="amx-aporta-seccion" id="creditos" aria-labelledby="aporta-creditos">
+        <h2 id="aporta-creditos" className="amx-aporta-h2">Fotos de la comunidad</h2>
+        {fotos.length === 0
+          ? <p className="amx-renglon-ayuda">Todavía no hay fotos aportadas en el catálogo. La tuya puede ser la primera.</p>
+          : <>
+            <p className="amx-renglon-ayuda">Estas fotos las tomaron personas como tú y se publican con su crédito, bajo
+              {' '}<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+            <ul className="amx-aporta-creditos">
+              {fotos.map(({ arma, credito }) => (
+                <li key={arma.id}>
+                  <a href={'/' + (slugs[arma.id] || 'arsenal')}>{arma.nombre}</a>
+                  {' — foto de '}
+                  {credito.href
+                    ? <a href={credito.href} target="_blank" rel="noopener noreferrer nofollow">{credito.firma}</a>
+                    : <b>{credito.firma}</b>}
+                </li>
+              ))}
+            </ul>
+          </>}
+      </section>
+    );
+  }
+  window.CreditosFotos = CreditosFotos;
+
   // ── /aporta-fotos ─────────────────────────────────────────────────────────
   const POR_PAGINA = 30;
   const EJEMPLO_BIEN = 24;   // Taurus GX4: de perfil, cañón a la derecha, fondo transparente
@@ -568,6 +613,8 @@
           )}
           {filtradas.length === 0 && <p className="amx-renglon-ayuda">Ninguna arma coincide con ese filtro.</p>}
         </section>
+
+        <CreditosFotos />
 
         <p className="amx-renglon-ayuda">
           Las fotos aportadas se publican con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.

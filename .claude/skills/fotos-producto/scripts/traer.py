@@ -14,6 +14,8 @@ Trae fotos de producto de la web del fabricante a `Catalogo de Armas/fotos-fuent
     uv run traer.py bajar  115 https://benelli.it/uploads/abc123.png
     uv run traer.py manifiesto procedencia-2026-09-22.json [--carpeta ../accesorios-fuente]
     uv run traer.py hoja procedencia.json        # elegir.html junto al manifiesto
+    uv run traer.py comunidad [--local|--remote] [--lista] [--reemplazar]   # fotos aprobadas (#536)
+    uv run traer.py autocheck                    # las promesas de `comunidad`, con asserts
 
 `listar` descarga la pagina, saca TODAS las imagenes candidatas, las mide y las
 ordena por tamano: la foto de producto casi siempre es la mas grande y la mas
@@ -23,17 +25,30 @@ apaisada. `bajar` guarda una en `fotos-fuente/<id_de_arma>.<ext>`, que es donde
 Por que curl y no la herramienta de fetch: benelli.it y otras devuelven 403 al
 user-agent por defecto y 200 a uno de navegador. No se salta ningun muro de pago
 ni ninguna autenticacion — es la misma pagina publica que sirve a cualquiera.
+
+`comunidad` es otra cosa: baja de R2 las fotos que Saulo aprobo en el admin (pestana FOTOS) a
+`fotos-fuente/<arma_id>.<ext>` y anota firma, github, folio y fecha en
+`fotos-fuente/procedencia-comunidad.json`. Solo LEE (D1 y R2). Por defecto `--local` (lo que
+levanta `wrangler pages dev`); lo real exige `--remote` explicito.
 """
 import ipaddress, os, tempfile, json, re, socket, subprocess, sys, io
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from PIL import Image
 
 # Mismo criterio que PROY en fotos.py: el ancestro con «Catalogo de Armas» (vale desde un worktree).
-FUENTE = next(p for p in Path(__file__).resolve().parents
-              if (p / "Catalogo de Armas").is_dir()) / "Catalogo de Armas" / "fotos-fuente"
+# Sin esa carpeta (CI, `autocheck`) cae a una junto al repo: nada se escribe hasta que se pide.
+REPO = Path(__file__).resolve().parents[4]
+_PROY = next((p for p in Path(__file__).resolve().parents if (p / "Catalogo de Armas").is_dir()), REPO)
+FUENTE = _PROY / "Catalogo de Armas" / "fotos-fuente"
+
+
+def _pil():
+    """Pillow solo se importa cuando hace falta medir una imagen: `comunidad` y `autocheck`
+    corren sin él (en CI no está instalado)."""
+    from PIL import Image
+    return Image
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 EXT = (".jpg", ".jpeg", ".png", ".webp")
@@ -109,7 +124,7 @@ def listar(url):
         p = tmp / re.sub(r"[^A-Za-z0-9._-]", "_", urlparse(u).path.split("/")[-1])[-60:]
         try:
             _curl(u, p)
-            with Image.open(p) as im:
+            with _pil().open(p) as im:
                 w, h = im.size
             filas.append((w * h, w, h, p.stat().st_size // 1024, u))
         except Exception:
@@ -139,7 +154,7 @@ def bajar(arma_id, url, callado=False):
         viejo.unlink()
     _curl(url, destino)
     try:
-        with Image.open(destino) as im:
+        with _pil().open(destino) as im:
             w, h = im.size
     except Exception:
         destino.unlink(missing_ok=True)      # no era una imagen: HTML de error, 403, captcha
@@ -245,8 +260,261 @@ def hoja(ruta):
     print(f"hoja: {p.parent / 'elegir.html'}  ({len(grupos)} armas)")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Subcomando: comunidad — de la foto aprobada en el admin a `fotos-fuente/` (#536)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Lee D1 (`fotos_comunidad`, estado 'aprobada') y R2 (`armado-fotos-comunidad`) con wrangler.
+# SOLO LEE: `_wrangler` rechaza todo lo que no sea un SELECT o un `r2 object get`, así que ni
+# por error se modifica el bucket ni la tabla. El estado en el admin no cambia: «aprobada»
+# quiere decir «lista para el catálogo», no «publicada».
+
+BUCKET = "armado-fotos-comunidad"
+BASE_D1 = "armado-en-mexico"
+MANIFIESTO_COMUNIDAD = "procedencia-comunidad.json"
+SQL_APROBADAS = ("SELECT id, folio, n, arma_id, firma, github, clave, tipo, bytes, creado, actualizado "
+                 "FROM fotos_comunidad WHERE estado = 'aprobada' AND clave IS NOT NULL ORDER BY creado, n")
+EXT_POR_TIPO = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
+
+
+def _wrangler_cmd():
+    """El wrangler que se va a usar: $WRANGLER, el instalado, o npx (la versión 4)."""
+    if os.environ.get("WRANGLER"):
+        return os.environ["WRANGLER"].split()
+    import shutil
+    if shutil.which("wrangler"):
+        return [shutil.which("wrangler")]
+    return [shutil.which("npx") or "npx", "--yes", "wrangler@4"]
+
+
+def _solo_lectura(args):
+    """Lanza ValueError si `args` (lo que va tras `wrangler`) no es una lectura."""
+    a = list(args)
+    if a[:3] == ["r2", "object", "get"]:
+        return
+    if a[:2] == ["d1", "execute"] and "--command" in a:
+        sql = a[a.index("--command") + 1].strip().rstrip(";")
+        if re.match(r"(?is)^select\b", sql) and ";" not in sql and "--file" not in a:
+            return
+    raise ValueError(f"comunidad solo lee: no se lanza «wrangler {' '.join(a[:3])}…»")
+
+
+def _wrangler(args):
+    """Ejecuta wrangler (solo lecturas) desde la raíz del repo y devuelve su salida."""
+    _solo_lectura(args)
+    r = subprocess.run(_wrangler_cmd() + list(args), cwd=REPO, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise RuntimeError(f"wrangler {' '.join(args[:3])} falló ({r.returncode}): "
+                           f"{(r.stderr or r.stdout).strip()[:400]}")
+    return r.stdout
+
+
+def parsear_d1(salida):
+    """Filas de `wrangler d1 execute --json`: una lista de {results: [...], success}. Puede
+    venir con líneas de log delante, así que se busca el primer «[» que abre un JSON válido."""
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\[", salida):
+        try:
+            datos, _ = dec.raw_decode(salida[m.start():])
+        except ValueError:
+            continue
+        if isinstance(datos, list) and datos and isinstance(datos[0], dict) and "results" in datos[0]:
+            if not all(b.get("success", True) for b in datos):
+                raise RuntimeError("D1 respondió success=false")
+            return [fila for b in datos for fila in b["results"]]
+    raise ValueError("no encuentro el JSON de D1 en la salida de wrangler")
+
+
+def tipo_real(cabecera):
+    """image/jpeg|png|webp según los primeros bytes (la extensión y el tipo de D1 no bastan)."""
+    if cabecera[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if cabecera[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if cabecera[:4] == b"RIFF" and cabecera[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def _leer_manifiesto(ruta):
+    return json.loads(ruta.read_text("utf-8")) if ruta.exists() else []
+
+
+def comunidad(destino=None, modo="--local", lista=False, reemplazar=False, base=BASE_D1,
+              wrangler=None):
+    """Baja a `fotos-fuente/<arma_id>.<ext>` las fotos aprobadas y anota su procedencia.
+
+    `modo` es «--local» (el D1 y el R2 de `wrangler pages dev`; por defecto) o «--remote» (los
+    reales: hay que pedirlo). `wrangler` es una función `args -> salida` y existe para probar sin
+    red. Es idempotente: una foto ya traída (su `foto_id` está en el manifiesto y su archivo en
+    disco) se salta. Devuelve (traidas, saltadas).
+    """
+    destino = Path(destino) if destino else FUENTE
+    wr = wrangler or _wrangler
+    manifiesto = destino / MANIFIESTO_COMUNIDAD
+    print(f"leyendo D1 y R2 {'REMOTOS (los reales)' if modo == '--remote' else 'LOCALES (wrangler pages dev)'}"
+          f" — solo lectura")
+    filas = parsear_d1(wr(["d1", "execute", base, modo, "--json", "--command", SQL_APROBADAS]))
+    regs = _leer_manifiesto(manifiesto)
+    hechas = {r.get("foto_id") for r in regs if r.get("foto_id")}
+    traidas, saltadas = [], []
+    print(f"{len(filas)} foto(s) aprobada(s) en D1")
+    for f in filas:
+        fid, aid = f["id"], int(f["arma_id"])
+        previa = next((r for r in regs if r.get("foto_id") == fid), None)
+        if previa and (destino / previa["archivo"]).exists():
+            saltadas.append((fid, "ya traída"))
+            print(f"  {fid:16} #{aid}: ya traída ({previa['archivo']})")
+            continue
+        otros = [q for q in destino.glob(f"{aid}.*") if q.name != (previa or {}).get("archivo")] if destino.exists() else []
+        if otros and not reemplazar:
+            saltadas.append((fid, "ya hay otro origen"))
+            print(f"  {fid:16} #{aid}: ya hay {otros[0].name} en {destino.name}/ — no se pisa "
+                  f"(--reemplazar si esta es la que vale)")
+            continue
+        if lista:
+            print(f"  {fid:16} #{aid}: se traería ({f['firma']})")
+            continue
+        destino.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(suffix=".bin")
+        os.close(fd)
+        tmp = Path(tmp)
+        try:
+            wr(["r2", "object", "get", f"{BUCKET}/{f['clave']}", "--file", str(tmp), modo])
+            datos = tmp.read_bytes()
+        except Exception as e:
+            saltadas.append((fid, "no se pudo bajar"))
+            print(f"  {fid:16} #{aid}: NO SE PUDO BAJAR ({e})")
+            continue
+        finally:
+            tmp.unlink(missing_ok=True)
+        tipo = tipo_real(datos[:16])
+        if tipo is None or len(datos) != int(f["bytes"]):
+            saltadas.append((fid, "no cuadra"))
+            print(f"  {fid:16} #{aid}: NO CUADRA — tipo {tipo}, {len(datos)} bytes (D1 dice {f['bytes']}); se descarta")
+            continue
+        for viejo in destino.glob(f"{aid}.*"):       # una pieza, un origen (con --reemplazar)
+            viejo.unlink()
+        archivo = f"{aid}{EXT_POR_TIPO[tipo]}"
+        (destino / archivo).write_bytes(datos)
+        px = ""
+        try:
+            with _pil().open(destino / archivo) as im:
+                px = f"{im.size[0]}x{im.size[1]}"
+        except Exception:
+            pass
+        reg = {"id": aid, "foto_id": fid, "fuente": "comunidad", "estado": "COMUNIDAD",
+               "firma": f["firma"], "github": f.get("github") or "", "folio": f["folio"],
+               "fecha": str(f.get("actualizado") or f.get("creado") or "")[:10],
+               "archivo": archivo, "px": px,
+               "nota": "Foto aportada por la comunidad (CC BY-SA 4.0); su crédito sale en la ficha."}
+        regs = [r for r in regs if r.get("foto_id") != fid and r.get("id") != aid] + [reg]
+        manifiesto.write_text(json.dumps(regs, ensure_ascii=False, indent=1), "utf-8")
+        traidas.append(fid)
+        print(f"  {fid:16} #{aid}: traída -> {archivo} {px} (de {f['firma']})")
+    print(f"\ntraídas {len(traidas)} · saltadas {len(saltadas)}")
+    if traidas:
+        ids = ",".join(str(r["id"]) for r in regs if r["foto_id"] in traidas)
+        print(f"siguiente: fotos.py preparar --solo {ids} → hoja → aplicar --aprobar {ids}")
+    return traidas, saltadas
+
+
+def autocheck():
+    """Fija con asserts lo que `comunidad` promete: parseo, idempotencia y solo lectura."""
+    import shutil
+    # 1) solo lectura
+    for malo in (["r2", "object", "put", "b/k", "--file", "x"], ["r2", "object", "delete", "b/k"],
+                 ["d1", "execute", "bd", "--command", "DELETE FROM fotos_comunidad"],
+                 ["d1", "execute", "bd", "--command", "SELECT 1; DROP TABLE fotos_comunidad"],
+                 ["d1", "execute", "bd", "--file", "x.sql"], ["pages", "deploy", "out"]):
+        try:
+            _solo_lectura(malo)
+        except ValueError:
+            continue
+        raise AssertionError(f"debía rechazar {malo}")
+    _solo_lectura(["d1", "execute", "bd", "--local", "--json", "--command", SQL_APROBADAS])
+    _solo_lectura(["r2", "object", "get", "b/k", "--file", "x", "--local"])
+    assert "UPDATE" not in SQL_APROBADAS.upper() and SQL_APROBADAS.lstrip().upper().startswith("SELECT")
+    # 2) parseo, con líneas de log delante y detrás (como las deja wrangler)
+    fila = {"id": "AMX-AAAAAA-1", "folio": "AMX-AAAAAA", "n": 1, "arma_id": 280, "firma": "Ana",
+            "github": "ana-gh", "clave": "280/AMX-AAAAAA-1", "tipo": "image/jpeg", "bytes": 16,
+            "creado": "2026-12-07T10:00:00Z", "actualizado": "2026-12-08T09:00:00Z"}
+    salida = ("\n ⛅️ wrangler 4.x\n[wrangler:info] Resource location: local\n"
+              + json.dumps([{"results": [fila], "success": True, "meta": {}}]) + "\n")
+    assert parsear_d1(salida) == [fila]
+    assert parsear_d1(json.dumps([{"results": [], "success": True}])) == []
+    try:
+        parsear_d1("sin json [no es]")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("debía fallar sin JSON de D1")
+    # 3) tipo real por bytes mágicos
+    assert tipo_real(b"\xff\xd8\xff\xe0" + b"0" * 12) == "image/jpeg"
+    assert tipo_real(b"\x89PNG\r\n\x1a\n" + b"0" * 8) == "image/png"
+    assert tipo_real(b"RIFF\0\0\0\0WEBPVP8 ") == "image/webp"
+    assert tipo_real(b"<html>") is None
+    # 4) idempotencia, con un wrangler de mentira
+    jpg = b"\xff\xd8\xff\xe0" + b"j" * 12
+    llamadas = []
+
+    def falso(args):
+        llamadas.append(list(args))
+        if args[0] == "d1":
+            return "[wrangler:info] x\n" + json.dumps([{"results": [fila], "success": True}])
+        Path(args[args.index("--file") + 1]).write_bytes(jpg)
+        return ""
+
+    carpeta = Path(tempfile.mkdtemp(prefix="comunidad-autocheck-"))
+    try:
+        t, s = comunidad(carpeta, "--local", wrangler=falso)
+        assert t == ["AMX-AAAAAA-1"] and not s, (t, s)
+        assert (carpeta / "280.jpg").read_bytes() == jpg
+        reg = json.loads((carpeta / MANIFIESTO_COMUNIDAD).read_text("utf-8"))
+        assert len(reg) == 1 and reg[0]["firma"] == "Ana" and reg[0]["github"] == "ana-gh" \
+            and reg[0]["folio"] == "AMX-AAAAAA" and reg[0]["fecha"] == "2026-12-08" and reg[0]["id"] == 280
+        assert all("--local" in c and "--remote" not in c for c in llamadas)
+        n = len(llamadas)
+        t, s = comunidad(carpeta, "--local", wrangler=falso)         # segunda corrida: nada nuevo
+        assert t == [] and s == [("AMX-AAAAAA-1", "ya traída")], (t, s)
+        assert sum(1 for c in llamadas[n:] if c[0] == "r2") == 0, "no debe volver a bajar la foto"
+        assert len(json.loads((carpeta / MANIFIESTO_COMUNIDAD).read_text("utf-8"))) == 1
+        # otra foto de la misma arma: no pisa la que está en espera
+        otra = dict(fila, id="AMX-BBBBBB-1", folio="AMX-BBBBBB", firma="Beto")
+        falso2 = lambda a: json.dumps([{"results": [otra], "success": True}]) if a[0] == "d1" else falso(a)
+        t, s = comunidad(carpeta, "--local", wrangler=falso2)
+        assert t == [] and s == [("AMX-BBBBBB-1", "ya hay otro origen")], (t, s)
+        assert (carpeta / "280.jpg").read_bytes() == jpg
+        # tamaño que no cuadra con D1: se descarta y no deja nada
+        mala = dict(fila, id="AMX-CCCCCC-1", arma_id=281, bytes=999)
+        falso3 = lambda a: json.dumps([{"results": [mala], "success": True}]) if a[0] == "d1" else falso(a)
+        t, s = comunidad(carpeta, "--local", wrangler=falso3)
+        assert t == [] and s == [("AMX-CCCCCC-1", "no cuadra")] and not list(carpeta.glob("281.*")), (t, s)
+        # --lista no baja nada
+        nueva = dict(fila, id="AMX-DDDDDD-1", arma_id=282)
+        falso4 = lambda a: json.dumps([{"results": [nueva], "success": True}]) if a[0] == "d1" else falso(a)
+        comunidad(carpeta, "--local", lista=True, wrangler=falso4)
+        assert not list(carpeta.glob("282.*"))
+    finally:
+        shutil.rmtree(carpeta, ignore_errors=True)
+    print("traer.py comunidad: autocheck OK")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "listar":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    if len(sys.argv) >= 2 and sys.argv[1] == "autocheck":
+        autocheck()
+    elif len(sys.argv) >= 2 and sys.argv[1] == "comunidad":
+        if "--local" in sys.argv and "--remote" in sys.argv:
+            sys.exit("--local y --remote a la vez no: elige uno")
+        modo = "--remote" if "--remote" in sys.argv else "--local"
+        carpeta = sys.argv[sys.argv.index("--carpeta") + 1] if "--carpeta" in sys.argv else None
+        comunidad(carpeta, modo, lista="--lista" in sys.argv, reemplazar="--reemplazar" in sys.argv)
+    elif len(sys.argv) >= 3 and sys.argv[1] == "listar":
         listar(sys.argv[2])
     elif len(sys.argv) >= 4 and sys.argv[1] == "bajar":
         bajar(sys.argv[2], sys.argv[3])

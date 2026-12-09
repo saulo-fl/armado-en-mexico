@@ -113,6 +113,13 @@ crédito** (la firma que eligió). El autor conserva su derecho de autor; lo que
 esa licencia. Antes de publicarse, la foto pasa por revisión y se vuelve a codificar en el
 navegador de quien la sube, así que no conserva su ubicación ni los datos de su cámara.
 
+**Cómo se acredita.** Bajo la foto de la ficha sale «Foto: *firma* · CC BY-SA 4.0», con la
+firma enlazada a `github.com/<usuario>` si quien la aportó dio su usuario de GitHub. Además,
+la sección «Fotos de la comunidad» de [armado.mx/aporta-fotos](https://armado.mx/aporta-fotos)
+lista todas las fotos aportadas con su autor. En el repositorio el crédito vive por id de arma
+en `src/data/data-fotos-creditos.js`; si reutilizas una de estas fotos, conserva su crédito y
+la licencia.
+
 Si alguien pide retirar una foto aportada, se borra del servidor y de la ficha. Lo que ya
 estuvo publicado en `public/imagenes/` **queda en el historial de git**: una licencia
 CC BY-SA no es revocable para quien ya recibió la copia, y no prometemos lo contrario.
