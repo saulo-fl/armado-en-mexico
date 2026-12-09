@@ -52,7 +52,7 @@
     "99": 13,
     "103": 3,
     "112": 2,
-    "113": 1,
+    "113": 6,
     "122": 1,
     "124": 25,
     "126": 38,
@@ -76,6 +76,7 @@
     "149": 13,
     "150": 4,
     "159": 24,
+    "160": 10,
     "162": 5,
     "165": 4,
     "166": 5,
@@ -86,6 +87,7 @@
     "179": 6,
     "180": 5,
     "181": 8,
+    "182": 1,
     "184": 1,
     "191": 1,
     "192": 15,
@@ -126,6 +128,7 @@
     "248": 5,
     "251": 1,
     "252": 5,
+    "254": 20,
     "255": 2,
     "256": 6,
     "264": 9,
@@ -223,6 +226,7 @@
     "149": 33498.38,
     "150": 33209.6,
     "159": 88943.96,
+    "160": 51218.54,
     "162": 38510.58,
     "165": 20376.25,
     "166": 22640.28,
@@ -233,6 +237,7 @@
     "179": 10687.93,
     "180": 15779.95,
     "181": 11600.74,
+    "182": 17211.23,
     "184": 17211.23,
     "191": 29563.82,
     "192": 7433.17,
@@ -248,7 +253,7 @@
     "207": 30090.78,
     "208": 30090.78,
     "209": 25759.1,
-    "211": 19341.27,
+    "211": 15646.33,
     "214": 17044.9,
     "216": 12369.47,
     "217": 12417.5,
@@ -273,6 +278,7 @@
     "248": 35536.19,
     "251": 46964.12,
     "252": 193193.22,
+    "254": 46977.24,
     "255": 193193.22,
     "256": 20185.66,
     "264": 11863.1,
@@ -297,50 +303,7 @@
     1.004859,
     1.00227
   ],
-  "sinFicha": [
-    {
-      "idx": 25,
-      "name": "RIFLE 30-06SPRG WEATHERBY VANGUARD OBSID",
-      "priceN": 17211.23,
-      "qty": 1,
-      "desc": "RIFLE DE CERROJO MARCA WEATHERBY, MODELO VANGUARD OBSIDIAN O VANGUARD, CALIBRE .30-06 SPRG, CULATA SINTÉTICA, CAÑÓN DE 2"
-    },
-    {
-      "idx": 67,
-      "name": "SUBAMETRALLADORA CAL.9 mm CESKASCOR EVO3",
-      "priceN": 42450.53,
-      "qty": 5,
-      "desc": "SUBAMETRALLADORA AUTOMATICA CALIBRE 9X19 MM, LARGO DEL CAÑON DE 8” , MARCA CESKA ZBROJOVKA, MODELO CZ SCORPION EVO 3 A1,"
-    },
-    {
-      "idx": 76,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.B5.25SL.SPR.76",
-      "priceN": 72772.33,
-      "qty": 10,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO B5.25SL (SPORTER LAMINADA), VERSION CULATA AJUSTABLE, CULATA "
-    },
-    {
-      "idx": 77,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.B5.25S.MAD.71",
-      "priceN": 56438.99,
-      "qty": 10,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO B5.25S (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMA"
-    },
-    {
-      "idx": 78,
-      "name": "ESC.SBP.2C.CAL12.BROWNING.B5.25S.AJU.76C",
-      "priceN": 56438.99,
-      "qty": 10,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO B5.25S (SPORTER), VERSION CULATA AJUSTABLE, CULATA Y GUARDAMA"
-    },
-    {
-      "idx": 89,
-      "name": "ESCOPETA CAL.12 FRANCHI AFFINITY3 LIN/SP",
-      "priceN": 26393.84,
-      "qty": 8,
-      "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA FRANCHI, MODELO AFFINITY 3. LÍNEA SPORTING, CAÑÓN DE 30” . INCLUYE MANUAL DE USU"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 9,
@@ -361,11 +324,42 @@
       "precio": 12308.36,
       "ultimo": 11600.74,
       "motivo": "encadenado"
+    },
+    {
+      "fichaId": 160,
+      "dcamRef": "ESC. SOB. BROWNING B525 SPORTER",
+      "renglon": "ESC.SBP.2C.CAL12.BROWNING.B5.25SL.SPR.76",
+      "precio": 72772.33,
+      "ultimo": 51218.54,
+      "motivo": "encadenado"
+    },
+    {
+      "fichaId": 254,
+      "dcamRef": "ESC.S.2C,BROWNING.CAL.12.B5.25S.MAD.71CM",
+      "renglon": "ESC.SBP.2C.CAL12.BROWNING.B5.25S.MAD.71",
+      "precio": 56438.99,
+      "ultimo": 46977.24,
+      "motivo": "encadenado"
+    },
+    {
+      "fichaId": 211,
+      "dcamRef": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.S.N.",
+      "renglon": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.C.",
+      "precio": 19341.27,
+      "ultimo": 15646.33,
+      "motivo": "encadenado"
     }
   ],
   "totalPdf": 1382,
-  "totalMapped": 1338,
-  "excluidos": [],
+  "totalMapped": 1374,
+  "excluidos": [
+    {
+      "idx": 89,
+      "name": "ESCOPETA CAL.12 FRANCHI AFFINITY3 LIN/SP",
+      "priceN": 26393.84,
+      "qty": 8
+    }
+  ],
   "regresos": [
     {
       "idx": 104,
