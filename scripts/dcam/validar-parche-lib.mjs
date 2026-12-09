@@ -28,7 +28,10 @@ const JS = new Set(['src/data/data.js', 'src/data/data-precios.js', 'src/data/da
 const LIGAS = new Set(CATS.map((c) => `${S}ligas-${c}.json`));
 const REFS = new Set(CATS.map((c) => `${S}referencia-${c}.json`));
 const MAPEOS = new Set(CATS.map((c) => `mapeo-${c}.json`));
-export const PERMITIDOS = new Set([...JS, ...LIGAS, ...REFS, ...MAPEOS]);
+// Altas de arma sin historia (09-dic-2026): el solucionador no tiene red para buscar fuentes,
+// así que no escribe data-historias.js; anota aquí el id y la historia la escribe una persona.
+const PENDIENTES = `${S}historias-pendientes.json`;
+export const PERMITIDOS = new Set([...JS, ...LIGAS, ...REFS, ...MAPEOS, PENDIENTES]);
 // Callees permitidos, POR ARCHIVO (ronda 2: antes era una sola lista global y `_mh*` quedaba
 // "permitido" en los 4 .js aunque solo existe en data-municiones.js — minor de la revisión).
 // mk/mun/amx: constructores de ficha de data.js/data-municiones.js/data-accesorios.js.
@@ -578,6 +581,12 @@ function jsonMalo(ruta, texto) {
   if (LIGAS.has(ruta)) {
     if (!esObjetoPlano(j)) return [`${ruta}: no es un objeto`];
     return Object.values(j).every(esEntero) ? [] : [`${ruta}: una liga no es entero ni null`];
+  }
+
+  if (ruta === PENDIENTES) {
+    if (!Array.isArray(j) || j.length > 50) return [`${ruta}: no es una lista de hasta 50 ids`];
+    if (!j.every((v) => Number.isInteger(v) && v > 0)) return [`${ruta}: un id no es entero positivo`];
+    return new Set(j).size === j.length ? [] : [`${ruta}: id repetido`];
   }
 
   if (REFS.has(ruta)) {

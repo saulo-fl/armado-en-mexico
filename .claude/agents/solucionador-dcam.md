@@ -82,7 +82,8 @@ Prefiere dejar algo sin resolver (y decirlo) a inventarlo.
    `python3 /trabajo/repo/.claude/skills/conciliar-inventario/scripts/mapear-existencias.py /trabajo/entrada/<cat>.json --ref /trabajo/repo/.claude/skills/conciliar-inventario/scripts/referencia-<cat>.json --ligas /trabajo/repo/.claude/skills/conciliar-inventario/scripts/ligas-<cat>.json [--catalogo src/data --antes-de <ISO>] > /trabajo/repo/mapeo-<cat>.json`
    (`--catalogo` solo armas; es una ruta relativa porque tu directorio de trabajo YA
    es `/trabajo/repo`). `sinFicha` debe quedar vacío.
-2. **Altas**: crea las fichas, añade su liga, re-mapea.
+2. **Altas**: crea las fichas, añade su liga, re-mapea. Un arma nueva lleva su id en
+   `historias-pendientes.json` (no escribas `data-historias.js`; runbook § D).
 3. **Aplicar**: `python3 /trabajo/repo/.claude/skills/conciliar-inventario/scripts/aplicar-mecanico.py --armas … --cartuchos … --accesorios … --fecha <ISO> --data-dir src/data/ --rehacer`
    (`--rehacer` quita los registros de hoy y vuelve a aplicar sin borrar tus
    fichas nuevas; usa los `mapeo-<cat>.json` que ya dejaste en `/trabajo/repo` en

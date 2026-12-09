@@ -54,6 +54,15 @@ test('ligas: solo enteros o null', () => {
   assert.ok(compararArchivo(r, '{}', '{"MODELO X": "52"}').length > 0);
 });
 
+test('historias-pendientes: lista de ids enteros positivos sin repetir', () => {
+  const r = '.claude/skills/conciliar-inventario/scripts/historias-pendientes.json';
+  assert.deepEqual(compararArchivo(r, '[]\n', '[289]\n'), []);
+  assert.deepEqual(compararArchivo(r, '[289]\n', '[]\n'), []);
+  for (const malo of ['{"289": 1}', '["289"]', '[289, 289]', '[0]', '[1.5]', 'no json', JSON.stringify(Array.from({ length: 51 }, (_, i) => i + 1))]) {
+    assert.ok(compararArchivo(r, '[]\n', malo).length > 0, malo);
+  }
+});
+
 // El brief original probaba "archivos nuevos/renombrados/binarios/cambios de modo" vía
 // leerDiff (ya no existe: el validador no lee diffs). Equivalentes con la firma nueva:
 test('archivo fuera de la lista se rechaza', () => {
