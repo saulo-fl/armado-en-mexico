@@ -29,6 +29,7 @@ function AdminShell({ onLogout, children, tab, setTab, stats }) {
     { id: 'reviews',    label: 'RESEÑAS',      badge: stats.reviews },
     { id: 'reports',    label: 'DENUNCIAS',    badge: stats.reports },
     { id: 'reportesWeb', label: 'REPORTES WEB', badge: stats.reportesWeb || null },
+    { id: 'fotos',      label: 'FOTOS',        badge: stats.fotos || null },
     { id: 'catalog',    label: 'CATÁLOGO',     badge: null },
     { id: 'manuales',   label: 'INVENTARIOS',  badge: stats.manuales || null },
     { id: 'favorites',  label: 'FAVORITOS',    badge: null },
@@ -48,8 +49,8 @@ function AdminShell({ onLogout, children, tab, setTab, stats }) {
       }}>
         <div style={{
           maxWidth: 1400, margin: '0 auto',
-          padding: '0 28px', height: 64,
-          display: 'flex', alignItems: 'center', gap: 24,
+          padding: '8px 28px', minHeight: 64,
+          display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
         }}>
           <div style={{
             fontFamily: 'Oswald, sans-serif', fontWeight: 700,
@@ -72,11 +73,13 @@ function AdminShell({ onLogout, children, tab, setTab, stats }) {
               letterSpacing: '0.18em',
             }}>ADMIN</span>
           </div>
-          <div style={{ display: 'flex', gap: 4, flex: 1, justifyContent: 'center' }}>
+          {/* Con 12 pestañas la barra no cabe en una pantalla estrecha: se desplaza por dentro
+              (y baja a su propia fila) en vez de ensanchar toda la página. */}
+          <div style={{ display: 'flex', gap: 4, flex: '1 1 520px', minWidth: 0, justifyContent: 'safe center', overflowX: 'auto' }}>
             {tabs.map(t => (
               <button key={t.id} onClick={() => setTab(t.id)} style={{
                 background: 'none', border: 'none', cursor: 'pointer',
-                padding: '8px 16px',
+                padding: '8px 12px', flexShrink: 0, whiteSpace: 'nowrap',
                 fontFamily: 'Oswald, sans-serif',
                 fontSize: 13, fontWeight: 600,
                 letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -988,23 +991,28 @@ function AdminApp() {
   // (eso solo quita la etiqueta NUEVO). Viven solo en D1 y se piden aparte (no están en Store).
   const [reportesWeb, setReportesWeb] = useState(0);
   const contarReportesWeb = (data) => setReportesWeb(contarAbiertosWeb(data.conteo));
+  // Fotos de la comunidad por revisar (#536): solo viven en D1/R2, igual que los reportes web.
+  const [fotosPendientes, setFotosPendientes] = useState(0);
+  const contarFotos = (data) => setFotosPendientes(((data && data.conteo) || {}).pendiente || 0);
 
   useEffect(() => window.Store.onChange(() => setStats(leerStats())), []);
   useEffect(() => {
     sincronizarReportesWebUnaVez()
       .then(() => window.Store.reportesWeb('abiertos'))
       .then((r) => { if (r.ok) contarReportesWeb(r.data || {}); });
+    window.Store.fotosComunidad('pendiente').then((r) => { if (r.ok) contarFotos(r.data); });
   }, []);
 
   return (
     <AdminShell
       // Cierra la sesión de Cloudflare Access (borra la cookie CF_Authorization).
       onLogout={() => { window.location.href = '/cdn-cgi/access/logout'; }}
-      tab={tab} setTab={setTab} stats={Object.assign({}, stats, { reportesWeb })}
+      tab={tab} setTab={setTab} stats={Object.assign({}, stats, { reportesWeb, fotos: fotosPendientes })}
     >
       {tab === 'reviews'  && <ReviewsTab />}
       {tab === 'reports'  && <ReportsTab />}
       {tab === 'reportesWeb' && <ReportesWebTab onConteo={contarReportesWeb} />}
+      {tab === 'fotos'    && <FotosTab onConteo={contarFotos} />}
       {tab === 'catalog'  && <CatalogTab onEdit={(a, mode) => setEditing({ arma: a, mode })} />}
       {tab === 'manuales' && <ManualesTab />}
       {tab === 'favorites'&& <FavoritesTab />}
@@ -1415,6 +1423,163 @@ function ReportesWebTab({ onConteo }) {
   );
 }
 window.ReportesWebTab = ReportesWebTab;
+
+// ════════════════════════════════════════════════════════════════
+// FOTOS — fotos de arma aportadas por la comunidad (#536). Llegan por
+// POST /api/append/fotos al R2 privado; aquí se ven junto a la foto actual de
+// la ficha y se aprueban o se rechazan con un motivo de la lista fija
+// (functions/api/admin/fotos.js). Aprobar no publica nada: la foto entra al
+// catálogo por el pipeline de fotos-producto, en un PR.
+// ════════════════════════════════════════════════════════════════
+const FOTO_ESTADO = {
+  pendiente: { label: 'PENDIENTE', color: P.amber },
+  aprobada:  { label: 'APROBADA',  color: P.green },
+  rechazada: { label: 'RECHAZADA', color: P.red },
+  retirada:  { label: 'RETIRADA',  color: P.textDim },
+};
+const FOTO_ERROR = {
+  no_moderable: 'otra persona ya decidió esta foto; se recarga la lista',
+  motivo_invalido: 'elige un motivo de la lista',
+  sin_backend: 'el servidor no tiene D1 o R2 conectados',
+  sin_conexion_o_sesion: 'sin conexión o la sesión de Access caducó',
+};
+const errorFoto = (e) => (e && (FOTO_ERROR[e] || e)) || '';
+
+function FotosTab({ onConteo }) {
+  const [filtro, setFiltro] = useState('pendiente');
+  const [datos, setDatos] = useState({ fotos: [], conteo: {}, motivos: {} });
+  const [estado, setEstado] = useState({ kind: 'cargando' });
+  const [ocupado, setOcupado] = useState('');
+  const [motivos, setMotivos] = useState({});   // id → motivo elegido en el desplegable
+
+  const cargar = async (f = filtro) => {
+    const r = await window.Store.fotosComunidad(f);
+    if (r.ok) {
+      setDatos(r.data);
+      setEstado({ kind: 'listo' });
+      if (onConteo) onConteo(r.data || {});
+    } else {
+      setEstado({ kind: 'error', error: r.error });
+    }
+  };
+  useEffect(() => { cargar(filtro); }, [filtro]);
+
+  const actuar = async (accion, foto, motivo) => {
+    setOcupado(accion + foto.id);
+    const r = await window.Store.accionFotoComunidad(accion, foto.id, motivo);
+    setOcupado('');
+    if (!r.ok) alert('No se pudo (' + errorFoto(r.error) + ').');
+    await cargar();
+  };
+  const aprobar = (f) => actuar('aprobar', f);
+  const rechazar = (f) => {
+    const m = motivos[f.id];
+    if (!m) { alert('Elige primero el motivo del rechazo.'); return; }
+    if (!confirm('Rechazar esta foto borra la imagen del servidor. ¿Seguir?')) return;
+    actuar('rechazar', f, m);
+  };
+  const retirar = (f) => {
+    if (!confirm('Retirar borra la imagen del servidor (el autor lo pidió o hubo un problema). Si ya se publicó, la ficha hay que revertirla en un PR. ¿Seguir?')) return;
+    actuar('retirar', f);
+  };
+
+  const c = datos.conteo || {};
+  const filtros = [
+    ['pendiente', 'Pendientes', c.pendiente || 0],
+    ['aprobada', 'Aprobadas', c.aprobada || 0],
+    ['rechazada', 'Rechazadas', c.rechazada || 0],
+    ['retirada', 'Retiradas', c.retirada || 0],
+    ['todas', 'Todas', Object.values(c).reduce((a, b) => a + b, 0)],
+  ];
+  const lista = datos.motivos || {};
+  const mono = { fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: P.textDim };
+  const etq = { fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: P.textMuted, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 };
+  const marco = { background: '#fff', border: `1px solid ${P.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', height: 220, overflow: 'hidden' };
+  const imagen = { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' };
+
+  return (
+    <div>
+      <SectionHead title="Fotos de la comunidad" sub={`${c.pendiente || 0} por revisar · ${c.aprobada || 0} aprobadas · llegan del formulario de armado.mx, sin cuenta`} />
+      <p style={txtMuted}>
+        La foto aportada se ve a la izquierda y la que tiene hoy la ficha, a la derecha. Revisa: de perfil con el cañón a la derecha,
+        el modelo y el acabado exactos, fondo liso, sin manos ni número de serie visible. Aprobar no publica nada: la foto entra
+        al catálogo con el flujo de fotos-producto. Rechazar o retirar borra la imagen del servidor. El correo solo se ve aquí.
+      </p>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
+        {filtros.map(([id, label, n]) => (
+          <button key={id} onClick={() => setFiltro(id)} style={Object.assign({}, btnGhost, filtro === id ? { color: P.amber, borderColor: P.amber } : {})}>
+            {label} ({n})
+          </button>
+        ))}
+      </div>
+
+      {estado.kind === 'cargando' && <p style={txtMuted}>Cargando…</p>}
+      {estado.kind === 'error' && <p style={Object.assign({}, txtMuted, { color: P.red })}>No se pudieron leer las fotos ({errorFoto(estado.error)}).</p>}
+      {estado.kind === 'listo' && datos.fotos.length === 0 && <p style={txtMuted}>No hay fotos en esta vista.</p>}
+
+      {datos.fotos.map((f) => {
+        const est = FOTO_ESTADO[f.estado] || { label: f.estado, color: P.textDim };
+        const arma = (window.DB || []).find((a) => a.id === f.arma_id);
+        const actual = arma && !window.armaSinFoto(arma) ? '/' + arma.img.replace(/^\//, '') : null;
+        const pendiente = f.estado === 'pendiente';
+        return (
+          <div key={f.id} style={{ background: P.bgCard, border: `1px solid ${P.border}`, padding: 14, marginBottom: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap', marginBottom: 9 }}>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '2px 7px', color: '#000', background: est.color }}>{est.label}</span>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 14, color: P.text, letterSpacing: '0.04em' }}>{arma ? arma.nombre : 'Arma #' + f.arma_id}</span>
+              <span style={{ flex: 1 }} />
+              <span style={mono}>{f.id} · {String(f.creado || '').slice(0, 16).replace('T', ' ')} UTC</span>
+            </div>
+            <div style={Object.assign({}, mono, { marginBottom: 10, overflowWrap: 'anywhere' })}>
+              Firma: <b style={{ color: P.text }}>{f.firma}</b>
+              {f.github ? <> · <a href={'https://github.com/' + f.github} target="_blank" rel="noopener noreferrer" style={{ color: P.amber }}>@{f.github} ↗</a></> : ''} · {f.email || 'sin correo'} · {Math.round((f.bytes || 0) / 1024)} KB
+              {f.nota ? <div style={{ marginTop: 4, color: P.text, whiteSpace: 'pre-wrap' }}>Nota: {f.nota}</div> : null}
+              {f.motivo && f.estado !== 'aprobada' ? <div style={{ marginTop: 4 }}>Motivo: {lista[f.motivo] || f.motivo}</div> : null}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12, marginBottom: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={etq}>Aportada</div>
+                <div style={marco}>
+                  {f.tiene_imagen
+                    ? <img src={window.Store.fotoComunidadUrl(f.id)} alt={'Foto aportada para ' + (arma ? arma.nombre : f.arma_id)} style={imagen} loading="lazy" />
+                    : <span style={Object.assign({}, mono, { color: '#555' })}>imagen borrada del servidor</span>}
+                </div>
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={etq}>Foto actual de la ficha</div>
+                <div style={marco}>
+                  {actual
+                    ? <img src={actual} alt={'Foto actual de ' + arma.nombre} style={imagen} loading="lazy" />
+                    : <span style={Object.assign({}, mono, { color: '#555' })}>la ficha no tiene foto</span>}
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' }}>
+              {pendiente && <>
+                <select value={motivos[f.id] || ''} onChange={(e) => setMotivos(Object.assign({}, motivos, { [f.id]: e.target.value }))}
+                  aria-label="Motivo del rechazo" style={Object.assign(selStyle(), { width: 'auto', maxWidth: '100%', flex: '1 1 220px' })}>
+                  <option value="">Motivo del rechazo…</option>
+                  {Object.entries(lista).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+                <button onClick={() => rechazar(f)} disabled={!!ocupado} style={btnDanger}>
+                  {ocupado === 'rechazar' + f.id ? 'Rechazando…' : 'Rechazar'}
+                </button>
+                <button onClick={() => aprobar(f)} disabled={!!ocupado} style={btnPrimary}>
+                  {ocupado === 'aprobar' + f.id ? 'Aprobando…' : 'Aprobar'}
+                </button>
+              </>}
+              {f.estado === 'aprobada' &&
+                <button onClick={() => retirar(f)} disabled={!!ocupado} style={btnDanger}>
+                  {ocupado === 'retirar' + f.id ? 'Retirando…' : 'Retirar'}
+                </button>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+window.FotosTab = FotosTab;
 
 // ════════════════════════════════════════════════════════════════
 // BULK IMPORT (CSV) — añadir/modificar masivamente con hojas de datos

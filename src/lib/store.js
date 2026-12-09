@@ -502,6 +502,36 @@
       } catch (e) { return { ok: false, status: 0, error: 'sin_conexion_o_sesion' }; }
     },
 
+    // ─── FOTOS DE LA COMUNIDAD (#536) ──────────────────────
+    // Solo el admin (Cloudflare Access). Lista, aprobar, rechazar con motivo y retirar:
+    // functions/api/admin/fotos.js. La imagen se pide con fotoComunidadUrl(id).
+    fotoComunidadUrl(id) {
+      return REMOTE.base + '/admin/fotos?imagen=1&id=' + encodeURIComponent(id);
+    },
+    async fotosComunidad(estado) {
+      if (!REMOTE.enabled) return { ok: false, status: 0, error: 'sin_backend' };
+      try {
+        const res = await fetch(REMOTE.base + '/admin/fotos?estado=' + encodeURIComponent(estado || 'pendiente'), { credentials: 'include' });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        return res.ok ? { ok: true, data } : { ok: false, status: res.status, error: data.error || 'http_' + res.status };
+      } catch (e) { return { ok: false, status: 0, error: 'sin_conexion_o_sesion' }; }
+    },
+    async accionFotoComunidad(accion, id, motivo) {
+      if (!REMOTE.enabled) return { ok: false, status: 0, error: 'sin_backend' };
+      try {
+        const res = await fetch(REMOTE.base + '/admin/fotos', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accion, id, motivo }), credentials: 'include',
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        return res.ok && data.ok !== false
+          ? { ok: true, data }
+          : { ok: false, status: res.status, error: data.error || 'http_' + res.status, data };
+      } catch (e) { return { ok: false, status: 0, error: 'sin_conexion_o_sesion' }; }
+    },
+
     // ─── DENUNCIAS DE CONTENIDO ────────────────────────────
     async addReport(rep) {
       const item = {

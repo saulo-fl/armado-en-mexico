@@ -7752,3 +7752,124 @@
 .amx-v2 .amx-reporte-exito p:last-child { margin-bottom: 0; }
 .amx-v2 .amx-reporte-exito-tit { font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px; color: var(--sello-civil); }
 .amx-v2 .amx-reporte-exito a { color: var(--manila-tinta); text-underline-offset: 3px; }
+
+/* ══════════════════════════════════════════════════════════════
+   APORTA FOTOS (#536) — el aviso de la ficha, /aporta-fotos y el formulario.
+   Reutiliza los renglones del reporte (.amx-reporte*, .amx-renglon*) y los botones de
+   ReportarError; aquí solo lo propio: el aviso, la lista de armas y las vistas previas.
+   ══════════════════════════════════════════════════════════════ */
+.amx-v2 .amx-foto-aviso {
+  margin: var(--e4) 0 0;
+  padding: 12px 14px;
+  background: var(--oficio);
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--alerta);
+  border-radius: 3px;
+  color: var(--oficio-tinta-2);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.amx-v2 .amx-foto-aviso-tit { display: block; font-family: Archivo, sans-serif; font-size: 15px; color: var(--manila-tinta); }
+.amx-v2 .amx-foto-aviso-texto { margin: 6px 0 10px; }
+.amx-v2 .amx-foto-aviso .amx-reportar-error-boton { text-decoration: none; }
+.amx-v2 .amx-aporta { max-width: 860px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.amx-v2 .amx-aporta-entrada { max-width: 68ch; margin: var(--e3) 0 var(--e4); font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--manila-tinta); }
+.amx-v2 .amx-aporta-seccion { margin: 0 0 var(--e5); min-width: 0; }
+.amx-v2 .amx-aporta-h2 { margin: 0 0 var(--e2, 8px); font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--manila-tinta); }
+.amx-v2 .amx-aporta-caja {
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--oficio);
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  color: var(--oficio-tinta-2);
+}
+.amx-v2 .amx-aporta-caja > .amx-aporta-entrada { margin-top: 0; }
+.amx-v2 .amx-aporta-caja .amx-aporta-seccion { padding-top: var(--e4); border-top: 1px dashed var(--oficio-tinta-2); }
+.amx-v2 .amx-aporta-caja .amx-aporta-seccion:last-of-type { margin-bottom: var(--e4); }
+.amx-v2 .amx-aporta-specs-caja { min-width: 0; }
+.amx-v2 .amx-aporta-specs { margin: var(--e3) 0 0; padding-inline-start: 22px; font-family: var(--sans); font-size: 14.5px; line-height: 1.55; }
+.amx-v2 .amx-aporta-specs li + li { margin-top: 8px; }
+.amx-v2 .amx-aporta-specs b { color: var(--manila-tinta); }
+.amx-v2 .amx-aporta-ejemplos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); margin-top: var(--e4); }
+.amx-v2 .amx-aporta-ejemplo { margin: 0; min-width: 0; }
+.amx-v2 .amx-aporta-ejemplo .amx-polaroid { transform: none; }
+.amx-v2 .amx-aporta-ejemplo figcaption { margin-top: 8px; font-family: var(--sans); font-size: 13.5px; line-height: 1.45; color: var(--oficio-tinta-2); }
+.amx-v2 .amx-aporta-ejemplo.es-bien figcaption b { color: var(--sello-civil); }
+.amx-v2 .amx-aporta-ejemplo.es-mal figcaption b { color: var(--sello-restr); }
+.amx-v2 .amx-aporta-filtros { margin-top: var(--e3); }
+.amx-v2 .amx-aporta-lista { list-style: none; margin: var(--e2, 8px) 0 var(--e3); padding: 0; border-top: 1px solid var(--hair); }
+.amx-v2 .amx-aporta-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2, 8px) var(--e3);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.amx-v2 .amx-aporta-fila-datos { display: grid; gap: 3px; min-width: 0; flex: 1 1 240px; }
+.amx-v2 .amx-aporta-fila-nombre { font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px; color: var(--manila-tinta); overflow-wrap: anywhere; }
+.amx-v2 .amx-aporta-fila-meta { font-family: var(--sans); font-size: 13px; color: var(--oficio-tinta-2); }
+.amx-v2 .amx-aporta-fila-motivos { display: flex; flex-wrap: wrap; gap: 6px; }
+.amx-v2 .amx-aporta-motivo {
+  padding: 1px 7px;
+  border: 1px solid var(--oficio-tinta-2);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--oficio-tinta-2);
+}
+.amx-v2 .amx-aporta-motivo.es-falta { border-color: var(--sello-restr); color: var(--sello-restr); }
+.amx-v2 .amx-aporta :focus-visible { outline: 3px solid var(--manila-tinta); outline-offset: 3px; }
+.amx-v2 .amx-foto-fotos { margin-top: var(--e3); }
+.amx-v2 .amx-foto-elegir {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  margin-top: var(--e2, 8px);
+  padding: 10px 14px;
+  border: 1.5px dashed var(--manila-tinta);
+  border-radius: 3px;
+  font-family: Archivo, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--manila-tinta);
+  cursor: pointer;
+}
+.amx-v2 .amx-foto-elegir.es-inactivo { opacity: .55; cursor: not-allowed; }
+/* El input real queda visible para teclado y lector de pantalla, pero sin su caja nativa. */
+.amx-v2 .amx-foto-elegir input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.amx-v2 .amx-foto-elegir:focus-within { outline: 3px solid var(--manila-tinta); outline-offset: 3px; }
+.amx-v2 .amx-foto-subidas { list-style: none; margin: var(--e3) 0 0; padding: 0; display: grid; gap: var(--e2, 8px); }
+.amx-v2 .amx-foto-subida {
+  display: flex;
+  gap: var(--e3);
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--hair);
+  border-radius: 3px;
+  min-width: 0;
+}
+.amx-v2 .amx-foto-subida.es-error { border-color: var(--sello-restr); }
+.amx-v2 .amx-foto-subida-img {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  background: var(--copia-placa, #eee);
+  overflow: hidden;
+}
+.amx-v2 .amx-foto-subida-img img { width: 100%; height: 100%; object-fit: contain; }
+.amx-v2 .amx-foto-subida-datos { display: grid; gap: 2px; justify-items: start; min-width: 0; font-family: var(--sans); font-size: 13px; color: var(--oficio-tinta-2); }
+.amx-v2 .amx-foto-subida-nombre { max-width: 100%; overflow-wrap: anywhere; font-weight: 600; color: var(--manila-tinta); }
+.amx-v2 .amx-foto-subida-ok { color: var(--sello-civil); }
+@media (max-width: 719px) {
+  .amx-v2 .amx-aporta-ejemplos { gap: var(--e3); }
+}
