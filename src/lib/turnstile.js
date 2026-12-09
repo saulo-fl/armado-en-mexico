@@ -18,7 +18,7 @@
   const SITEKEY_PRUEBA = '1x00000000000000000000AA';
   const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   // Las mismas que ACCIONES en functions/api/_turnstile.js (lo vigila reportes-web.test.mjs).
-  const ACCIONES = { reporte: 'reporte', resena: 'resena', denuncia: 'denuncia' };
+  const ACCIONES = { reporte: 'reporte', resena: 'resena', denuncia: 'denuncia', foto: 'foto' };
   let cargando = null;
 
   const esLocal = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname);

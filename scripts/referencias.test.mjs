@@ -29,7 +29,8 @@ const DEL_NAVEGADOR = new Set(['window', 'document', 'navigator', 'location', 'h
   'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame',
   'localStorage', 'sessionStorage', 'IntersectionObserver', 'ResizeObserver', 'MutationObserver', 'CustomEvent',
   'Intl', 'structuredClone', 'queueMicrotask', 'globalThis', 'undefined', 'NaN', 'Infinity',
-  'alert', 'confirm', 'prompt', 'Blob', 'FileReader', 'getComputedStyle']);
+  'alert', 'confirm', 'prompt', 'Blob', 'FileReader', 'getComputedStyle',
+  'createImageBitmap', 'Image', 'URLSearchParams']);
 
 const ast = (src) => parse(src, { sourceType: 'script', errorRecovery: true, plugins: ['jsx'] });
 

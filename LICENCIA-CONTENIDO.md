@@ -22,6 +22,7 @@ pieza, qué se concede y qué no.**
 | Inventarios oficiales | `public/inventarios/*.pdf` | Fuera del derecho de autor | Redistribuibles, sin exclusividad |
 | Fotos de producto y texturas | `public/imagenes/` | Los fabricantes y terceros | **Nada** |
 | Fotos de uso | `public/imagenes/usos/` | Sus autores (Pexels) | Licencia Pexels |
+| Fotos aportadas por la comunidad | `public/imagenes/` (las que se publiquen con crédito) | Sus autores | **CC BY-SA 4.0** |
 | Identidad del proyecto | logotipo, isotipo, retrato | Saulo Flores León | **Nada** — ver §7(e) |
 
 ---
@@ -102,6 +103,20 @@ Si haces un fork y lo publicas, **consigue las tuyas o bórralas**: el catálogo
 sin ellas — `window.isRealImage` vacía toda ruta que no exista y la interfaz dibuja su
 marcador. Ninguna foto ajena es necesaria para que el sitio compile y corra.
 
+### Fotos aportadas por la comunidad — de sus autores, CC BY-SA 4.0
+
+Desde diciembre de 2026 cualquiera puede aportar la foto de un arma que le falta al
+catálogo ([armado.mx/aporta-fotos](https://armado.mx/aporta-fotos)). Quien la aporta
+declara que **la foto es suya** y acepta que se publique bajo
+[**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/deed.es), **con su
+crédito** (la firma que eligió). El autor conserva su derecho de autor; lo que concede es
+esa licencia. Antes de publicarse, la foto pasa por revisión y se vuelve a codificar en el
+navegador de quien la sube, así que no conserva su ubicación ni los datos de su cámara.
+
+Si alguien pide retirar una foto aportada, se borra del servidor y de la ficha. Lo que ya
+estuvo publicado en `public/imagenes/` **queda en el historial de git**: una licencia
+CC BY-SA no es revocable para quien ya recibió la copia, y no prometemos lo contrario.
+
 ## 5 · Las fotografías de uso — banco libre
 
 `public/imagenes/usos/` son de **Pexels**, con licencia de uso libre incluido el
@@ -131,7 +146,8 @@ retrato rige además el artículo 87 de la Ley Federal del Derecho de Autor.
 2. **Quédate el catálogo** de `src/data/`: cítanos y compártelo igual (CC BY-SA 4.0).
 3. **Quédate los PDF** si te sirven. No son de nadie.
 4. **Borra o sustituye las fotos** de `public/imagenes/`, salvo las tres de `usos/`, que
-   solo piden el crédito. La app arranca igual.
+   solo piden el crédito, y las aportadas por la comunidad, que piden el crédito de su autor
+   y la misma licencia CC BY-SA 4.0. La app arranca igual.
 5. **Cámbiale el nombre y la identidad gráfica.** Es el término §7(c): un fork es
    bienvenido, solo tiene que llamarse de otra manera.
 

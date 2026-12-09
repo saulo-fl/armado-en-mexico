@@ -193,6 +193,43 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
 - **Local:** `wrangler pages dev` con `--binding TURNSTILE_SECRET=1x0000000000000000000000000000000AA`
   (clave de prueba oficial, siempre pasa).
 
+## Fotos de la comunidad (#536, dic-2026)
+
+`POST /api/append/fotos` recibe UNA foto de arma aportada por un visitante
+(`functions/api/_fotos.js`; plan en `Documentos de Proyecto/2026-12-06-fotos-comunidad-536-plan.md`).
+
+- **Formato:** el cuerpo es la imagen cruda (`image/jpeg|png|webp`, con `Content-Length`, de 20 KB a
+  15 MB); los campos van en la cabecera `X-Amx-Foto` (JSON con `encodeURIComponent`): `armaId`,
+  `firma`, `github?`, `email?`, `nota?`, `propia: true`, `licencia: true` y `turnstile`.
+- **Hasta 3 fotos por envío:** la primera paga Turnstile (acción `foto`) y devuelve `folio` +
+  `ticket`; las otras dos mandan `{armaId, folio, ticket}` durante 15 min. D1 guarda el SHA-256 del
+  ticket, no el ticket.
+- **CPU:** el cuerpo no se lee en JavaScript: pasa en stream a R2, y luego se piden a R2 sus primeros
+  12 bytes para comprobar el tipo real (lo que no cuadra se borra). El handler cuesta ~0.3 ms en
+  `bench:api`; leer 5 MB en JavaScript costaba ~8.5 ms en Node.
+- **Orden:** campos y tamaño declarado (gratis) → Turnstile o ticket → tope de 200 pendientes
+  (`503 cola_llena`, nunca se borra una pendiente) → R2 → tipo real → fila en `fotos_comunidad`. Si
+  D1 falla, se borra lo subido.
+- **Bucket R2 privado** `armado-fotos-comunidad`, binding `FOTOS` en `wrangler.toml`. **Tiene que
+  existir antes del deploy:** `wrangler r2 bucket create armado-fotos-comunidad`. Nada de ahí se
+  sirve en público.
+- **Tabla:** `scripts/sql/fotos-comunidad.sql` (aditiva). Sin ella: `503 fotos_no_disponible`.
+- **Admin** (`functions/api/admin/fotos.js`, con `requireAdmin`): `GET ?estado=pendiente|aprobada|
+  rechazada|retirada|todas`; `GET ?id=<id>&imagen=1` sirve la imagen desde R2 (`no-store`, CSP
+  `default-src 'none'`); `POST {accion:'aprobar'|'rechazar'|'retirar', id, motivo?|nota?}` con
+  escritura condicional. Rechazar exige un motivo de `MOTIVOS_RECHAZO`; rechazar y retirar **borran
+  la imagen de R2**. Aprobar no publica nada: la foto entra al catálogo por el pipeline de
+  `fotos-producto`, en un PR.
+- **Privacidad:** el correo solo vive en D1 y solo lo ve el admin; el ticket no sale nunca.
+- **Web (PR 3):** el formulario es `src/components/aporta-foto.jsx` (aviso en la ficha, `/aporta-fotos` y
+  `FormularioFoto`). **Cada foto se vuelve a codificar con un canvas a JPEG antes de enviarse**, que borra el
+  EXIF (GPS incluido): no hay camino de envío con el archivo original. Reduce a 4096 px de lado mayor y exige
+  ≥ 900 px; manda una petición por foto (`Content-Type: image/jpeg`, el cuerpo es el `Blob`). La pestaña
+  **FOTOS** de `src/admin.jsx` usa `Store.fotosComunidad` / `accionFotoComunidad` y pinta la imagen con
+  `GET /api/admin/fotos?imagen=1&id=…`; su insignia cuenta las pendientes. Prueba local: `wrangler pages dev out`
+  con `ALLOW_INSECURE_ADMIN=1` y el R2 simulado `FOTOS`; el objeto guardado en R2 no trae EXIF (comprobado con
+  una foto con GPS).
+
 ## Alta (una sola vez)
 
 Requisitos: [`wrangler`](https://developers.cloudflare.com/workers/wrangler/) y el repo ya

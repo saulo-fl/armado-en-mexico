@@ -135,6 +135,9 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
               </div>
               {window.ARMAS_FOTO_ILUSTRATIVA.includes(arma.id) &&
                 <p className="amx-copia-nota">Foto ilustrativa, el acabado del arma puede variar</p>}
+              {/* #536: si a esta ficha le falta una foto (o la que tiene no cumple), invita a
+                  aportarla. No pinta nada en las armas con foto buena. */}
+              <window.AvisoFoto arma={arma} onNav={onNav} />
             </div>
 
             <div className="amx-carpeta-ficha">
@@ -937,7 +940,7 @@ function SoporteDirectorio({ contenido, onNav }) {
       <ul>{contenido.correccion.fuentes.map((p, i) => <li key={i}>{p}</li>)}</ul>
 
       <div className="amx-soporte-directorio">
-        {[['legal', '§ Guía legal completa'], ['faq', '? Preguntas frecuentes']].map(([id, txt]) => (
+        {[['legal', '§ Guía legal completa'], ['faq', '? Preguntas frecuentes'], ['aporta-fotos', '◎ Aporta una foto']].map(([id, txt]) => (
           <button key={id} type="button" onClick={() => onNav && onNav(id)}>{txt} →</button>
         ))}
       </div>
@@ -1042,6 +1045,7 @@ function MenuScreen({ onNav, onTutorial }) {
     { sep: true },
     { id: 'legal', glyph: '§', title: 'Legalidad', desc: 'Trámite SEDENA y categorías legales' },
     { id: 'soporte', glyph: '◈', title: 'Soporte y normas', desc: 'Normas de la comunidad, denuncias y moderación' },
+    { id: 'aporta-fotos', glyph: '◎', title: 'Aporta fotos', desc: '¿Tienes un arma que falta en el catálogo? Mándanos su foto' },
     { id: 'faq', glyph: '?', title: 'Preguntas frecuentes', desc: 'Dudas comunes sobre armas y trámites' },
     { id: 'about', img: 'imagenes/isotipo-armado-v2.webp', title: 'Acerca de', desc: 'Sobre Armado en México y M&S' },
     { sep: true },
