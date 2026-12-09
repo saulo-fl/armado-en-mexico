@@ -7796,6 +7796,9 @@
   color: var(--oficio-tinta-2);
 }
 .amx-v2 .amx-aporta-caja > .amx-aporta-entrada { margin-top: 0; }
+/* Los enlaces dentro de la hoja de oficio heredaban el lila del tema oscuro: ~3:1 sobre el papel,
+   por debajo del 4.5:1 de WCAG. Van en la tinta de la hoja (13.19:1) con subrayado. */
+.amx-v2 .amx-aporta-caja a:not([class]) { color: var(--manila-tinta); text-decoration: underline; text-underline-offset: 2px; }
 .amx-v2 .amx-aporta-caja .amx-aporta-seccion { padding-top: var(--e4); border-top: 1px dashed var(--oficio-tinta-2); }
 .amx-v2 .amx-aporta-caja .amx-aporta-seccion:last-of-type { margin-bottom: var(--e4); }
 .amx-v2 .amx-aporta-specs-caja { min-width: 0; }
