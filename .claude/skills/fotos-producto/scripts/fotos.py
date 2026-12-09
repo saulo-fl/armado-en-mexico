@@ -652,6 +652,97 @@ def _poner_img(datajs, arma_id, ruta):
     return datajs, False
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Crédito de las fotos de la comunidad (#536, PR 4)
+# ─────────────────────────────────────────────────────────────────────────────
+# `traer.py comunidad` deja la procedencia de cada foto aprobada en
+# `fotos-fuente/procedencia-comunidad.json`. Cuando `aplicar` publica una foto que SALE de esa
+# carpeta y de ese registro, su crédito pasa a `src/data/data-fotos-creditos.js`, por id de
+# arma (no como campo del arma: D1 pisa window.DB al hidratar). Si la foto publicada es otra
+# (de fabricante, de otra persona), el crédito de esa arma se quita: ya no es la de la comunidad.
+
+CREDITOS = DATOS / "data-fotos-creditos.js"
+NL, CRLF = chr(10), chr(13) + chr(10)
+MANIFIESTO_COMUNIDAD = FUENTE / "procedencia-comunidad.json"
+
+
+def credito_de(r, manifiesto=None):
+    """{firma, github?, folio} si la foto procesada `r` (una fila del informe) salió de una
+    foto de la comunidad; si no, None. Se mira el ORIGEN que de verdad usó `preparar`."""
+    regs = manifiesto
+    if regs is None:
+        regs = json.loads(MANIFIESTO_COMUNIDAD.read_text("utf-8")) if MANIFIESTO_COMUNIDAD.exists() else []
+    origen = Path(str(r.get("origen") or ""))
+    for g in regs:
+        if g.get("fuente") == "comunidad" and g.get("id") == r.get("id")                 and origen.name == g.get("archivo") and origen.parent.name == "fotos-fuente"                 and str(g.get("firma") or "").strip():
+            c = {"firma": g["firma"].strip(), "folio": g.get("folio") or ""}
+            if g.get("github"):
+                c["github"] = g["github"]
+            return {k: c[k] for k in ("firma", "github", "folio") if k in c}
+    return None
+
+
+def creditos_leer():
+    js = ("global.window=global;require('./data-fotos-creditos.js');"
+          "console.log(JSON.stringify(window.AMX_FOTOS_CREDITO||{}))")
+    out = subprocess.run(["node", "-e", js], cwd=DATOS, capture_output=True,
+                         text=True, encoding="utf-8", check=True)
+    return {int(k): v for k, v in json.loads(out.stdout).items()}
+
+
+def creditos_texto(js, mapa):
+    """`js` con el bloque `window.AMX_FOTOS_CREDITO = {...};` reescrito desde `mapa`."""
+    def linea(i, c):
+        cs = [f"firma: {json.dumps(c['firma'], ensure_ascii=False)}"]
+        if c.get("github"):
+            cs.append(f"github: {json.dumps(c['github'])}")
+        cs.append(f"folio: {json.dumps(c.get('folio', ''))}")
+        return f"  {i}: {{ {', '.join(cs)} }},"
+    cuerpo = "".join(linea(i, mapa[i]) + "\n" for i in sorted(mapa))
+    nuevo, n = re.subn(r"window\.AMX_FOTOS_CREDITO = \{.*?\n\};",
+                       lambda m: "window.AMX_FOTOS_CREDITO = {\n" + cuerpo + "};",
+                       js, count=1, flags=re.S)
+    if n != 1:
+        raise ValueError("data-fotos-creditos.js: no encuentro el bloque window.AMX_FOTOS_CREDITO")
+    return nuevo
+
+
+def subir_version(html, archivo, hoy=None):
+    """Sube el ?v= de `archivo` en `html` a AAAAMMDD + letra: la del día si es nueva, o la
+    siguiente letra si ya era de hoy. Devuelve (html, version) o (html, None) si no está."""
+    hoy = hoy or time.strftime("%Y%m%d")
+    m = re.search(rf"({re.escape(archivo)}\?v=)(\d{{8}})([a-z])", html)
+    if not m:
+        return html, None
+    letra = "a" if m.group(2) != hoy else chr(min(ord(m.group(3)) + 1, ord("z")))
+    ver = f"{hoy}{letra}"
+    return html[:m.start()] + m.group(1) + ver + html[m.end():], ver
+
+
+def actualizar_creditos(porid, aplicadas):
+    """Pone o quita el crédito de cada arma de `aplicadas` y devuelve cuántas cambiaron."""
+    mapa = creditos_leer()
+    antes = dict(mapa)
+    for i in aplicadas:
+        c = credito_de(porid[i])
+        if c:
+            mapa[i] = c
+        else:
+            mapa.pop(i, None)
+    if mapa == antes:
+        return 0
+    CREDITOS.write_text(creditos_texto(CREDITOS.read_text("utf-8").replace(CRLF, NL), mapa), "utf-8")
+    index = REPO / "src" / "pages" / "index.html"
+    html = index.read_text("utf-8")
+    nuevo, ver = subir_version(html.replace(CRLF, NL), "data-fotos-creditos.js")
+    if ver:
+        index.write_text(nuevo.replace(NL, CRLF) if CRLF in html else nuevo, "utf-8")
+        print(f"  data-fotos-creditos.js?v={ver} en src/pages/index.html")
+    else:
+        print("  !! index.html no carga data-fotos-creditos.js con ?v=: añádelo")
+    return sum(1 for i in set(mapa) | set(antes) if mapa.get(i) != antes.get(i))
+
+
 def aplicar(args):
     informe = json.loads((TRABAJO / "informe.json").read_text("utf-8"))
     porid = {r["id"]: r for r in informe}
@@ -667,6 +758,7 @@ def aplicar(args):
 
     datajs = (DATOS / "data.js").read_text("utf-8")
     copiadas, altas, parches = [], [], 0
+    aplicadas = []                       # ids cuya foto se publico (para el credito)
     for i in ids:
         r = porid.get(i)
         if not r or r["estado"] != "PROCESADA":
@@ -689,10 +781,12 @@ def aplicar(args):
             shutil.copy2(TRABAJO / "3-final" / r["archivo"], destino)
             copiadas.append(destino.name)
             altas.append((i, nueva))
+            aplicadas.append(i)
             continue
         destino = PUBLICO / actual.split("?")[0]
         shutil.copy2(TRABAJO / "3-final" / r["archivo"], destino)
         copiadas.append(destino.name)
+        aplicadas.append(i)
 
         # Cache-busting: imagenes/ va con max-age de un ano (_headers), asi que
         # el mismo nombre no lo vuelve a pedir nadie que ya haya entrado. La
@@ -728,6 +822,10 @@ def aplicar(args):
         for i, ruta in altas:
             print(f"   #{i} {db[i]['nombre']} -> {ruta}")
 
+    # Credito de la comunidad (#536): por id de arma, en data-fotos-creditos.js.
+    cambios = actualizar_creditos(porid, aplicadas)
+    if cambios:
+        print(f"creditos de la comunidad actualizados: {cambios}")
     print("")
     print(f"copiadas {len(copiadas)}: {', '.join(copiadas)}")
     print(f"rutas versionadas en data.js: {parches}")
@@ -805,6 +903,27 @@ def autocheck(args=None):
     assert sin_foto_propia("data:image/svg+xml;base64,AAA"), "el data-URI viejo, tambien"
     assert not sin_foto_propia("imagenes/013_Beretta_80x_Cheetah.webp"), "esta SI es foto"
     assert not sin_foto_propia("imagenes/Benelli_Vinci.webp?v=2"), "y esta tambien"
+
+    # credito de la comunidad (#536): solo si la foto publicada SALE de la de la comunidad.
+    reg = [{"id": 280, "fuente": "comunidad", "archivo": "280.jpg", "firma": "Ana", "github": "ana-gh",
+            "folio": "AMX-AAAAAA-1"[:10]},
+           {"id": 281, "fuente": "comunidad", "archivo": "281.jpg", "firma": " ", "folio": "AMX-BBBBBB"}]
+    de_ellos = lambda i, o: {"id": i, "origen": f"X:/Catalogo de Armas/fotos-fuente/{o}"}
+    assert credito_de(de_ellos(280, "280.jpg"), reg) == {"firma": "Ana", "github": "ana-gh", "folio": "AMX-AAAAAA"}
+    assert credito_de(de_ellos(280, "280.png"), reg) is None, "otra foto de fabricante: sin credito"
+    assert credito_de({"id": 280, "origen": "X:/imagenes/280.jpg"}, reg) is None, "origen que no es fotos-fuente"
+    assert credito_de(de_ellos(281, "281.jpg"), reg) is None, "sin firma no hay credito"
+    assert credito_de(de_ellos(5, "280.jpg"), reg) is None, "otra arma"
+    base = "x" + NL + "window.AMX_FOTOS_CREDITO = {" + NL + "};" + NL
+    lleno = creditos_texto(base, {280: {"firma": "Ana " + chr(34) + "N" + chr(34), "github": "ana-gh", "folio": "AMX-A"},
+                                  12: {"firma": "Bo", "folio": "AMX-B"}})
+    assert lleno.index("  12: ") < lleno.index("  280: "), "ordenado por id"
+    assert "github: " + chr(34) + "ana-gh" + chr(34) in lleno
+    assert "github" not in lleno.split("12:")[1].split(NL)[0], "sin github no se escribe la clave"
+    assert creditos_texto(lleno, {}) == base, "vaciar el mapa deja el bloque vacio"
+    assert subir_version('a="data-fotos-creditos.js?v=20261208a"', "data-fotos-creditos.js", "20261208")[1] == "20261208b"
+    assert subir_version('a="data-fotos-creditos.js?v=20261201c"', "data-fotos-creditos.js", "20261208")[1] == "20261208a"
+    assert subir_version("nada", "data-fotos-creditos.js")[1] is None
 
     # semaforo: los umbrales, con el caso medido que fijo cada uno.
     assert col() == "verde"

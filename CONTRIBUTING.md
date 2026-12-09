@@ -64,6 +64,11 @@ muy chica), puedes aportar la tuya **sin cuenta de GitHub** en [armado.mx/aporta
 Ahí está la lista de armas que faltan, filtrable por tipo y marca; también aparece el aviso «¿Tienes esta arma?
 Ayúdanos con su foto» en la ficha de cada una.
 
+Cuando tu foto se aprueba y entra al catálogo, sale **con tu crédito**: bajo la foto de la ficha verás
+«Foto: *tu firma*», enlazada a tu perfil de `github.com/<usuario>` si lo diste en el formulario, y tu nombre
+aparece también en la lista «Fotos de la comunidad» de [armado.mx/aporta-fotos](https://armado.mx/aporta-fotos),
+con la licencia CC BY-SA 4.0. Tu correo, si lo dejaste, nunca se publica.
+
 Lo que pedimos de la foto:
 
 1. **De perfil, lado derecho del arma, con el cañón hacia la derecha**, el arma completa y sin cortar por el borde.

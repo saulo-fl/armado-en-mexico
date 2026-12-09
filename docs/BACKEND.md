@@ -229,6 +229,12 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
   `GET /api/admin/fotos?imagen=1&id=…`; su insignia cuenta las pendientes. Prueba local: `wrangler pages dev out`
   con `ALLOW_INSECURE_ADMIN=1` y el R2 simulado `FOTOS`; el objeto guardado en R2 no trae EXIF (comprobado con
   una foto con GPS).
+- **De aprobada al catálogo (PR 4):** `traer.py comunidad [--local|--remote]` (skill `fotos-producto`) lee con
+  wrangler las `aprobada` de D1 y baja su imagen de R2 a `fotos-fuente/<arma_id>.<ext>`, con la procedencia en
+  `procedencia-comunidad.json`. Solo lee (rechaza todo lo que no sea `SELECT` o `r2 object get`); por defecto
+  usa el D1 y el R2 locales, y lo real pide `--remote`. No cambia el estado en el admin. El crédito va por id de
+  arma en `src/data/data-fotos-creditos.js` (`window.AMX_FOTOS_CREDITO`; lo escribe `fotos.py aplicar`) y se lee
+  con `src/lib/fotos-credito.js`: la ficha pinta «Foto: <firma>» y `/aporta-fotos` lista los créditos.
 
 ## Alta (una sola vez)
 
