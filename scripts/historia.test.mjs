@@ -19,6 +19,9 @@ for (const f of ['data-precios.js', 'data.js', 'data-historias.js']) {
   vm.runInThisContext(readFileSync(archivo, 'utf8'), { filename: archivo });
 }
 const ARMAS = new Map(window.DB.map((a) => [a.id, a]));
+// Altas del solucionador cuya historia falta escribir (sin red no puede buscar fuentes).
+const PENDIENTES = JSON.parse(readFileSync(fileURLToPath(new URL(
+  '../.claude/skills/conciliar-inventario/scripts/historias-pendientes.json', import.meta.url)), 'utf8'));
 const HISTORIAS = window.AMX_HISTORIAS;
 const CON_FUENTES = Object.keys(HISTORIAS).map(Number);
 
@@ -34,8 +37,15 @@ test('historiaParrafos parte por línea en blanco y tolera un solo párrafo', ()
 
 test('cada historia es de un arma del catálogo y cada arma tiene la suya', () => {
   for (const id of CON_FUENTES) assert.ok(ARMAS.has(id), `AMX_HISTORIAS[${id}] no es un arma`);
-  const sin = [...ARMAS.keys()].filter((id) => !HISTORIAS[id]);
-  assert.deepEqual(sin, [], 'armas sin historia en data-historias.js');
+  const sin = [...ARMAS.keys()].filter((id) => !HISTORIAS[id] && !PENDIENTES.includes(id));
+  assert.deepEqual(sin, [], 'armas sin historia en data-historias.js (ni en historias-pendientes.json)');
+});
+
+test('historias-pendientes.json: solo armas del catálogo que aún no tienen historia', () => {
+  for (const id of PENDIENTES) {
+    assert.ok(ARMAS.has(id), `pendiente ${id} no es un arma`);
+    assert.ok(!HISTORIAS[id], `pendiente ${id} ya tiene historia: quítalo de historias-pendientes.json`);
+  }
 });
 
 test('data.js no lleva el texto: viajaría en data.js y en /api/state a cada visita', () => {
