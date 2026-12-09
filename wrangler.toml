@@ -33,6 +33,14 @@ binding = "DB"
 database_name = "armado-en-mexico"
 database_id = "0b044863-4127-44c5-a6b9-0f72607a0c08"
 
+# ── R2: fotos de la comunidad (#536) ──────────────────────────────────────────
+# Bucket PRIVADO: nada de lo que hay aquí se sirve en público. Las fotos se ven solo en el
+# admin (/api/admin/fotos) y entran al catálogo por el pipeline de fotos-producto.
+# El bucket tiene que existir ANTES del deploy (wrangler r2 bucket create armado-fotos-comunidad).
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "armado-fotos-comunidad"
+
 # Variables públicas (NO son secretas: el AUD tag y el team domain viajan a la
 # vista en la propia URL de login de Access). La seguridad no viene de que estén
 # ocultas, sino de la verificación de la firma del JWT contra el JWKS de Access.

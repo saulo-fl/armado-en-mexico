@@ -175,6 +175,59 @@ try {
     process.stdout.write(reales.length ? 'x' : '.');
   }
 
+  // Aportar fotos (#536): el formulario no existe hasta elegir un arma. Se parte del aviso de una
+  // ficha SIN foto (la Taurus GX4 Carry Graphene .380 hasta que la comunidad la aporte; si ya
+  // la tiene, de /aporta-fotos) y se exige: el aviso, el formulario con sus campos, el selector
+  // de archivos y que Turnstile entregue su token sin bloqueos de la CSP.
+  {
+    const sinFoto = '/pistolas/taurus-gx4-carry-graphene-380';
+    const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
+    const suyos = [];
+    pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
+    pagina.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const donde = (m.location() && m.location().url) || '';
+      if (/challenges\.cloudflare\.com/.test(donde)) return;
+      suyos.push(m.text().split('\n')[0] + (donde ? ' ← ' + donde : ''));
+    });
+    try {
+      await pagina.goto(raiz + sinFoto, { waitUntil: 'networkidle2', timeout: 30000 });
+      if (await pagina.$('.amx-foto-aviso')) {
+        await pagina.$eval('.amx-foto-aviso a', (a) => { a.scrollIntoView(); a.click(); });
+      } else {
+        await pagina.goto(raiz + '/aporta-fotos', { waitUntil: 'networkidle2', timeout: 30000 });
+        await pagina.waitForSelector('.amx-aporta-fila button', { timeout: 10000 });
+        await pagina.$eval('.amx-aporta-fila button', (b) => { b.scrollIntoView(); b.click(); });
+      }
+      await pagina.waitForSelector('form.amx-foto-form', { timeout: 10000 });
+      const hay = await pagina.evaluate(() => ({
+        archivo: !!document.querySelector('form.amx-foto-form input[type=file][multiple]'),
+        casillas: document.querySelectorAll('form.amx-foto-form input[type=checkbox]').length,
+        firma: !!document.querySelector('form.amx-foto-form input[autocomplete=nickname]'),
+        filas: document.querySelectorAll('.amx-aporta-fila').length,
+      }));
+      if (!hay.archivo) suyos.push('el formulario de fotos no tiene el selector de archivos');
+      if (hay.casillas !== 2) suyos.push(`el formulario de fotos pintó ${hay.casillas} casillas (esperaba 2)`);
+      if (!hay.firma) suyos.push('el formulario de fotos no tiene la firma');
+      if (hay.filas < 5) suyos.push(`/aporta-fotos listó ${hay.filas} armas (esperaba ≥ 5)`);
+      if (local) {
+        await pagina.waitForFunction(() => {
+          const i = document.querySelector('form.amx-foto-form [name="cf-turnstile-response"]');
+          return i && i.value;
+        }, { timeout: 20000 });
+      }
+      suyos.push(...await bloqueosCsp(pagina));
+    } catch (e) {
+      suyos.push('aportar foto: ' + e.message.split('\n')[0]);
+    }
+    await pagina.close();
+    revisadas++;
+    const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
+    if (reales.length) fallos.push({ ruta: '/aporta-fotos (formulario de foto)', motivos: [...new Set(reales)] });
+    process.stdout.write(reales.length ? 'x' : '.');
+  }
+
   // Videos (#533): el iframe de YouTube solo existe tras pulsar «reproducir», así que
   // cargar la página no prueba que la CSP lo deje entrar (frame-src). Se pulsa en la
   // Glock 19, que tiene despiece de World of Guns, y se exige el iframe sin errores.

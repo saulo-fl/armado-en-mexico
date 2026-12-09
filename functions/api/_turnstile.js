@@ -11,7 +11,7 @@
 // (src/lib/turnstile.js). El servidor exige la acción de SU formulario, así que un
 // token sacado en un formulario no sirve en otro.
 export const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-export const ACCIONES = Object.freeze({ reporte: 'reporte', resena: 'resena', denuncia: 'denuncia' });
+export const ACCIONES = Object.freeze({ reporte: 'reporte', resena: 'resena', denuncia: 'denuncia', foto: 'foto' });
 // Clave secreta de prueba oficial de Cloudflare (siempre pasa). Responde con otro host y sin
 // acción, así que con ella no se comprueban: solo existe en local.
 export const CLAVE_PRUEBA_TURNSTILE = '1x0000000000000000000000000000000AA';

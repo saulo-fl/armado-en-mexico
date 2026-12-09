@@ -57,6 +57,32 @@ Uno que no se puede revisar: «El precio de la pistola está mal», sin página,
 2. Espera la revisión editorial. Abrir el issue no garantiza que el cambio sea aceptado.
 3. Crea un pull request solo si el cambio fue confirmado o si el issue lo solicita. El PR es opcional.
 
+## Aportar tus propias fotos de armas
+
+Si tienes un arma del catálogo cuya ficha **no tiene foto** (o la foto no cumple: mira a la izquierda o es
+muy chica), puedes aportar la tuya **sin cuenta de GitHub** en [armado.mx/aporta-fotos](https://armado.mx/aporta-fotos).
+Ahí está la lista de armas que faltan, filtrable por tipo y marca; también aparece el aviso «¿Tienes esta arma?
+Ayúdanos con su foto» en la ficha de cada una.
+
+Lo que pedimos de la foto:
+
+1. **De perfil, lado derecho del arma, con el cañón hacia la derecha**, el arma completa y sin cortar por el borde.
+2. **Fondo liso y claro** (sábana, cartulina, pared): el fondo lo quitamos nosotros.
+3. **Sin personas ni manos**, sin cargador suelto al lado ni otros objetos.
+4. **Luz pareja y sin tinte**, de día junto a una ventana; sin flash directo.
+5. **Al menos 2000 px de lado mayor**, sin filtros, zoom digital ni marca de agua.
+6. **Arma descargada** y **sin el número de serie visible**.
+7. Del **modelo y acabado exactos** de la ficha (el acabado viene en la referencia DCAM, p. ej. «PAVÓN»).
+8. **La foto es tuya** (la tomaste tú) y aceptas publicarla con licencia **CC BY-SA 4.0**, con tu crédito.
+
+Se pueden mandar hasta 3 fotos por envío, con tu firma (nombre o apodo), tu usuario de GitHub y tu correo si
+quieres (el correo es privado). Tu navegador **vuelve a guardar cada foto antes de enviarla**, así que no viaja
+su ubicación GPS ni los datos de tu cámara. Al enviar recibes un folio (`AMX-…`); la foto no se ve en el sitio
+hasta que una persona la revisa y la aprueba, y si la rechaza, se borra del servidor. Si publicamos una foto tuya,
+queda bajo [CC BY-SA 4.0](LICENCIA-CONTENIDO.md) con tu crédito.
+
+Si la foto es de otra persona o de un catálogo, tienda o fabricante, no la mandes: ver *Licencias y derechos*.
+
 ## Reglas del proyecto
 
 Sigue `AGENTS.md`, `docs/DESIGN.md`, las pruebas y el build del repositorio. Describe qué cambió y cómo verificaste el resultado.
@@ -74,4 +100,4 @@ Publicaciones sociales, capturas, comentarios y tiendas pueden orientar la inves
 
 El código se distribuye bajo **AGPL-3.0-or-later**. Los textos y la estructura del catálogo se distribuyen bajo **CC BY-SA 4.0**.
 
-No aportes fotografías, logotipos, manuales o documentos de terceros sin derechos compatibles. No se requiere CLA.
+No aportes fotografías, logotipos, manuales o documentos de terceros sin derechos compatibles: las únicas fotos que aceptamos son las **tuyas**, por el formulario de [armado.mx/aporta-fotos](https://armado.mx/aporta-fotos) (arriba), con licencia CC BY-SA 4.0. No se requiere CLA.
