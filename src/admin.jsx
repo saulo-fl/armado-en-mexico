@@ -983,14 +983,17 @@ function AdminApp() {
     reports: window.Store.getReports().length,
   });
   const [stats, setStats] = useState(leerStats);
-  // Reportes web sin atender (nadie los ha revisado ni mandado a Hermes): viven solo en D1,
-  // se piden aparte (no están en Store).
+  // Reportes web ABIERTOS (pendientes de publicar o con su issue abierto en GitHub): el número
+  // solo se apaga cuando el issue se cierra. Mandarlo a Hermes o marcarlo revisado no lo apaga
+  // (eso solo quita la etiqueta NUEVO). Viven solo en D1 y se piden aparte (no están en Store).
   const [reportesWeb, setReportesWeb] = useState(0);
-  const contarReportesWeb = (data) => setReportesWeb(data.sin_atender || 0);
+  const contarReportesWeb = (data) => setReportesWeb(contarAbiertosWeb(data.conteo));
 
   useEffect(() => window.Store.onChange(() => setStats(leerStats())), []);
   useEffect(() => {
-    window.Store.reportesWeb('pendiente').then((r) => { if (r.ok) contarReportesWeb(r.data || {}); });
+    sincronizarReportesWebUnaVez()
+      .then(() => window.Store.reportesWeb('abiertos'))
+      .then((r) => { if (r.ok) contarReportesWeb(r.data || {}); });
   }, []);
 
   return (
@@ -1236,6 +1239,20 @@ const REPORTE_WEB_ERROR = {
 };
 const errorReporteWeb = (e) => (e && (REPORTE_WEB_ERROR[e] || e)) || '';
 
+// Abiertos = lo que aún espera algo: sin publicar (pendiente/publicando) o issue abierto.
+const contarAbiertosWeb = (c = {}) => (c.pendiente || 0) + (c.publicando || 0) + (c.publicado || 0);
+
+// Al abrir el admin se pregunta UNA vez a GitHub qué issues se cerraron (p. ej. por el
+// «Closes #N» de un PR mergeado), para que el número no cuente reportes ya resueltos.
+// Si GitHub falla, se sigue con lo que hay en D1.
+let sincronizacionReportesWeb = null;
+function sincronizarReportesWebUnaVez() {
+  if (!sincronizacionReportesWeb) {
+    sincronizacionReportesWeb = window.Store.accionReporteWeb('sincronizar').catch(() => null);
+  }
+  return sincronizacionReportesWeb;
+}
+
 function ReportesWebTab({ onConteo }) {
   const [filtro, setFiltro] = useState('abiertos');
   const [datos, setDatos] = useState({ reportes: [], conteo: {} });
@@ -1252,7 +1269,7 @@ function ReportesWebTab({ onConteo }) {
       setEstado({ kind: 'error', error: r.error });
     }
   };
-  useEffect(() => { cargar(filtro); }, [filtro]);
+  useEffect(() => { sincronizarReportesWebUnaVez().then(() => cargar(filtro)); }, [filtro]);
 
   const actuar = async (accion, rep, motivo) => {
     setOcupado(accion + (rep ? rep.id : ''));
@@ -1290,7 +1307,7 @@ function ReportesWebTab({ onConteo }) {
 
   const c = datos.conteo || {};
   const filtros = [
-    ['abiertos', 'Abiertos', (c.pendiente || 0) + (c.publicando || 0) + (c.publicado || 0)],
+    ['abiertos', 'Abiertos', contarAbiertosWeb(c)],
     ['pendiente', 'Pendientes', c.pendiente || 0],
     ['cerrado', 'Cerrados', c.cerrado || 0],
     ['retirado', 'Retirados', c.retirado || 0],

@@ -176,8 +176,11 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
   borrarlo del todo solo se puede a mano («Delete issue»), y el panel lo avisa con el enlace.
 - **Aviso «sin atender» y envío a Hermes (dic-2026):** columnas `atendido`/`atendido_via` (migración
   `scripts/sql/reportes-web-atendido.sql`, una sola vez). El GET devuelve `sin_atender` (abiertos con
-  `atendido` NULL) junto a `conteo` —no dentro: «Todos» suma el conteo— y es el número de la pestaña.
-  `POST {accion:'revisado', id}` lo apaga; `POST {accion:'hermes', id}` manda el texto público del
+  `atendido` NULL) junto a `conteo` —no dentro: «Todos» suma el conteo— y pinta la etiqueta NUEVO.
+  **El número de la pestaña son los abiertos** (`pendiente` + `publicando` + `publicado`): solo se
+  apaga cuando el issue se cierra en GitHub. Al abrir el admin se lanza una vez `sincronizar`, así
+  que un `Closes #N` mergeado a `main` lo baja sin tocar nada. `POST {accion:'revisado', id}` quita
+  el NUEVO; `POST {accion:'hermes', id}` manda el texto público del
   issue (sin correo ni metadata) al webhook del Hermes de APOLO con firma HMAC «Generic V2»
   (`X-Webhook-Timestamp` + `X-Webhook-Signature-V2` = hex HMAC-SHA256 de `<ts>.<cuerpo>`) y lo marca
   atendido solo si Hermes acepta. Vars de Pages (production y preview): `HERMES_WEBHOOK_URL`
