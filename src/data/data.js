@@ -671,6 +671,8 @@ window.DB = [
   mk(286, "Browning 1911-380 Black Label Medallion", "Browning", "pistola", "EE.UU.", ".380 ACP", "8+1", "", "", "Semi-auto, SA estilo 1911", null, "dcam", "PISTOLA 380\" BROWNING 1911-380 BLACK LAB", "", ""),
   mk(287, "Browning 1911-22 Black Label", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, SA estilo 1911", null, "dcam", "PIST.SEMIA.CAL. 0.22\"L.R.BROWNING1911-22", "", ""),
   mk(288, "Browning 1911-22 Black Label Medallion", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, SA estilo 1911", null, "dcam", "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME", "", ""),
+  // Alta 09-dic-2026 (Saulo): capacidad de la hermana 196; peso/longitud sin dato (cañón de 30").
+  mk(289, "Franchi Affinity 3 Sporting", "Franchi", "escopeta", "Italia", "12 GA", "4+1", "", "", "Semi-auto, sistema inercial", null, "dcam", "ESCOPETA CAL.12 FRANCHI AFFINITY3 LIN/SP", "", ""),
 ];
 
 // ──────────────────────────────────────────────────────────────
