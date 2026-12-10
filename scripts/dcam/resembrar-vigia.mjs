@@ -10,7 +10,8 @@
 //   2. Si ese código publicado es el mismo que la última vez que resembramos
 //      (estado en resembrar-vigia.json), no toca nada: cualquier diferencia con D1
 //      es una edición hecha desde el admin y es de Saulo.
-//   3. Si el código publicado es NUEVO, compara arma por arma contra /api/state.
+//   3. Si el código publicado es NUEVO, compara arma por arma contra D1 (leída por la API de
+//      Cloudflare: /api/state puede ir hasta 20 h atrás por su caché, ver functions/api/state.js).
 //      Resiembra si las diferencias son de inventario (priceExact, priceLvl, armas
 //      nuevas). Otros campos (nombre, img, historia…) también se resiembran, pero
 //      SOLO si D1 no se tocó desde el panel: para cada (ficha, campo) que difiere,
@@ -18,7 +19,7 @@
 //      resembrar-vigia-base.json). Si algún campo difiere de esa foto (edición del
 //      panel), no hay foto, o hay ids que existen solo en D1 → NO escribe, avisa por
 //      Telegram una vez y espera a Saulo.
-//   4. Tras escribir, relee /api/state y exige que coincida con el código, y guarda
+//   4. Tras escribir, relee D1 y exige que coincida con el código, y guarda
 //      lo escrito como la nueva foto base.
 //
 // Solo el dominio `armas`. `pages` NUNCA (D1 tiene una página `legal` que el código no).
@@ -80,9 +81,9 @@ async function bajar(ruta) {
   return r.text();
 }
 
-// /api/state guarda en cada centro de datos la versión vigente hasta 60 s (functions/api/state.js,
-// VERSION_TTL_S): leído justo después de escribir, puede traer la de antes aunque D1 ya cambió.
-// Se reintenta cada 10 s hasta 2 min antes de dar el aviso (Saulo, 07-nov-2026).
+// Relee D1 tras escribir; se reintenta cada 10 s hasta 2 min antes de dar el aviso (Saulo,
+// 07-nov-2026). Desde el 10-dic-2026 se lee D1 y no /api/state: este recuerda su versión 10 min, o
+// 20 h tras un cambio, así que un resembrado se ve en armado.mx hasta que esa caché venza.
 // Devuelve cuántas lecturas hicieron falta, o -1 si nunca coincidió.
 const ESPERA_COINCIDA_S = Number(process.env.VIGIA_ESPERA_S ?? 120);
 const PASO_COINCIDA_S = Number(process.env.VIGIA_PASO_S ?? 10);
@@ -178,6 +179,20 @@ export function decidir(codigo, d1, base = null) {
   return { accion: 'resembrar', ...c, fichas };
 }
 
+async function leerArmasD1(token) {
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CUENTA}/d1/database/${BASE_D1}/query`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sql: 'SELECT data FROM state WHERE domain = ?', params: ['armas'] }),
+    signal: AbortSignal.timeout(60000),
+  }).then((res) => res.json());
+  const fila = r.result?.[0]?.results?.[0];
+  if (!r.success || !fila) throw new Error(`no pude leer armas de D1: ${JSON.stringify(r.errors)}`);
+  const armas = JSON.parse(fila.data);
+  if (!Array.isArray(armas)) throw new Error('D1 no trae armas como lista');
+  return armas;
+}
+
 async function escribirD1(token, armas) {
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CUENTA}/d1/database/${BASE_D1}/query`, {
     method: 'POST',
@@ -206,10 +221,10 @@ async function main() {
   }
   if (estado.codigoResembrado === huella) return; // nada nuevo publicado: silencio
 
-  const st = JSON.parse(await bajar('/api/state'));
-  if (!Array.isArray(st.armas)) throw new Error('/api/state no trae armas (¿se perdió el binding D1?)');
+  const { CLOUDFLARE_API_TOKEN } = leerEnv('cloudflare.env');
+  const enD1 = await leerArmasD1(CLOUDFLARE_API_TOKEN);
   const json = JSON.stringify(codigo);
-  const c = decidir(codigo, st.armas, leerFoto(estado.codigoResembrado));
+  const c = decidir(codigo, enD1, leerFoto(estado.codigoResembrado));
   if (c.accion === 'nada') {
     guardarFoto(huella, codigo);
     guardarEstado({ ...estado, codigoResembrado: huella, fecha: ahora(), alertado: null });
@@ -234,15 +249,14 @@ async function main() {
     (nf ? ` y ${nf} ficha${nf === 1 ? '' : 's'} con nombre/foto/texto: ${c.fichas.slice(0, 5).join(', ')}${nf > 5 ? '…' : ''}` : '');
   if (simular) { console.log(`[simulado] resembraría D1: ${resumen}`); return; }
 
-  const { CLOUDFLARE_API_TOKEN } = leerEnv('cloudflare.env');
   await escribirD1(CLOUDFLARE_API_TOKEN, codigo);
-  const vueltas = await esperarCoincida(async () => JSON.parse(await bajar('/api/state')).armas, json);
-  if (vueltas < 0) throw new Error(`escribí en D1 pero /api/state sigue sin coincidir con el código tras ${ESPERA_COINCIDA_S} s`);
+  const vueltas = await esperarCoincida(() => leerArmasD1(CLOUDFLARE_API_TOKEN), json);
+  if (vueltas < 0) throw new Error(`escribí en D1 pero al releerla sigue sin coincidir con el código tras ${ESPERA_COINCIDA_S} s`);
 
   guardarFoto(huella, codigo);
   guardarEstado({ codigoResembrado: huella, fecha: ahora(), alertado: null });
   log(`resembrado ${huella}: ${resumen} (${codigo.length} armas)`);
-  await telegram(`✅ Armado MX: D1 resembrado solo — ${resumen}.\n${codigo.length} armas; comprobado en armado.mx/api/state.` +
+  await telegram(`✅ Armado MX: D1 resembrado solo — ${resumen}.\n${codigo.length} armas; comprobado en D1. armado.mx lo mostrará al vencer su caché (hasta 20 h).` +
     (c.nuevas.length ? `\nNuevas: ${c.nuevas.slice(0, 8).join(', ')}${c.nuevas.length > 8 ? '…' : ''}` : ''));
 }
 
@@ -252,7 +266,7 @@ if (esPrincipal) main().catch(async (e) => {
   const estado = leerEstado();
   const clave = `error:${e.message}`;
   if (estado.alertado !== clave) {   // un aviso por error distinto, no cada 15 min
-    await telegram(`❌ Armado MX: falló el resembrado automático de D1.\nMotivo: ${e.message}\nSi el motivo es que /api/state no coincide, revisa D1 antes de resembrar a mano.`);
+    await telegram(`❌ Armado MX: falló el resembrado automático de D1.\nMotivo: ${e.message}\nSi el motivo es que D1 no coincide al releerla, revísala antes de resembrar a mano.`);
     guardarEstado({ ...estado, alertado: clave });
   }
   process.exit(1);

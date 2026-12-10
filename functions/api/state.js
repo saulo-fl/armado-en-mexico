@@ -25,8 +25,8 @@
 //   3. El snapshot público se guarda en la caché de Cloudflare (Cache API) hasta que algo cambie.
 //      La clave lleva una VERSIÓN = huella de los `updated_at` de las filas públicas, así que
 //      cualquier escritura (admin, moderación, resembrado de las 20:00) la invalida sola, sin
-//      purgas. La versión misma se recuerda 60 s por centro de datos: cada uno consulta D1 como
-//      mucho una vez por minuto y el resto de peticiones no toca D1.
+//      purgas. La versión misma se recuerda por centro de datos: 10 min mientras no cambie y
+//      20 h justo después de ver una versión NUEVA (ver 7 abajo). El resto de peticiones no toca D1.
 //   4. ETag = versión: el navegador que ya la tiene recibe un 304 sin cuerpo.
 //   5. Al reconstruir (MISS), cada dominio sale de su PROPIA copia en caché, con clave por su
 //      updated_at, y de D1 solo se leen los que cambiaron. Medido con `wrangler tail` el 6-nov:
@@ -40,6 +40,15 @@
 //      caché se pegan tal cual, solo se codifica lo que llega de D1 (una vez) y la misma copia
 //      sirve para la respuesta y para la caché. El cuerpo es idéntico byte a byte
 //      (scripts/propiedades-state.test.mjs lo compara con armarSnapshot en cientos de casos).
+//   7. (10-dic-2026, decisión de Saulo) Medido con `wrangler tail` (373 peticiones): 23 de las 24 que
+//      pasaban de 10 ms de CPU eran /api/state tras una pausa > 60 s, o sea, pagando la re-consulta
+//      de la versión. El catálogo cambia ~1 vez al día (máx. 5 a la semana), así que:
+//        - sin cambios, cada centro de datos re-consulta D1 cada 10 min (VERSION_TTL_S);
+//        - si al re-consultar la versión resulta NUEVA, la siguiente consulta es en 20 h
+//          (VERSION_TRAS_CAMBIO_S). Costo aceptado: un cambio hecho dentro de esas 20 h tarda en
+//          verse hasta que se cumplan. Para forzarlo, sube FORMATO (invalida todas las copias).
+//      «Nueva» = distinta de la última que vio ESE centro de datos (clave __vista, 7 días).
+//      La primera vez que un centro de datos ve el sitio no cuenta como cambio (10 min).
 // El admin no pasa por la caché: recibe siempre lo último de D1 (no-store).
 import { json, ALL_DOMAINS, requireAdmin } from './_lib.js';
 
@@ -55,7 +64,8 @@ export const DOMINIOS_SNAPSHOT_PUBLICO = DOMINIOS_SNAPSHOT_ADMIN.filter((d) => !
 
 // Cambia este valor si cambia la FORMA del snapshot: invalida todas las copias guardadas.
 const FORMATO = 'state-v4'; // v4 (6-dic-2026): sin el dominio `reviews`
-const VERSION_TTL_S = 60;           // cada centro de datos re-consulta la versión a lo mucho 1/min
+const VERSION_TTL_S = 600;                  // sin cambios: re-consulta la versión cada 10 min
+const VERSION_TRAS_CAMBIO_S = 20 * 3600;     // tras ver una versión nueva: la siguiente, en 20 h
 const COPIA_TTL_S = 7 * 24 * 3600;  // red de seguridad; al cambiar la versión cambia la clave
 
 const JSON_UTF8 = 'application/json; charset=utf-8';
@@ -100,9 +110,19 @@ async function snapshotPublico(context) {
   if (!info || typeof info.v !== 'string' || !Array.isArray(info.filas)) {
     info = await leerVersion(env.DB);
     if (cache) {
+      // ¿Es una versión nueva para este centro de datos? Entonces no se vuelve a preguntar en 20 h.
+      const claveVista = new Request(`${origen}/api/state/__vista?f=${FORMATO}`);
+      const vista = await cache.match(claveVista);
+      const anterior = vista ? await vista.text() : null;
+      const ttl = anterior && anterior !== info.v ? VERSION_TRAS_CAMBIO_S : VERSION_TTL_S;
       await despues(cache.put(claveVersion, new Response(JSON.stringify(info), {
-        headers: { 'Cache-Control': `public, max-age=${VERSION_TTL_S}` },
+        headers: { 'Cache-Control': `public, max-age=${ttl}` },
       })));
+      if (anterior !== info.v) {
+        await despues(cache.put(claveVista, new Response(info.v, {
+          headers: { 'Cache-Control': `public, max-age=${COPIA_TTL_S}` },
+        })));
+      }
     }
   }
   const version = info.v;
