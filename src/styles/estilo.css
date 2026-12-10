@@ -7972,7 +7972,9 @@
   display: block;
   width: 120px;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  /* contain: las fotos de producto son muy alargadas (un rifle de perfil mide 5:1) y
+     recortadas no se reconocería el arma en la miniatura. */
+  object-fit: contain;
   background: #0B0C0C;
 }
 .amx-v2 .amx-galeria-cuadro span {

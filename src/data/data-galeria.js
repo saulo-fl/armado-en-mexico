@@ -26,6 +26,12 @@
 // fotos de varias armas juntas.
 window.AMX_GALERIA = {
   57: [
+    { img: 'galeria/57-2.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
+      url: 'https://www.czfirearms.com/en-us/products/rimfire-rifles/cz-457-series/cz-457-american',
+      alt: 'CZ 457 American vista en tres cuartos, con la boca del cañón hacia el frente' },
+    { img: 'galeria/57-3.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
+      url: 'https://www.czfirearms.com/en-us/products/rimfire-rifles/cz-457-series/cz-457-american',
+      alt: 'CZ 457 American de perfil por el lado izquierdo, culata de nogal con picado' },
     { img: 'galeria/57-1.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
       url: 'https://www.czfirearms.com/en-us/products/rimfire-rifles/cz-457-series/cz-457-american',
       alt: 'Detalle del cerrojo y la empuñadura de nogal con picado de la CZ 457 American' },
