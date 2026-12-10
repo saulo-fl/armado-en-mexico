@@ -584,8 +584,8 @@ window.DB = [
   //  232 https://optimumarms.com.tr/opt-vm-g2-20-compact-desert-sand (20 GA 3", 13", 5+1/10+1, 3,4 kg).
   //    Longitud total, riel y año: sin verificar.
   mk(227, "CZ 457 Varmint MTR", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.5–3.7 kg", "859–976mm", "Cerrojo, cañón pesado Varmint Match", null, "dcam", "RIFLE 0.22\" L.R. CESKA CZ 457 VARMINTMTR", "imagenes/CZ_457_Varmint_MTR.webp", ""),
-  mk(228, "CZ 457 Synthetic", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.3–2.5 kg", "865–977mm", "Cerrojo", null, "dcam", "RIFLE MARCA CESKA ZBROJOVKA MODELO CZ 457 SYNTHETIC CALIBRE 22 LR", "imagenes/CZ_457_Synthetic.webp?v=2", ""),
-  mk(229, "CZ 457 Stainless", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.5 kg", "977mm", "Cerrojo, cañón de acero inoxidable", null, "dcam", "RIFLE CESKA Z. CZ 457 STAINLESS CAL. 22", "imagenes/CZ_457_Stainless.webp?v=2", ""),
+  mk(228, "CZ 457 Synthetic", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.3–2.5 kg", "865–977mm", "Cerrojo", null, "dcam", "RIFLE MARCA CESKA ZBROJOVKA MODELO CZ 457 SYNTHETIC CALIBRE 22 LR", "imagenes/CZ_457_Synthetic.webp?v=3", ""),
+  mk(229, "CZ 457 Stainless", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.5 kg", "977mm", "Cerrojo, cañón de acero inoxidable", null, "dcam", "RIFLE CESKA Z. CZ 457 STAINLESS CAL. 22", "imagenes/CZ_457_Stainless.webp?v=3", ""),
   mk(230, "Weatherby Vanguard Outfitter .243", "Weatherby", "rifle", "EE.UU.", ".243 Winchester", "4+1", "3.1 kg", "1067mm", "Cerrojo bolt-action, freno de boca", null, "dcam", "RIFLE 243WIN WEATHERBY VANGUARD OUTFITTE", "imagenes/Weatherby_Vanguard_Outfitter_.243.webp", ""),
   mk(231, "Benelli MR1 16\" culata fija", "Benelli", "carabina", "Italia", ".223 Rem", "5", "3.7 kg", "", "Semi-auto, pistón de gas (A.R.G.O.)", null, "dcam", "RIFLE BENELLI CAL. 223REM MR1 CAÑ. 16\"", "imagenes/Benelli_MR1_16_culata_fija.webp", ""),
   mk(232, "Optimum Arms OPT VM G2 cal. 20", "Optimum Arms", "escopeta", "Turquía", "20 GA", "5+1", "3.4 kg", "", "Semi-auto, operada por gas", null, "ejercito", "ESCP.OPTIMUMARMS.OPTVMG2.CAL.20,13\"ND", "imagenes/Optimum_Arms_OPT_VM_G2_cal._20.webp", ""),
@@ -610,15 +610,15 @@ window.DB = [
   //    Varmint Synthetic 2023); Training Rifle XII sin fecha publicada. Premium y Varmint suman su LH.
   mk(233, "CZ P-09 F Nocturne", "Ceska Zbrojovka", "pistola", "Rep. Checa", "9mm Parabellum", "19+1", "830g", "208mm", "Semi-auto, DA/SA Omega", 2024, "ejercito", "PISTOLA CESKA CZ P-09F NOC CAL. 9MM 115", "imagenes/CZ_P-09_F_Nocturne.webp?v=2", ""),
   mk(234, "Winchester Xpert Thumbhole .22", "Winchester", "rifle", "", ".22 LR", "10+1", "2.49–3.00 kg", "", "Cerrojo, culata thumbhole laminada", null, "dcam", "RIFLE CAL. 22\"LR WINCHESTER XPERT THUMBH", "imagenes/Winchester_Xpert_Thumbhole_.22.webp", ""),
-  mk(235, "CZ 457 Lux", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.9 kg", "1088mm", "Cerrojo, miras abiertas", 2019, "dcam", "RIFLE CESKA Z. CZ 457 LUX CAL. 0.22 LR", "imagenes/CZ_457_Lux.webp?v=2", ""),
-  mk(236, "CZ 457 Premium", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.2 kg", "1085mm", "Cerrojo, alza tangente", 2019, "dcam", "RIFLE CESKA Z.,CZ 457 PREMIUM, C. 22 LR", "imagenes/CZ_457_Premium.webp?v=2", ""),
-  mk(237, "CZ 457 Varmint", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.3 kg", "981mm", "Cerrojo, cañón pesado", 2019, "dcam", "RIFLE CESKA Z. CZ 457 VARMINT CAL. 22 LR", "imagenes/CZ_457_Varmint.webp?v=2", ""),
+  mk(235, "CZ 457 Lux", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.9 kg", "1088mm", "Cerrojo, miras abiertas", 2019, "dcam", "RIFLE CESKA Z. CZ 457 LUX CAL. 0.22 LR", "imagenes/CZ_457_Lux.webp?v=3", ""),
+  mk(236, "CZ 457 Premium", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.2 kg", "1085mm", "Cerrojo, alza tangente", 2019, "dcam", "RIFLE CESKA Z.,CZ 457 PREMIUM, C. 22 LR", "imagenes/CZ_457_Premium.webp?v=3", ""),
+  mk(237, "CZ 457 Varmint", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.3 kg", "981mm", "Cerrojo, cañón pesado", 2019, "dcam", "RIFLE CESKA Z. CZ 457 VARMINT CAL. 22 LR", "imagenes/CZ_457_Varmint.webp?v=3", ""),
   mk(238, "CZ 457 Varmint Synthetic", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "2.6–3.0 kg", "865–977mm", "Cerrojo, cañón pesado", 2023, "dcam", "RIFLE CESKA457 VARMINT SYNTET CAL. 22 LR", "imagenes/CZ_457_Varmint_Synthetic.webp", ""),
   mk(239, "CZ 457 LRP Black", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.9 kg", "1010mm", "Cerrojo, cañón pesado acanalado, recámara match", 2022, "dcam", "RIFLE CESKA Z. CZ 457 LRP BLACK CAL. 22", "imagenes/CZ_457_LRP_Black.webp", ""),
   mk(240, "CZ 457 MDT Chassis", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.4 kg", "1010mm", "Cerrojo, chasis de aluminio MDT", 2022, "dcam", "RIFLE CESKA Z. CZ 457 MDT CAL. 22 LR", "imagenes/CZ_457_MDT_Chassis.webp", ""),
   mk(241, "CZ 457 Thumbhole", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.2–3.6 kg", "885–997mm", "Cerrojo, cañón pesado, culata thumbhole", 2020, "dcam", "RIFLE .22 CESKA ZBRO M CZ 457 THUMBHOLE", "imagenes/CZ_457_Thumbhole.webp", ""),
   mk(242, "CZ 457 AT-ONE", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.5 kg", "935–982mm", "Cerrojo, cañón Varmint Match", 2021, "dcam", "RIFLE CESKA Z. CZ 457 AT-ONE CAL. 22 LR", "imagenes/CZ_457_AT-ONE.webp", ""),
-  mk(243, "CZ 457 Training Rifle XII", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.1 kg", "1085mm", "Cerrojo, ánima de 12 estrías", null, "dcam", "RIFLE CESKA Z., CZ 457 TRAINING XII C.22", "imagenes/CZ_457_Training_Rifle_XII.webp?v=2", ""),
+  mk(243, "CZ 457 Training Rifle XII", "Ceska Zbrojovka", "rifle", "Rep. Checa", ".22 LR", "5", "3.1 kg", "1085mm", "Cerrojo, ánima de 12 estrías", null, "dcam", "RIFLE CESKA Z., CZ 457 TRAINING XII C.22", "imagenes/CZ_457_Training_Rifle_XII.webp?v=3", ""),
 
   // ── ALTAS del inventario DCAM 18-sep-2026 (modelos nuevos sin ficha previa) ──────────
   // Jerarquía de fuentes: 1) fabricante, 2) Wikipedia, 3) SEDENA (descripción del PDF).
