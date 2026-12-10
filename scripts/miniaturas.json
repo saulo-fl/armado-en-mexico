@@ -2999,6 +2999,32 @@
    400
   ]
  },
+ "galeria/57-1.webp": {
+  "alto": 1080,
+  "ancho": 1080,
+  "huella": "db86b6d8cb197f47",
+  "miniaturas": [
+   400
+  ]
+ },
+ "galeria/57-2.webp": {
+  "alto": 814,
+  "ancho": 1600,
+  "huella": "9f29cab086933d78",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
+ "galeria/57-3.webp": {
+  "alto": 309,
+  "ancho": 1600,
+  "huella": "2580365c8ba05439",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
  "hero-carabina.webp": {
   "alto": 520,
   "ancho": 520,
