@@ -7887,3 +7887,115 @@
 @media (max-width: 719px) {
   .amx-v2 .amx-aporta-ejemplos { gap: var(--e3); }
 }
+
+/* ── GALERÍA DE LA FICHA — tira de contactos (Saulo, 10-dic-2026) ─────────────
+   Foto grande sobre fondo de cuarto oscuro y, debajo, una tira de negativo con las
+   miniaturas; la elegida, rodeada con plumón rojo. La foto se ve entera (contain):
+   las fotos de ambiente no tienen proporción fija y recortarlas cortaría el arma. */
+.amx-v2 .amx-galeria {
+  margin: 0;
+  padding: 14px 14px 10px;
+  background: #141615;
+  border: 1px solid #000;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+  color: #E9E6DA;
+}
+.amx-v2 .amx-galeria-grande { position: relative; margin: 0; touch-action: pan-y; }
+.amx-v2 .amx-galeria-grande img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #0B0C0C;
+}
+.amx-v2 .amx-galeria-credito {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  background: rgba(20, 22, 21, .82);
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #E9E6DA;
+}
+.amx-v2 .amx-galeria-credito b { font-weight: 700; }
+.amx-v2 .amx-galeria-credito a {
+  display: inline-block;
+  padding: 6px 0;
+  margin: -6px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.amx-v2 .amx-galeria-tira {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px 10px;
+  background: #22201B;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.amx-v2 .amx-galeria-tira::-webkit-scrollbar { display: none; }
+/* Las perforaciones del negativo, arriba y abajo. */
+.amx-v2 .amx-galeria-tira::before,
+.amx-v2 .amx-galeria-tira::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, #D9D2BF 6px 14px, transparent 14px 20px);
+  opacity: .55;
+  pointer-events: none;
+}
+.amx-v2 .amx-galeria-tira::before { top: 3px; }
+.amx-v2 .amx-galeria-tira::after { bottom: 3px; }
+.amx-v2 .amx-galeria-cuadro {
+  position: relative;
+  flex: 0 0 auto;
+  width: 120px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+}
+.amx-v2 .amx-galeria-cuadro img {
+  display: block;
+  width: 120px;
+  aspect-ratio: 3 / 2;
+  /* contain: las fotos de producto son muy alargadas (un rifle de perfil mide 5:1) y
+     recortadas no se reconocería el arma en la miniatura. */
+  object-fit: contain;
+  background: #0B0C0C;
+}
+.amx-v2 .amx-galeria-cuadro span {
+  display: block;
+  margin-top: 4px;
+  font: 600 10px var(--mono);
+  letter-spacing: .1em;
+  color: var(--laton);
+}
+/* El plumón: un óvalo rojo apenas torcido alrededor de la elegida. */
+.amx-v2 .amx-galeria-cuadro[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -6px -6px 10px -6px;
+  border: 3px solid var(--rotulador);
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  pointer-events: none;
+}
+.amx-v2 .amx-galeria-cuadro:focus-visible { outline: 3px solid var(--laton); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .amx-v2 .amx-galeria { padding: 10px 10px 8px; }
+  .amx-v2 .amx-galeria-cuadro, .amx-v2 .amx-galeria-cuadro img { width: 92px; }
+}

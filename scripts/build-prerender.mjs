@@ -47,11 +47,12 @@ const ctx = createContext({ window: win, console });
 ctx.window = win;
 for (const f of ['data-precios.js', 'data.js', 'data-extra.js', 'data-traumaticas.js', 'data-soporte.js',
                  'data-legal.js', 'data-entrevista.js', 'data-accesorios.js', 'data-municiones.js', 'data-historias.js',
-                 'data-fotos-creditos.js']) {
+                 'data-fotos-creditos.js', 'data-galeria.js']) {
   runInContext(readFileSync(join(SRC, 'data', f), 'utf8'), ctx, { filename: f });
 }
 runInContext(readFileSync(join(SRC, 'lib', 'legal.js'), 'utf8'), ctx, { filename: 'legal.js' });
 runInContext(readFileSync(join(SRC, 'lib', 'fotos-credito.js'), 'utf8'), ctx, { filename: 'fotos-credito.js' });
+runInContext(readFileSync(join(SRC, 'lib', 'galeria-fotos.js'), 'utf8'), ctx, { filename: 'galeria-fotos.js' });
 const LEGAL = win.AMX_LEGAL;
 if (!LEGAL || !LEGAL.requisitos || LEGAL.requisitos.length === 0) throw new Error('data-legal.js no cargó');
 const ENTREVISTA = win.AMX_ENTREVISTA;
@@ -332,6 +333,7 @@ ${notaErrata(histArma(a.id))}
 ${a.legalTit ? `<h2>Situación legal en México</h2><p><strong>${esc(a.legalTit)}.</strong> ${esc(a.legalDesc || '')}</p>` : ''}
 ${historiaHtml(a.id)}
 ${win.amxCreditoFotoHtml(a.id, esc)}
+${win.amxGaleriaHtml(a.id, esc)}
 <p><small>Información divulgativa basada en la Ley Federal de Armas de Fuego y Explosivos y en el catálogo oficial DCAM/SEDENA. No se comercializan armas de fuego.</small></p>
 </article>`,
   });

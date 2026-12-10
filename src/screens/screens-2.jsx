@@ -224,6 +224,11 @@ function ProductScreen({ armaId, onOpenArma, onOpenAccesorio, onOpenMunicion, on
         </article>
       </div>
 
+      {/* ── GALERÍA — fotos de ambiente del fabricante y de la comunidad ──
+          Tira de contactos, después de la carpeta y antes de la vitrina (Saulo,
+          10-dic-2026). Sin fotos no pinta nada. */}
+      <window.GaleriaFicha armaId={arma.id} estilo={{ padding: `${SEC}px ${PAD}px 0` }} />
+
       {/* ── LA VITRINA — munición y accesorios compatibles ──────────────
           En escritorio las repisas van en filas de seis, cada una con su tabla;
           en móvil cada repisa es una tira que se desliza de lado. */}
