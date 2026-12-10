@@ -120,7 +120,7 @@ test('el HTML del prerender: figura por foto, crédito escapado; nada si no hay 
   const h = win.amxGaleriaHtml(5, esc);
   assert.match(h, /<h2>Galería<\/h2>/);
   assert.match(h, /<img src="\/imagenes\/galeria\/c1\.webp" alt="a &quot;b&quot;" loading="lazy">/);
-  assert.match(h, /Comunidad · Ana &lt;script&gt;/);
+  assert.match(h, /Fuente: Comunidad · Ana &lt;script&gt;/);
   assert.doesNotMatch(h, /<script>/);
   assert.equal(win.amxGaleriaHtml(77777, esc), '');
 });
@@ -177,12 +177,12 @@ test('el componente: miniatura marcada, cambia de foto al tocar, con flechas y a
   assert.equal(grande().props.alt, 'uno');
   assert.equal(cuadros().length, 3);
   assert.deepEqual(cuadros().map((b) => b.props['aria-pressed']), ['true', 'false', 'false']);
-  assert.match(texto(buscar(g.arbol(), (n) => n.tipo === 'figcaption')[0]), /^Fabricante · CZ · czfirearms\.com$/);
+  assert.match(texto(buscar(g.arbol(), (n) => n.tipo === 'figcaption')[0]), /^Fuente: Fabricante · CZ · czfirearms\.com$/);
 
   cuadros()[2].props.onClick();
   assert.equal(grande().props.alt, 'tres');
   assert.deepEqual(cuadros().map((b) => b.props['aria-pressed']), ['false', 'false', 'true']);
-  assert.match(texto(buscar(g.arbol(), (n) => n.tipo === 'figcaption')[0]), /^Comunidad · Ana$/);
+  assert.match(texto(buscar(g.arbol(), (n) => n.tipo === 'figcaption')[0]), /^Fuente: Comunidad · Ana$/);
   assert.equal(buscar(g.arbol(), (n) => n.tipo === 'a').length, 0, 'sin GitHub no hay enlace');
 
   const tecla = (key) => seccion().props.onKeyDown({ key, preventDefault() {} });

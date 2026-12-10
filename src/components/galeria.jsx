@@ -45,7 +45,7 @@
             <img key={f.img} src={f.src} srcSet={f.srcset} sizes="(max-width: 700px) 100vw, 1100px"
               alt={f.alt} decoding="async" />
             <figcaption className="amx-galeria-credito">
-              <b>{f.tipoTexto}</b>{' · '}
+              {'Fuente: '}<b>{f.tipoTexto}</b>{' · '}
               {f.href
                 ? <a href={f.href} target="_blank" rel="noopener noreferrer nofollow">{quien}</a>
                 : quien}

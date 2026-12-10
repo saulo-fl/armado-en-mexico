@@ -83,13 +83,7 @@ window.AMX_FOTOS_PENDIENTES = {
   220: ['resolucion'],
   221: ['izquierda'],
   226: ['resolucion'],
-  228: ['resolucion'],
-  229: ['resolucion'],
   231: ['resolucion'],
   232: ['izquierda', 'resolucion'],
   233: ['izquierda'],
-  235: ['resolucion'],
-  236: ['resolucion'],
-  237: ['resolucion'],
-  243: ['resolucion'],
 };
