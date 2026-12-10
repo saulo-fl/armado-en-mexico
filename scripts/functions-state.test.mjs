@@ -72,7 +72,7 @@ test('el navegador con la misma versión recibe 304 sin cuerpo (también con ETa
 test('cualquier escritura cambia la versión: formato ISO o datetime() del resembrado', async () => {
   const DB = sembrado();
   const v1 = (await pedir(DB)).headers.get('etag');
-  // La versión se recuerda 60 s; aquí se simula que caducó borrando esa entrada.
+  // La versión se recuerda 10 min (o 20 h tras un cambio); aquí se simula que caducó borrando esa entrada.
   const caducar = () => { for (const k of cache.guardado.keys()) if (k.includes('__version')) cache.guardado.delete(k); };
 
   DB.sembrar('armas', [{ id: 1, nombre: 'Uno (resembrado)' }], '2026-11-06 20:00:00');
@@ -99,7 +99,7 @@ test('la fila vieja `reviews` no viaja ni cambia la versión', async () => {
   assert.ok(!('reviews' in await r.json()));
 });
 
-test('mientras la versión siga en caché (≤ 60 s) se sirve la copia anterior', async () => {
+test('mientras la versión siga en caché se sirve la copia anterior', async () => {
   const DB = sembrado();
   await (await pedir(DB)).text();
   DB.sembrar('armas', [{ id: 1, nombre: 'Cambio' }], '2026-11-06 20:00:00');
@@ -152,4 +152,44 @@ test('al reconstruir solo se lee de D1 lo que cambió: armas sale de su propia c
   const lecturas = DB.consultas.filter((q) => q.startsWith('SELECT domain, data'));
   assert.equal(lecturas.length, 1, 'una sola lectura de datos');
   assert.match(lecturas[0], /IN \(\?\)$/, 'y solo de la fila que cambió (promos)');
+});
+
+// 10-dic-2026 (Saulo): 10 min sin cambios; 20 h tras ver una versión nueva (state.js, punto 7).
+const maxAge = (clave) => {
+  const e = [...cache.guardado].find(([k]) => k.includes(clave));
+  const cc = e && e[1].headers.find(([h]) => h.toLowerCase() === 'cache-control');
+  return cc ? Number(/max-age=(\d+)/.exec(cc[1])[1]) : null;
+};
+const caducarVersion = () => { for (const k of cache.guardado.keys()) if (k.includes('__version')) cache.guardado.delete(k); };
+
+test('la primera vez y sin cambios, la versión se recuerda 10 min', async () => {
+  const DB = sembrado();
+  await (await pedir(DB)).text();
+  assert.equal(maxAge('__version'), 600, 'primera vez en el centro de datos: no cuenta como cambio');
+  caducarVersion();
+  await (await pedir(DB)).text();
+  assert.equal(maxAge('__version'), 600, 'misma versión al re-consultar: 10 min');
+});
+
+test('al ver una versión nueva, la siguiente consulta es en 20 h; luego vuelve a 10 min', async () => {
+  const DB = sembrado();
+  const v1 = (await pedir(DB)).headers.get('etag');
+  DB.sembrar('armas', [{ id: 1, nombre: 'Nuevo' }], '2026-12-10 20:00:00');
+  caducarVersion();
+  const r2 = await pedir(DB);
+  assert.notEqual(r2.headers.get('etag'), v1);
+  assert.equal((await r2.json()).armas[0].nombre, 'Nuevo', 'el cambio se ve al re-consultar');
+  assert.equal(maxAge('__version'), 20 * 3600);
+  DB.consultas.length = 0;
+  DB.sembrar('armas', [{ id: 1, nombre: 'Otro' }], '2026-12-10 21:00:00');
+  const r3 = await pedir(DB);
+  assert.equal((await r3.json()).armas[0].nombre, 'Nuevo', 'dentro de las 20 h se sirve lo de antes');
+  assert.equal(DB.consultas.length, 0, 'y no se toca D1');
+  caducarVersion(); // pasan las 20 h
+  const r4 = await pedir(DB);
+  assert.equal((await r4.json()).armas[0].nombre, 'Otro');
+  assert.equal(maxAge('__version'), 20 * 3600, 'otro cambio: otras 20 h');
+  caducarVersion();
+  await (await pedir(DB)).text();
+  assert.equal(maxAge('__version'), 600, 'sin cambios nuevos: de vuelta a 10 min');
 });
