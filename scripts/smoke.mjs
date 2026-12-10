@@ -285,7 +285,7 @@ try {
         return img && img.complete && img.naturalWidth > 0;
       }, { timeout: 10000 });
       const credito = await pagina.$eval('.amx-galeria-credito', (c) => c.textContent);
-      if (!/^(Fabricante|Comunidad) · /.test(credito)) throw new Error(`crédito inesperado: «${credito}»`);
+      if (!/^Fuente: (Fabricante|Comunidad) · /.test(credito)) throw new Error(`crédito inesperado: «${credito}»`);
       suyos.push(...await bloqueosCsp(pagina));
     } catch (e) {
       suyos.push('galería: ' + e.message.split('\n')[0]);

@@ -51,7 +51,7 @@
       const quien = esc(f.autor) + (f.fuente ? ' · ' + esc(f.fuente) : '');
       const credito = f.href ? `<a href="${esc(f.href)}" rel="noopener nofollow">${quien}</a>` : quien;
       return `<figure><img src="/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">` +
-        `<figcaption>${esc(f.tipoTexto)} · ${credito}</figcaption></figure>`;
+        `<figcaption>Fuente: ${esc(f.tipoTexto)} · ${credito}</figcaption></figure>`;
     };
     return `<section><h2>Galería</h2>\n${fotos.map(fig).join('\n')}\n</section>`;
   };
