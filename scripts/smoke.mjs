@@ -263,6 +263,40 @@ try {
     process.stdout.write(reales.length ? 'x' : '.');
   }
 
+  // Galería de la ficha (10-dic-2026): la sección con su foto grande cargada de verdad
+  // (naturalWidth > 0) y su crédito. La CZ 457 tiene galería; si la pierde, cambia aquí la ficha.
+  const conGaleria = '/rifles/cz-457';
+  {
+    const pagina = await navegador.newPage();
+    await vigilarCsp(pagina);
+    const suyos = [];
+    pagina.on('pageerror', (e) => suyos.push(String(e.message).split('\n')[0]));
+    pagina.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const donde = (m.location() && m.location().url) || '';
+      suyos.push(m.text().split('\n')[0] + (donde ? ' ← ' + donde : ''));
+    });
+    try {
+      await pagina.goto(raiz + conGaleria, { waitUntil: 'networkidle2', timeout: 30000 });
+      await pagina.waitForSelector('.amx-galeria-grande img', { timeout: 10000 });
+      await pagina.$eval('.amx-galeria', (g) => g.scrollIntoView());
+      await pagina.waitForFunction(() => {
+        const img = document.querySelector('.amx-galeria-grande img');
+        return img && img.complete && img.naturalWidth > 0;
+      }, { timeout: 10000 });
+      const credito = await pagina.$eval('.amx-galeria-credito', (c) => c.textContent);
+      if (!/^(Fabricante|Comunidad) · /.test(credito)) throw new Error(`crédito inesperado: «${credito}»`);
+      suyos.push(...await bloqueosCsp(pagina));
+    } catch (e) {
+      suyos.push('galería: ' + e.message.split('\n')[0]);
+    }
+    await pagina.close();
+    revisadas++;
+    const reales = suyos.filter((s) => !(local && /\/api\//.test(s)));
+    if (reales.length) fallos.push({ ruta: conGaleria + ' (galería)', motivos: [...new Set(reales)] });
+    process.stdout.write(reales.length ? 'x' : '.');
+  }
+
   // Videos propios con más de uno (#527): la fila de miniaturas bajo el reproductor.
   // Se pulsa la segunda y se exige que el reproductor cambie a ESE video (iframe con
   // su id) y que quede marcada. La Ruger 10/22 tiene dos reviews de Armas M&S; si
