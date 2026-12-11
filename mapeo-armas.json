@@ -23,7 +23,7 @@
     "46": 3,
     "47": 13,
     "48": 5,
-    "49": 9,
+    "49": 10,
     "50": 6,
     "52": 2,
     "53": 6,
@@ -297,15 +297,7 @@
     0.992127,
     0.994781
   ],
-  "sinFicha": [
-    {
-      "idx": 129,
-      "name": "PISTOLA CAL .38\" SUP COLT M GOVER CONMEM",
-      "priceN": 171903.3,
-      "qty": 1,
-      "desc": "PISTOLA MARCA COLT, MODELO GOVERNMENT CALIBRE .38 SUPER, CONMEMORATIVA, CON UN CARGADOR CON CAPACIDAD DE 9 TIROS Y CON A"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 182,
@@ -363,7 +355,7 @@
     }
   ],
   "totalPdf": 1279,
-  "totalMapped": 1278,
+  "totalMapped": 1279,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],
