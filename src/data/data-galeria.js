@@ -36,4 +36,38 @@ window.AMX_GALERIA = {
       url: 'https://www.czfirearms.com/en-us/products/rimfire-rifles/cz-457-series/cz-457-american',
       alt: 'Detalle del cerrojo y la empuñadura de nogal con picado de la CZ 457 American' },
   ],
+  10: [
+    { img: 'galeria/10-1.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
+      url: 'https://www.czfirearms.com/products/pistols/cz-shadow-2-series',
+      alt: 'Detalle de la empuñadura de la CZ Shadow 2 por el lado izquierdo, cachas azules con picado y logotipo «CZ Shadow 2», gatillo plateado, retén de cargador y base de cargador «PLUS 2»' },
+    { img: 'galeria/10-2.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
+      url: 'https://www.czfirearms.com/products/pistols/cz-shadow-2-series/cz-shadow-2',
+      alt: 'Detalle en diagonal de la corredera de la CZ Shadow 2 por el lado derecho, ventana de expulsión, alza ajustable y estrías traseras, con parte de la cacha azul' },
+    { img: 'galeria/10-3.webp', tipo: 'fabricante', autor: 'CZ', origen: 'producto',
+      url: 'https://czfirearms.com/products/pistols/cz-shadow-2-series/cz-shadow-2',
+      alt: 'CZ Shadow 2 de perfil por el lado derecho, acabado negro, cachas azules con picado y logotipo «CZ Shadow 2», gatillo plateado y mira frontal roja' },
+  ],
+  13: [
+    { img: 'galeria/13-1.webp', tipo: 'fabricante', autor: 'Beretta', origen: 'producto',
+      url: 'https://www.beretta.com/it-it/product/80x-cheetah-P0067',
+      alt: 'Beretta 80X Cheetah negra de perfil por el lado izquierdo, corredera con estrías y marca Beretta, cachas negras con el medallón de Beretta' },
+    { img: 'galeria/13-2.webp', tipo: 'fabricante', autor: 'Beretta', origen: 'producto',
+      url: 'https://www.beretta.com/it-it/product/80x-cheetah-P0067',
+      alt: 'Beretta 80X Cheetah negra vista desde arriba, con la boca del cañón al frente, la placa para mira óptica y el alza sobre la corredera' },
+  ],
+  133: [
+    { img: 'galeria/133-1.webp', tipo: 'fabricante', autor: 'GLOCK', origen: 'producto',
+      url: 'https://eu.glock.com/en/products/pistols/g44',
+      alt: 'Glock 44 vista por el lado izquierdo en ligero tres cuartos sobre fondo negro, corredera con el marcaje «44 USA 22 l.r.» y empuñadura texturizada' },
+  ],
+  218: [
+    { img: 'galeria/218-1.webp', tipo: 'fabricante', autor: 'Beretta', origen: 'producto',
+      url: 'https://www.beretta.com/it-it/azienda/news/novita/nuova-beretta-80x-cheetah-launch-edition',
+      alt: 'Beretta 80X Cheetah Bronce de perfil por el lado derecho, armazón color bronce, corredera negra y cañón de acero inoxidable, cachas negras con el medallón de Beretta' },
+  ],
+  231: [
+    { img: 'galeria/231-1.webp', tipo: 'fabricante', autor: 'Benelli', origen: 'producto',
+      url: 'https://benelli.it/en/arma/mr1',
+      alt: 'Benelli MR1 en acercamiento por el lado derecho, en blanco y negro: cajón con el grabado «MR1» y «BENELLI ARMI», manija de carga, riel superior, culata fija de polímero con pistolete, guardamonte y cargador' },
+  ],
 };
