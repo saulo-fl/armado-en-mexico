@@ -1,23 +1,22 @@
 {
- "fecha": "2026-12-04",
+ "fecha": "2026-12-11",
  "factores": {
   "armas": [
-   0.9848,
-   0.9978
+   1.0098,
+   1.0127
   ],
-  "cartuchos": [],
+  "cartuchos": [
+   1.0098
+  ],
   "accesorios": [
-   0.9848,
-   0.9978
+   1.0098,
+   1.0127
   ]
  },
  "armas": {
   "existencias": {
    "1": 18,
-   "2": 13,
-   "3": 1,
-   "7": 1,
-   "8": 3,
+   "2": 12,
    "25": 5,
    "29": 8,
    "30": 11,
@@ -27,76 +26,67 @@
    "38": 2,
    "41": 15,
    "42": 2,
-   "43": 2,
    "44": 14,
    "47": 9,
    "48": 1,
-   "67": 9,
+   "67": 8,
    "74": 3,
    "76": 2,
    "80": 5,
    "85": 5,
    "104": 1,
-   "113": 5,
    "114": 1,
    "124": 7,
    "128": 1,
    "132": 3,
    "143": 5,
-   "145": 8,
+   "145": 7,
    "146": 9,
    "149": 4,
    "162": 1,
    "205": 16,
-   "207": 1,
-   "216": 4,
+   "216": 1,
    "221": 3,
    "237": 13,
    "265": 5,
    "267": 4
   },
   "precios": {
-   "1": 11509.78,
-   "2": 11298.65,
-   "3": 17869.89,
-   "7": 13050.51,
-   "8": 13067.63,
-   "25": 10893.49,
-   "29": 12982.03,
-   "30": 12982.03,
-   "34": 10100.31,
-   "36": 11758.81,
-   "37": 12668.18,
-   "38": 12668.18,
-   "41": 16405.86,
-   "42": 17062.1,
-   "43": 31792.12,
-   "44": 19938.12,
-   "47": 12411.4,
-   "48": 11681.32,
-   "67": 22825.55,
-   "74": 39944.72,
-   "76": 54809.86,
-   "80": 32811.73,
-   "85": 6145.38,
-   "104": 15818.11,
-   "113": 41941.95,
-   "114": 55637.28,
-   "124": 15264.59,
-   "128": 114127.76,
-   "132": 12411.4,
-   "143": 23801.97,
-   "145": 14699.65,
-   "146": 18853.91,
-   "149": 33097.06,
-   "162": 38010.67,
-   "205": 29616.16,
-   "207": 29730.28,
+   "1": 11622.73,
+   "2": 11409.53,
+   "25": 11000.4,
+   "29": 13109.43,
+   "30": 13109.43,
+   "34": 10199.42,
+   "36": 11874.21,
+   "37": 12792.5,
+   "38": 12792.5,
+   "41": 16566.86,
+   "42": 17229.54,
+   "44": 20133.78,
+   "47": 12533.19,
+   "48": 11829.69,
+   "67": 23049.55,
+   "74": 40336.71,
+   "76": 55347.73,
+   "80": 33133.73,
+   "85": 6205.68,
+   "104": 15973.34,
+   "114": 56183.27,
+   "124": 15414.39,
+   "128": 115247.74,
+   "132": 12533.2,
+   "143": 24104.29,
+   "145": 14843.91,
+   "146": 19038.93,
+   "149": 33421.85,
+   "162": 38493.46,
+   "205": 29906.79,
    "216": 12369.47,
-   "221": 57491.86,
-   "237": 17575.68,
-   "265": 25678.74,
-   "267": 17689.81
+   "221": 58056.05,
+   "237": 17748.16,
+   "265": 25930.74,
+   "267": 17863.4
   },
   "renglones": [
    {
@@ -126,191 +116,161 @@
    },
    {
     "idx": 6,
-    "fichaId": 113,
-    "via": "referencia"
-   },
-   {
-    "idx": 7,
     "fichaId": 114,
     "via": "referencia"
    },
    {
-    "idx": 8,
+    "idx": 7,
     "fichaId": 143,
     "via": "liga"
    },
    {
-    "idx": 9,
+    "idx": 8,
     "fichaId": 265,
     "via": "liga"
    },
    {
-    "idx": 10,
+    "idx": 9,
     "fichaId": 80,
     "via": "liga"
    },
    {
-    "idx": 11,
+    "idx": 10,
     "fichaId": 267,
     "via": "liga"
    },
    {
-    "idx": 12,
+    "idx": 11,
     "fichaId": 162,
     "via": "referencia"
    },
    {
-    "idx": 13,
+    "idx": 12,
     "fichaId": 85,
     "via": "referencia"
    },
    {
-    "idx": 14,
+    "idx": 13,
     "fichaId": 205,
     "via": "liga"
    },
    {
-    "idx": 15,
-    "fichaId": 207,
-    "via": "liga"
-   },
-   {
-    "idx": 16,
+    "idx": 14,
     "fichaId": 149,
     "via": "referencia"
    },
    {
-    "idx": 17,
+    "idx": 15,
     "fichaId": 67,
     "via": "liga"
    },
    {
-    "idx": 18,
+    "idx": 16,
     "fichaId": 104,
     "via": "liga"
    },
    {
-    "idx": 19,
+    "idx": 17,
     "fichaId": 237,
     "via": "liga"
    },
    {
-    "idx": 20,
+    "idx": 18,
     "fichaId": 145,
     "via": "liga"
    },
    {
-    "idx": 21,
+    "idx": 19,
     "fichaId": 146,
     "via": "liga"
    },
    {
-    "idx": 31,
+    "idx": 29,
     "fichaId": 44,
     "via": "referencia"
    },
    {
-    "idx": 32,
-    "fichaId": 43,
-    "via": "liga"
-   },
-   {
-    "idx": 33,
+    "idx": 30,
     "fichaId": 42,
     "via": "referencia"
    },
    {
-    "idx": 34,
+    "idx": 31,
     "fichaId": 41,
     "via": "referencia"
    },
    {
-    "idx": 35,
+    "idx": 32,
     "fichaId": 38,
     "via": "referencia"
    },
    {
-    "idx": 36,
+    "idx": 33,
     "fichaId": 37,
     "via": "referencia"
    },
    {
-    "idx": 37,
+    "idx": 34,
     "fichaId": 30,
     "via": "referencia"
    },
    {
-    "idx": 38,
+    "idx": 35,
     "fichaId": 29,
     "via": "referencia"
    },
    {
-    "idx": 39,
+    "idx": 36,
     "fichaId": 36,
     "via": "liga"
    },
    {
-    "idx": 40,
+    "idx": 37,
     "fichaId": 124,
     "via": "liga"
    },
    {
-    "idx": 41,
+    "idx": 38,
     "fichaId": 132,
     "via": "liga"
    },
    {
-    "idx": 42,
+    "idx": 39,
     "fichaId": 25,
     "via": "referencia"
    },
    {
-    "idx": 43,
+    "idx": 40,
     "fichaId": 34,
     "via": "referencia"
    },
    {
-    "idx": 44,
+    "idx": 41,
     "fichaId": 48,
     "via": "referencia"
    },
    {
-    "idx": 45,
+    "idx": 42,
     "fichaId": 47,
     "via": "referencia"
    },
    {
-    "idx": 46,
-    "fichaId": 8,
-    "via": "referencia"
-   },
-   {
-    "idx": 47,
+    "idx": 43,
     "fichaId": 2,
     "via": "referencia"
    },
    {
-    "idx": 48,
+    "idx": 44,
     "fichaId": 2,
     "via": "referencia"
    },
    {
-    "idx": 49,
-    "fichaId": 3,
-    "via": "referencia"
-   },
-   {
-    "idx": 50,
+    "idx": 45,
     "fichaId": 1,
     "via": "liga"
    },
    {
-    "idx": 51,
-    "fichaId": 7,
-    "via": "referencia"
-   },
-   {
-    "idx": 52,
+    "idx": 46,
     "fichaId": 216,
     "via": "liga"
    }
@@ -319,87 +279,118 @@
    "221": [
     {
      "idx": 4,
-     "priceN": 57491.86,
+     "priceN": 58056.05,
      "qty": 2
     },
     {
      "idx": 5,
-     "priceN": 57491.86,
+     "priceN": 58056.05,
      "qty": 1
     }
    ],
    "2": [
     {
-     "idx": 47,
-     "priceN": 11298.65,
+     "idx": 43,
+     "priceN": 11409.53,
      "qty": 6
     },
     {
-     "idx": 48,
-     "priceN": 11298.65,
-     "qty": 7
+     "idx": 44,
+     "priceN": 11409.52,
+     "qty": 6
     }
    ]
   },
   "sinFicha": [
    {
-    "idx": 23,
+    "idx": 21,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO NOGAL RIEL PICATINNY",
     "priceN": 9142.09,
     "qty": 4,
     "candidatos": []
    },
    {
-    "idx": 24,
+    "idx": 22,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE COMMANDER RIEL PICATINNY",
     "priceN": 10687.93,
     "qty": 5,
     "candidatos": []
    },
    {
-    "idx": 25,
+    "idx": 23,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SQUAD RIEL PICATINNY",
     "priceN": 10687.93,
     "qty": 5,
     "candidatos": []
    },
    {
-    "idx": 26,
+    "idx": 24,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SAFARI RIEL PICATINNY",
     "priceN": 10687.93,
     "qty": 5,
     "candidatos": []
    },
    {
-    "idx": 27,
+    "idx": 25,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 NOGAL RIEL PICATINNY",
     "priceN": 10139.41,
     "qty": 5,
     "candidatos": []
    },
    {
-    "idx": 28,
+    "idx": 26,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 SAFARI RIEL PICATINNY",
     "priceN": 11863.1,
     "qty": 4,
     "candidatos": []
    },
    {
-    "idx": 29,
+    "idx": 27,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 SQUAD RIEL PICATINNY",
     "priceN": 11863.1,
     "qty": 4,
     "candidatos": []
    },
    {
-    "idx": 30,
+    "idx": 28,
     "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 COMMANDER RIEL PICATINNY",
     "priceN": 11863.1,
     "qty": 5,
     "candidatos": []
    }
   ],
-  "sinPrecio": [],
+  "sinPrecio": [
+   {
+    "fichaId": 113,
+    "desc": "SUBAMETRALLADORA AUTOMATICA CALIBRE 9X19 MM, LARGO DEL CAÑON DE MARCA CESKA ZBROJOVKA, MODE LO CZS CORPION EVO 3A1",
+    "priceN": 41941.95
+   },
+   {
+    "fichaId": 207,
+    "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 ERGO CALIBRE 308 WIN, CON 1 CARGADOR DE 5 CARTUCHOS",
+    "priceN": 29730.28
+   },
+   {
+    "fichaId": 43,
+    "desc": "PISTOLA SEMIAUTOMATICA, MARCA SIG SAUER, MODELO P320 X- FIVE, LARGO DEL CAÑON DE FULL SIZE, CALIBRE 9 X 19 MM, COLOR GRIS OXFORD",
+    "priceN": 31792.12
+   },
+   {
+    "fichaId": 8,
+    "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA CESKA ZBROJOVKA MODELO CZ P07",
+    "priceN": 13067.63
+   },
+   {
+    "fichaId": 3,
+    "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 59, CALIBRE 0.380, COLOR PAVÓN",
+    "priceN": 17869.89
+   },
+   {
+    "fichaId": 7,
+    "desc": "PISTOLA CALIBRE 0.380\" AUTO MARCA SIG SAUER MODELO P365, ACABADO NITRON NEGRO MIRAS NOCTURNAS",
+    "priceN": 13050.51
+   }
+  ],
   "excluidos": []
  },
  "cartuchos": {
@@ -415,59 +406,59 @@
    "2077": 950
   },
   "precios": {
-   "2002": 11.84,
-   "2003": 54.33,
+   "2002": 11.95,
+   "2003": 54.86,
    "2004": 8.96,
-   "2010": 10.63,
+   "2010": 10.77,
    "2019": 8.96,
-   "2042": 26.03,
-   "2047": 29.45,
-   "2054": 16.57,
-   "2077": 13.35
+   "2042": 26.28,
+   "2047": 29.74,
+   "2054": 16.78,
+   "2077": 13.52
   },
   "renglones": [
    {
-    "idx": 53,
+    "idx": 47,
     "fichaId": 2002,
     "via": "liga"
    },
    {
-    "idx": 54,
+    "idx": 48,
     "fichaId": 2003,
     "via": "referencia"
    },
    {
-    "idx": 55,
+    "idx": 49,
     "fichaId": 2019,
     "via": "referencia"
    },
    {
-    "idx": 56,
+    "idx": 50,
     "fichaId": 2004,
     "via": "liga"
    },
    {
-    "idx": 57,
+    "idx": 51,
     "fichaId": 2047,
     "via": "referencia"
    },
    {
-    "idx": 58,
+    "idx": 52,
     "fichaId": 2042,
     "via": "referencia"
    },
    {
-    "idx": 59,
+    "idx": 53,
     "fichaId": 2010,
     "via": "referencia"
    },
    {
-    "idx": 60,
+    "idx": 54,
     "fichaId": 2054,
     "via": "referencia"
    },
    {
-    "idx": 61,
+    "idx": 55,
     "fichaId": 2077,
     "via": "liga"
    }
@@ -495,89 +486,89 @@
    "130": 8
   },
   "precios": {
-   "104": 871.98,
-   "106": 570.64,
-   "107": 570.64,
-   "110": 639.12,
-   "111": 1084.21,
-   "118": 596.43,
-   "119": 239.67,
-   "120": 535.03,
-   "121": 535.03,
-   "122": 535.03,
-   "125": 661.75,
-   "128": 662.81,
-   "129": 596.43,
-   "130": 713.3
+   "104": 880.54,
+   "106": 576.24,
+   "107": 576.24,
+   "110": 645.39,
+   "111": 1094.85,
+   "118": 602.28,
+   "119": 242.02,
+   "120": 540.28,
+   "121": 540.28,
+   "122": 540.28,
+   "125": 670.16,
+   "128": 671.23,
+   "129": 602.28,
+   "130": 720.3
   },
   "renglones": [
    {
-    "idx": 62,
+    "idx": 56,
     "fichaId": 106,
     "via": "liga"
    },
    {
-    "idx": 63,
+    "idx": 57,
     "fichaId": 107,
     "via": "liga"
    },
    {
-    "idx": 64,
+    "idx": 58,
     "fichaId": 110,
     "via": "liga"
    },
    {
-    "idx": 65,
+    "idx": 59,
     "fichaId": 128,
     "via": "referencia"
    },
    {
-    "idx": 66,
+    "idx": 60,
     "fichaId": 120,
     "via": "referencia"
    },
    {
-    "idx": 67,
+    "idx": 61,
     "fichaId": 121,
     "via": "referencia"
    },
    {
-    "idx": 68,
+    "idx": 62,
     "fichaId": 122,
     "via": "referencia"
    },
    {
-    "idx": 69,
+    "idx": 63,
     "fichaId": 104,
     "via": "liga"
    },
    {
-    "idx": 70,
+    "idx": 64,
     "fichaId": 129,
     "via": "referencia"
    },
    {
-    "idx": 71,
+    "idx": 65,
     "fichaId": 118,
     "via": "liga"
    },
    {
-    "idx": 72,
+    "idx": 66,
     "fichaId": 111,
     "via": "referencia"
    },
    {
-    "idx": 73,
+    "idx": 67,
     "fichaId": 125,
     "via": "referencia"
    },
    {
-    "idx": 74,
+    "idx": 68,
     "fichaId": 130,
     "via": "referencia"
    },
    {
-    "idx": 75,
+    "idx": 69,
     "fichaId": 119,
     "via": "referencia"
    }
@@ -585,7 +576,7 @@
   "variantes": {},
   "sinFicha": [
    {
-    "idx": 22,
+    "idx": 20,
     "desc": "",
     "priceN": 6532.42,
     "qty": 5,
