@@ -1,9 +1,10 @@
 {
   "existencias": {
+    "1": 15,
     "2": 15,
     "3": 16,
     "5": 1,
-    "9": 32,
+    "9": 52,
     "10": 53,
     "11": 2,
     "15": 2,
@@ -54,7 +55,7 @@
     "113": 1,
     "122": 1,
     "124": 24,
-    "126": 38,
+    "126": 74,
     "128": 1,
     "129": 6,
     "132": 36,
@@ -72,7 +73,7 @@
     "145": 6,
     "146": 9,
     "148": 7,
-    "149": 8,
+    "149": 13,
     "150": 4,
     "159": 21,
     "160": 9,
@@ -147,9 +148,11 @@
     "286": 9,
     "287": 19,
     "288": 16,
-    "289": 7
+    "289": 7,
+    "290": 5
   },
   "precios": {
+    "1": 11622.73,
     "2": 11409.53,
     "3": 17944.18,
     "5": 10531.34,
@@ -297,56 +300,14 @@
     "286": 25976.84,
     "287": 23072.6,
     "288": 21297.78,
-    "289": 26382.1
+    "289": 26382.1,
+    "290": 13541.61
   },
   "factores": [
     1.005633,
     1.0048
   ],
-  "sinFicha": [
-    {
-      "idx": 61,
-      "name": "RIFLE.A.BOM.CAL308.WINCHESTER.SXR2.P.SIN",
-      "priceN": 37432.47,
-      "qty": 5,
-      "desc": "RIFLE DE ACCION DE BOMBA DE UN CAÑÓN, MARCA WINCHESTER, MODELO SXR2 PUMP, VERSION CULATA Y GUARDAMANO SINTETICOS, CALIBR"
-    },
-    {
-      "idx": 140,
-      "name": "PISTOLA 9 mm CESKA CZ P-10 F VERS.OR.",
-      "priceN": 13541.61,
-      "qty": 5,
-      "desc": "PISTOLA SEMIAUTOMATICA, MARCA CZ, MODELO CZ P-10 F VERSION OR, CALIBRE 9X19 MM, LONGITUD DEL CAÑON DE 114 MM, ORGANOS DE"
-    },
-    {
-      "idx": 155,
-      "name": "REVL.F.C.TAURUS82S,C. 4” CAL .38 SPL.",
-      "priceN": 11677.59,
-      "qty": 20,
-      "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 82S, CAÑÓN DE 4\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR P"
-    },
-    {
-      "idx": 157,
-      "name": "REVL.F.C.TAURUS82S,C. 4” CAL.38 SPL.",
-      "priceN": 11678.05,
-      "qty": 16,
-      "desc": "REVÓLVER DE FUEGO CENTRAL MARCA TAURUS, MODELO 82S, CAÑÓN DE 4\", CALIBRE 0.38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR P"
-    },
-    {
-      "idx": 169,
-      "name": "PISTOLA CESKA Z. CZ P-10 C CAL. 0.380\"",
-      "priceN": 13512.8,
-      "qty": 20,
-      "desc": "PISTOLA MARCA CESKA ZBROJOVKA MODELO CZ P-10 C, CALIBRE .380, CON 3 CARGADORES DE 15 TIROS CADA UNO, KIT DE LIMPIEZA, ES"
-    },
-    {
-      "idx": 183,
-      "name": "PIST. F.C.TAURUS TH380,CAL.0.380",
-      "priceN": 11622.73,
-      "qty": 15,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO TH380, CALIBRE 0.380, COLOR PAVÓN, CON 2 CARGADORES CON CAPACIDAD DE 18 CAR"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 223,
@@ -434,23 +395,9 @@
     }
   ],
   "totalPdf": 1516,
-  "totalMapped": 1435,
+  "totalMapped": 1516,
   "excluidos": [],
-  "regresos": [
-    {
-      "idx": 138,
-      "name": "PISTOLA CAL .380\" CESKA CZ P-10 C 15C",
-      "priceN": 13512.8,
-      "fichaId": 9,
-      "fechaAntes": "2026-12-08",
-      "antes": 13478.25,
-      "razon": 1.002563,
-      "motivo": "aumento general",
-      "apoyos": 132,
-      "general": 1.002563,
-      "tramo": 0
-    }
-  ],
+  "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []

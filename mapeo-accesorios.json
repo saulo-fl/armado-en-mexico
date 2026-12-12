@@ -21,6 +21,7 @@
     "126": 20,
     "127": 6,
     "130": 1,
+    "131": 2,
     "133": 15,
     "201": 9,
     "202": 5,
@@ -50,6 +51,7 @@
     "126": 1129.43,
     "127": 1129.43,
     "130": 720.3,
+    "131": 1296.54,
     "133": 777.92,
     "201": 30252.53,
     "202": 25642.62,
@@ -61,19 +63,11 @@
     1.005637,
     1.004787
   ],
-  "sinFicha": [
-    {
-      "idx": 0,
-      "name": "CARGADOR_P/RIFLE 22_CESKA_CZ457/5/512/10",
-      "priceN": 1296.54,
-      "qty": 2,
-      "desc": "CARGADOR CALIBRE 22 LR, CON CAPACIDAD DE 10 CARTUCHOS PARA RIFLE MODELO CZ 457/5/512, MARCA CESKA ZBROJOVKA A.S."
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [],
   "revisarPrecio": [],
   "totalPdf": 424,
-  "totalMapped": 422,
+  "totalMapped": 424,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],

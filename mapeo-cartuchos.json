@@ -1,6 +1,7 @@
 {
   "existencias": {
     "2004": 16,
+    "2016": 50,
     "2019": 11300,
     "2021": 180,
     "2022": 3000,
@@ -19,6 +20,7 @@
     "2057": 4600,
     "2061": 3000,
     "2063": 3000,
+    "2068": 1000,
     "2074": 2100,
     "2075": 3250,
     "2076": 1250,
@@ -44,6 +46,7 @@
   },
   "precios": {
     "2004": 8.96,
+    "2016": 16.77,
     "2019": 8.96,
     "2021": 27.89,
     "2022": 27.89,
@@ -62,6 +65,7 @@
     "2057": 14.52,
     "2061": 10.77,
     "2063": 8.76,
+    "2068": 9.51,
     "2074": 10.77,
     "2075": 12.68,
     "2076": 13.52,
@@ -89,22 +93,7 @@
     1.005602,
     1.0
   ],
-  "sinFicha": [
-    {
-      "idx": 2,
-      "name": "CART.CAL.12.RIO.ROYAL.BUCK9, P.9P (3X3)",
-      "priceN": 16.77,
-      "qty": 50,
-      "desc": "CARTUCHO CALIBRE 12, MARCA RIO, ROYAL BUCK 9, PERDIGON 9P (3X3)"
-    },
-    {
-      "idx": 25,
-      "name": "CART. CAL. 12 BULLET C 24GR M8 0096-80",
-      "priceN": 9.51,
-      "qty": 1000,
-      "desc": "CARTUCHO MARCA BULLET COMPETICIÓN CAL. 12 MUN. 8 24 GR. CAT. 0096-80"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2130,
@@ -124,7 +113,7 @@
   ],
   "revisarPrecio": [],
   "totalPdf": 122173,
-  "totalMapped": 121123,
+  "totalMapped": 122173,
   "excluidos": [],
   "regresos": [
     {
@@ -193,34 +182,7 @@
       "tramo": 0
     }
   ],
-  "regresosRechazados": [
-    {
-      "idx": 2,
-      "name": "CART.CAL.12.RIO.ROYAL.BUCK9, P.9P (3X3)",
-      "priceN": 16.77,
-      "fichaId": 2016,
-      "fechaAntes": "2026-07-06",
-      "antes": 15.54,
-      "razon": 1.079151,
-      "motivo": "el precio no cuadra con el aumento general ni con un tramo",
-      "apoyos": 15,
-      "general": 1.136975,
-      "tramo": 0
-    },
-    {
-      "idx": 25,
-      "name": "CART. CAL. 12 BULLET C 24GR M8 0096-80",
-      "priceN": 9.51,
-      "fichaId": 2068,
-      "fechaAntes": "2026-07-06",
-      "antes": 8.81,
-      "razon": 1.079455,
-      "motivo": "el precio no cuadra con el aumento general ni con un tramo",
-      "apoyos": 15,
-      "general": 1.136975,
-      "tramo": 0
-    }
-  ],
+  "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []
 }
