@@ -11,6 +11,9 @@ no cambia de un inventario a otro. Por eso, a diferencia de la DCAM (que empata
 por cadena de precios porque sus nombres se repiten), aquí manda la descripción:
 
   1. liga       `ligas-otca.json` {cat: {"<descripción exacta>": fichaId|null}}
+                y "sinDescripcion": {"<precio>": fichaId de ARMA} para renglones que el PDF
+                publica sin descripción (el lector los manda a accesorios): solo con precio
+                EXACTO; si el precio cambia, el renglón vuelve a sinFicha (falla segura).
   2. referencia misma descripción (normalizada) en `referencia-otca.json`
                 (renglones del último OTCA verificado, con su fichaId)
   3. cadena     descripción parecida (≥ 0.5) a un renglón de la referencia Y su
@@ -103,6 +106,11 @@ process.stdout.write(JSON.stringify({armas:m(window.DB),cartuchos:m(window.MUNIC
 
 def mapear(items, ref, ligas, dcam):
     ligas = ligas or {}
+    sin_desc = {f"{float(k):.2f}": v for k, v in (ligas.get("sinDescripcion") or {}).items()}
+    if sin_desc:
+        items = [dict(it, cat="armas", sinDescripcion=True)
+                 if not norm(it["desc"]) and f"{float(it['priceN']):.2f}" in sin_desc else it
+                 for it in items]
     out = {"factores": {}}
     for c in CATS:
         filas = [it for it in items if it["cat"] == c]
@@ -116,7 +124,9 @@ def mapear(items, ref, ligas, dcam):
         # 1-2: liga y descripción exacta
         for it in filas:
             k = norm(it["desc"])
-            if k in lig:
+            if it.get("sinDescripcion"):
+                asign[it["idx"]] = (sin_desc[f"{float(it['priceN']):.2f}"], "liga sin descripción (precio exacto)")
+            elif k in lig:
                 if lig[k] is None:
                     excluidos.append({"idx": it["idx"], "desc": it["desc"], "priceN": it["priceN"], "qty": it["qty"]})
                 else:

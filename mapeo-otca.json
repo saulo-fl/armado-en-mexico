@@ -2,15 +2,13 @@
  "fecha": "2026-12-11",
  "factores": {
   "armas": [
-   1.0098,
-   1.0127
+   1.0
   ],
   "cartuchos": [
-   1.0098
+   1.0
   ],
   "accesorios": [
-   1.0098,
-   1.0127
+   1.0
   ]
  },
  "armas": {
@@ -29,6 +27,11 @@
    "44": 14,
    "47": 9,
    "48": 1,
+   "50": 4,
+   "52": 5,
+   "53": 5,
+   "54": 9,
+   "55": 5,
    "67": 8,
    "74": 3,
    "76": 2,
@@ -44,12 +47,15 @@
    "146": 9,
    "149": 4,
    "162": 1,
+   "179": 5,
    "205": 16,
    "216": 1,
    "221": 3,
    "237": 13,
+   "264": 4,
    "265": 5,
-   "267": 4
+   "267": 4,
+   "268": 5
   },
   "precios": {
    "1": 11622.73,
@@ -66,6 +72,11 @@
    "44": 20133.78,
    "47": 12533.19,
    "48": 11829.69,
+   "50": 9142.09,
+   "52": 10687.93,
+   "53": 10687.93,
+   "54": 11863.1,
+   "55": 6532.42,
    "67": 23049.55,
    "74": 40336.71,
    "76": 55347.73,
@@ -81,12 +92,15 @@
    "146": 19038.93,
    "149": 33421.85,
    "162": 38493.46,
+   "179": 10687.93,
    "205": 29906.79,
    "216": 12369.47,
    "221": 58056.05,
    "237": 17748.16,
+   "264": 11863.1,
    "265": 25930.74,
-   "267": 17863.4
+   "267": 17863.4,
+   "268": 10139.41
   },
   "renglones": [
    {
@@ -182,6 +196,51 @@
    {
     "idx": 19,
     "fichaId": 146,
+    "via": "liga"
+   },
+   {
+    "idx": 20,
+    "fichaId": 55,
+    "via": "liga sin descripción (precio exacto)"
+   },
+   {
+    "idx": 21,
+    "fichaId": 50,
+    "via": "liga"
+   },
+   {
+    "idx": 22,
+    "fichaId": 179,
+    "via": "liga"
+   },
+   {
+    "idx": 23,
+    "fichaId": 52,
+    "via": "liga"
+   },
+   {
+    "idx": 24,
+    "fichaId": 53,
+    "via": "liga"
+   },
+   {
+    "idx": 25,
+    "fichaId": 268,
+    "via": "liga"
+   },
+   {
+    "idx": 26,
+    "fichaId": 54,
+    "via": "liga"
+   },
+   {
+    "idx": 27,
+    "fichaId": 264,
+    "via": "liga"
+   },
+   {
+    "idx": 28,
+    "fichaId": 54,
     "via": "liga"
    },
    {
@@ -288,6 +347,18 @@
      "qty": 1
     }
    ],
+   "54": [
+    {
+     "idx": 26,
+     "priceN": 11863.1,
+     "qty": 4
+    },
+    {
+     "idx": 28,
+     "priceN": 11863.1,
+     "qty": 5
+    }
+   ],
    "2": [
     {
      "idx": 43,
@@ -301,96 +372,8 @@
     }
    ]
   },
-  "sinFicha": [
-   {
-    "idx": 21,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO NOGAL RIEL PICATINNY",
-    "priceN": 9142.09,
-    "qty": 4,
-    "candidatos": []
-   },
-   {
-    "idx": 22,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE COMMANDER RIEL PICATINNY",
-    "priceN": 10687.93,
-    "qty": 5,
-    "candidatos": []
-   },
-   {
-    "idx": 23,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SQUAD RIEL PICATINNY",
-    "priceN": 10687.93,
-    "qty": 5,
-    "candidatos": []
-   },
-   {
-    "idx": 24,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-6000 ACABADO CAMUFLAJE SAFARI RIEL PICATINNY",
-    "priceN": 10687.93,
-    "qty": 5,
-    "candidatos": []
-   },
-   {
-    "idx": 25,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 NOGAL RIEL PICATINNY",
-    "priceN": 10139.41,
-    "qty": 5,
-    "candidatos": []
-   },
-   {
-    "idx": 26,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 SAFARI RIEL PICATINNY",
-    "priceN": 11863.1,
-    "qty": 4,
-    "candidatos": []
-   },
-   {
-    "idx": 27,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 SQUAD RIEL PICATINNY",
-    "priceN": 11863.1,
-    "qty": 4,
-    "candidatos": []
-   },
-   {
-    "idx": 28,
-    "desc": "RIFLE SEMIAUTOMATICO CALIBRE , MARCA MENDOZA, MODELO RM22-3000 COMMANDER RIEL PICATINNY",
-    "priceN": 11863.1,
-    "qty": 5,
-    "candidatos": []
-   }
-  ],
-  "sinPrecio": [
-   {
-    "fichaId": 113,
-    "desc": "SUBAMETRALLADORA AUTOMATICA CALIBRE 9X19 MM, LARGO DEL CAÑON DE MARCA CESKA ZBROJOVKA, MODE LO CZS CORPION EVO 3A1",
-    "priceN": 41941.95
-   },
-   {
-    "fichaId": 207,
-    "desc": "RIFLE MARCA CESKA ZBROJOVKA TIPO CERROJO, MODELO CZ 600 ERGO CALIBRE 308 WIN, CON 1 CARGADOR DE 5 CARTUCHOS",
-    "priceN": 29730.28
-   },
-   {
-    "fichaId": 43,
-    "desc": "PISTOLA SEMIAUTOMATICA, MARCA SIG SAUER, MODELO P320 X- FIVE, LARGO DEL CAÑON DE FULL SIZE, CALIBRE 9 X 19 MM, COLOR GRIS OXFORD",
-    "priceN": 31792.12
-   },
-   {
-    "fichaId": 8,
-    "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA CESKA ZBROJOVKA MODELO CZ P07",
-    "priceN": 13067.63
-   },
-   {
-    "fichaId": 3,
-    "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 59, CALIBRE 0.380, COLOR PAVÓN",
-    "priceN": 17869.89
-   },
-   {
-    "fichaId": 7,
-    "desc": "PISTOLA CALIBRE 0.380\" AUTO MARCA SIG SAUER MODELO P365, ACABADO NITRON NEGRO MIRAS NOCTURNAS",
-    "priceN": 13050.51
-   }
-  ],
+  "sinFicha": [],
+  "sinPrecio": [],
   "excluidos": []
  },
  "cartuchos": {
@@ -574,15 +557,7 @@
    }
   ],
   "variantes": {},
-  "sinFicha": [
-   {
-    "idx": 20,
-    "desc": "",
-    "priceN": 6532.42,
-    "qty": 5,
-    "candidatos": []
-   }
-  ],
+  "sinFicha": [],
   "sinPrecio": [],
   "excluidos": []
  }
