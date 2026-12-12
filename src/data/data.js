@@ -673,6 +673,7 @@ window.DB = [
   mk(288, "Browning 1911-22 Black Label Medallion", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, SA estilo 1911", null, "dcam", "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME", "", ""),
   // Alta 09-dic-2026 (Saulo): capacidad de la hermana 196; peso/longitud sin dato (cañón de 30").
   mk(289, "Franchi Affinity 3 Sporting", "Franchi", "escopeta", "Italia", "12 GA", "4+1", "", "", "Semi-auto, sistema inercial", null, "dcam", "ESCOPETA CAL.12 FRANCHI AFFINITY3 LIN/SP", "", ""),
+  mk(290, "CZ P-10 F OR", "Ceska Zbrojovka", "pistola", "Rep. Checa", "9mm Parabellum", "19+1", "800g", "204mm", "Semi-auto, striker-fired full-size", null, "ejercito", "PISTOLA 9 mm CESKA CZ P-10 F VERS.OR.", "", ""),
 ];
 
 // ──────────────────────────────────────────────────────────────
@@ -708,7 +709,7 @@ const ARMAS_CON_RIEL = [50, 51, 52, 53, 54, 58, 69, 70, 71, 72, 74, 75, 76, 77, 
   112, 113, 114, 128, 143, 150, 151, 162, 174, 179, 190, 191, 202, 203, 221,
   231, // MR1 16": PDF «riel Picatinny» + Benelli «Scope mounting rail», mismas fuentes que la 143 (#161)
   239, 240, // CZ 457 LRP Black y MDT Chassis: «Picatinny mounting rail with 25 MOA inclination» (czfirearms.com, #180)
-  264, 268]; // Mendoza RM22-3000 Squad (01-oct-2026): el PDF dice «riel Picatinny», igual que sus hermanos 50-54
+  264, 268, 290]; // Mendoza RM22-3000 Squad (01-oct-2026): el PDF dice «riel Picatinny», igual que sus hermanos 50-54
 window.DB.forEach(a => { a.riel = ARMAS_CON_RIEL.includes(a.id); });
 
 // `fotoIlustrativa`: la foto es del modelo pero no del acabado que dice el registro
