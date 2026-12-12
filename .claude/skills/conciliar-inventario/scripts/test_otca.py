@@ -91,5 +91,13 @@ caso("liga en otra categoría", r["accesorios"]["existencias"] == {"7": 5})
 caso("la leyenda de venta exclusiva no cuenta",
      m.norm("RIFLE X (Venta exclusiva para Oficiales)") == m.norm("RIFLE X (Venta exclusiva para Oficiales, Jefes y Generales)"))
 
+# renglón sin descripción: liga por precio exacto, se mueve a armas; otro precio = sinFicha
+hoy2 = [it(1, "", 65.32, 5, "accesorios"), it(2, "", 70.0, 1, "accesorios")]
+r2 = m.mapear(hoy2, {}, {"sinDescripcion": {"65.32": 55}}, {})
+caso("sin descripción con precio exacto va a la ficha de arma",
+     r2["armas"]["existencias"] == {"55": 5} and "55" not in r2["accesorios"]["existencias"])
+caso("sin descripción con otro precio queda sinFicha",
+     [x["idx"] for x in r2["accesorios"]["sinFicha"]] == [2] and not r2["armas"]["sinFicha"])
+
 print(f"\n{'TODO OK' if not fallas else f'{fallas} FALLA(S)'}")
 raise SystemExit(1 if fallas else 0)
