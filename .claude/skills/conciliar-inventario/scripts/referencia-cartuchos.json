@@ -1,34 +1,26 @@
 {
-  "pdfDate": "2026-12-11",
+  "pdfDate": "2026-12-14",
   "pdfFile": "cartuchos",
-  "totalRows": 43,
+  "totalRows": 39,
   "rows": [
     {
       "idx": 1,
       "name": "CART.CAL.12.RIO.GAME.LOAD-32.32GR.P6",
       "desc": "CARTUCHO CALIBRE 12, MARCA RIO, GAME LOAD-32, 32 GR, PERDIGON 6",
-      "priceN": 10.77,
-      "qty": 3000,
+      "priceN": 10.76,
+      "qty": 25,
       "fichaId": 2061
     },
     {
       "idx": 2,
       "name": "CART. CAL. 12GA RIO GAME LOAD-32 32GR P4",
       "desc": "CARTUCHO CALIBRE 12, MARCA RIO, GAME LOAD-32, 32 GR, PERDIGON 4",
-      "priceN": 10.77,
-      "qty": 2100,
+      "priceN": 10.76,
+      "qty": 650,
       "fichaId": 2074
     },
     {
       "idx": 3,
-      "name": "CART.CAL.12.RIO.ROYAL.BUCK9, P.9P (3X3)",
-      "desc": "CARTUCHO CALIBRE 12, MARCA RIO, ROYAL BUCK 9, PERDIGON 9P (3X3)",
-      "priceN": 16.77,
-      "qty": 50,
-      "fichaId": 2016
-    },
-    {
-      "idx": 4,
       "name": "CART. 0. 40\" S&W AGUILA 180 GN.",
       "desc": "CARTUCHO CAL. 0.40\" S & W MARCA AGUILA DE 180 GR. F.M.J. COD. 1E402110",
       "priceN": 8.96,
@@ -36,7 +28,7 @@
       "fichaId": 2019
     },
     {
-      "idx": 5,
+      "idx": 4,
       "name": "CART. CAL. 40\" S&W AGUILA FMJ. 180GN.",
       "desc": "CARTUCHO CALIBRE 0.40\" S&W MARCA AGUILA FULL METAL JACKET 180 GN. PUNTA REDONDA CODIGO: 1E402111.",
       "priceN": 8.96,
@@ -44,111 +36,103 @@
       "fichaId": 2004
     },
     {
-      "idx": 6,
+      "idx": 5,
       "name": "CARTS. CAL. 12 EG DEL SUR SH 29 GR M.7.5",
       "desc": "CARTUCHO DE ESCOPETA CALIBRE 12, MARCA EG DEL SUR, SUBMARCA SPECIAL HUNTER 29 GRAMOS, MUNICIÓN 7.5.",
-      "priceN": 10.77,
+      "priceN": 10.76,
       "qty": 50,
       "fichaId": 2105
     },
     {
-      "idx": 7,
-      "name": "CARTUCHO CALIBRE 0.380\" AUTO, MARCA PMC,",
-      "desc": "CARTUCHO CALIBRE 0.380” AUTO, MARCA PMC, BRONZE, 90 GRAINS, FULL METAL JACKET (FMJ).",
-      "priceN": 11.76,
-      "qty": 200,
-      "fichaId": 2032
-    },
-    {
-      "idx": 8,
+      "idx": 6,
       "name": "CART.CAL.0.38\"SPL,MARCA PMC, 132 GRAINS",
       "desc": "CARTUCHO CALIBRE 0.38” SPL, MARCA PMC, BRONZE, 132 GRAINS, FULL METAL JACKET (FMJ).",
-      "priceN": 13.37,
-      "qty": 6650,
+      "priceN": 13.4,
+      "qty": 6250,
       "fichaId": 2129
     },
     {
-      "idx": 9,
+      "idx": 7,
       "name": "CART.CAL.243WIN100GR,B.T.",
       "desc": "CARTUCHO CALIBRE 243 WIN 100 GR, BOAT TAIL SP, MARCA ÁGUILA.",
-      "priceN": 27.89,
+      "priceN": 27.96,
       "qty": 180,
       "fichaId": 2021
     },
     {
-      "idx": 10,
+      "idx": 8,
       "name": "CART.CAL.270WIN130GR,SOFT POINT",
       "desc": "CARTUCHO CALIBRE 270 WIN 130 GR, SOFT POINT, MARCA ÁGUILA.",
-      "priceN": 27.89,
+      "priceN": 27.96,
       "qty": 3000,
       "fichaId": 2022
     },
     {
-      "idx": 11,
+      "idx": 9,
       "name": "CART. CAL. 30-30 WIN AGUILA 150GR RN",
       "desc": "CARTUCHO CALIBRE 30-30 WIN 150 GR, ROUND NOSE, MARCA ÁGUILA",
-      "priceN": 25.58,
-      "qty": 660,
+      "priceN": 25.65,
+      "qty": 460,
       "fichaId": 2024
     },
     {
-      "idx": 12,
+      "idx": 10,
       "name": "CART.CAL.12.A.VEL.1330.M#7.5,36G",
       "desc": "CARTUCHO MARCA AGUILA CAL. 12 ALTA VEL. 1330 M.#7.5, 36G",
-      "priceN": 12.68,
+      "priceN": 12.71,
       "qty": 3250,
       "fichaId": 2075
     },
     {
-      "idx": 13,
+      "idx": 11,
       "name": "CART.AGUILA.CAL12.TRP.AMER.1350M#7.5,24G",
       "desc": "CARTUCHO MARCA ÁGUILA CAL. 12 TRAP AMERICANO 1350 M.#7.5, 24G.",
-      "priceN": 8.76,
-      "qty": 3000,
+      "priceN": 8.78,
+      "qty": 2750,
       "fichaId": 2063
     },
     {
-      "idx": 14,
+      "idx": 12,
       "name": "CAR.AGUI. CAL.12G SKEET 9,24G",
       "desc": "CARTUCHO MARCA ÁGUILA CAL. 12 SKEET 1350 M.#9, 24G",
-      "priceN": 8.76,
-      "qty": 750,
+      "priceN": 8.78,
+      "qty": 250,
       "fichaId": 2095
     },
     {
-      "idx": 15,
+      "idx": 13,
       "name": "CART.ESCP.TRUST.CAL12.C.L.A00BUCK35.9POS",
       "desc": "CARTUCHO PARA ESCOPETA MARCA TRUST, CALIBRE 12, MODELO CAZA LINEA AZUL (BLUE LINE), 35 GRAMOS, MUNICIÓN DEL 00 BUCK, 9 POSTAS, EMPACADO EN CAJAS DE 25 PIEZAS.",
-      "priceN": 17.28,
-      "qty": 13225,
+      "priceN": 17.26,
+      "qty": 9900,
       "fichaId": 2120
     },
     {
-      "idx": 16,
+      "idx": 14,
       "name": "CARTUCHO 0.38\" SUPER CORBON 125 GR",
       "desc": "CARTUCHO MARCA CORBON CALIBRE 38 SUPER +P DE 125 GR. JHP. EN PRESENTACIÓN EN CAJA CON 20 CARTUCHOS",
-      "priceN": 54.86,
+      "priceN": 55.0,
       "qty": 892,
       "fichaId": 2026
     },
     {
-      "idx": 17,
+      "idx": 15,
       "name": "CART. CAL12 SAGA KING PIGEON CD 36GR M8",
       "desc": "CARTUCHO CAL. 12 G.A. MARCA SAGA, KING PIGEON CORTA DISTANCIA, 36 GRAMOS, MUNICIÓN 8.",
-      "priceN": 13.52,
+      "priceN": 13.51,
       "qty": 1250,
       "fichaId": 2076
     },
     {
-      "idx": 18,
+      "idx": 16,
       "name": "CART. CAL12 SAGA KING PIGEON CD 36GR M9",
       "desc": "CARTUCHO CAL. 12 G.A. MARCA SAGA, KING PIGEON CORTA DISTANCIA, 36 GRAMOS, MUNICIÓN 9.",
-      "priceN": 13.52,
+      "priceN": 13.51,
       "qty": 250,
       "fichaId": 2077
     },
     {
-      "idx": 19,
+      "idx": 17,
       "name": "CART. CAL12 SAGA SPORTING 28GR MUN7.5",
       "desc": "CARTUCHO CAL. 12 G.A. MARCA SAGA SPORTING 28, 28 GRAMOS, MUNICIÓN 7.5.",
       "priceN": 10.26,
@@ -156,31 +140,31 @@
       "fichaId": 2079
     },
     {
-      "idx": 20,
+      "idx": 18,
       "name": "CAR. CAL. 12 G.A. MAR. SAGA TOP EXP. 36,",
       "desc": "CARTUCHO CAL. 12 G.A. MARCA SAGA TOP EXPORT 36, 36 GRAMOS, MUNICIÓN 4.",
-      "priceN": 11.27,
-      "qty": 3000,
+      "priceN": 11.26,
+      "qty": 1950,
       "fichaId": 2114
     },
     {
-      "idx": 21,
+      "idx": 19,
       "name": "CART. CAL. 12 G.A. MAR. SAGA TOP EXPORT",
       "desc": "CARTUCHO CAL. 12 G.A. MARCA SAGA TOP EXPORT 36, 36 GRAMOS, MUNICIÓN 6.",
-      "priceN": 11.27,
-      "qty": 1000,
+      "priceN": 11.26,
+      "qty": 750,
       "fichaId": 2115
     },
     {
-      "idx": 22,
+      "idx": 20,
       "name": "CART CAL12 BORNAGHI SUMMA N9 24GR T4",
       "desc": "CARTUCHO MARCA BORNAGHI SUMMA CALIBRE 12 N. 9 24 GR. T4 CAT. CEBUL B424 09",
-      "priceN": 11.02,
+      "priceN": 11.01,
       "qty": 2175,
       "fichaId": 2135
     },
     {
-      "idx": 23,
+      "idx": 21,
       "name": "CART CAL12 SPRINT N7.5 24GR. T2",
       "desc": "CARTUCHO MARCA SPRINT CALIBRE 12 N. 7.5 24GR. T2 CAT. CEBUL B224 75",
       "priceN": 9.51,
@@ -188,23 +172,23 @@
       "fichaId": 2100
     },
     {
-      "idx": 24,
+      "idx": 22,
       "name": "CART CAL12 BORNAGHI PIG/PAPER 36GR N71/2",
       "desc": "CARTUCHO MARCA BORNAGHI CALIBRE 12GA. PIGEON PAPER 36 GR N.7 ½ CAT. CEBUL B436P 75",
-      "priceN": 16.52,
+      "priceN": 16.51,
       "qty": 1450,
       "fichaId": 2136
     },
     {
-      "idx": 25,
+      "idx": 23,
       "name": "CART. CAL. 12 EXCOPESA T5 PICH 36GR M7.5",
       "desc": "CARTUCHO MARCA J&G EXCOPESA CALIBRE 12 T5 PICHON MUN. 7.5 36GR CATALOGO 150 - 75",
-      "priceN": 14.52,
+      "priceN": 14.51,
       "qty": 4600,
       "fichaId": 2057
     },
     {
-      "idx": 26,
+      "idx": 24,
       "name": "CART. CAL. 12 BULLET C 24GR M8 0096-80",
       "desc": "CARTUCHO MARCA BULLET COMPETICIÓN CAL. 12 MUN. 8 24 GR. CAT. 0096-80",
       "priceN": 9.51,
@@ -212,63 +196,55 @@
       "fichaId": 2068
     },
     {
-      "idx": 27,
-      "name": "CAR.BULLETC.CAL12MUN.8-32 GR.CAT.0100-08",
-      "desc": "CARTUCHO MARCA BULLET CAZA CAL. 12 MUN. 8 32 GR. CAT. 0100-08",
-      "priceN": 10.52,
-      "qty": 1000,
-      "fichaId": 2137
-    },
-    {
-      "idx": 28,
+      "idx": 25,
       "name": "CAR. BULLETT4C.CAL12MUN.7.5-36GR.0072-75",
       "desc": "CARTUCHO MARCA BULLET T-4 CAZA CAL. 12 MUN. 7.5 36 GR. CAT. 0072-75",
-      "priceN": 12.52,
+      "priceN": 12.51,
       "qty": 3000,
       "fichaId": 2127
     },
     {
-      "idx": 29,
+      "idx": 26,
       "name": "CART.BULLETT-4C.CAL.12MUN8 36GR.C0072-08",
       "desc": "CARTUCHO MARCA BULLET T-4 CAZA CAL. 12 MUN. 8 36 GR. CAT. 0072-08",
-      "priceN": 12.52,
+      "priceN": 12.51,
       "qty": 1000,
       "fichaId": 2087
     },
     {
-      "idx": 30,
+      "idx": 27,
       "name": "CRT.BULLETT-5P1400F.CL12M.7.5-36,0078-75",
       "desc": "CARTUCHO MARCA BULLET T-5 PICHON 1400 FPS CAL. 12 MUN. 7.5 36 GR. CAT. 0078-75",
-      "priceN": 14.52,
-      "qty": 1425,
+      "priceN": 14.51,
+      "qty": 1375,
       "fichaId": 2088
     },
     {
-      "idx": 31,
+      "idx": 28,
       "name": "CART.CAL.30-30 WIN 150 GRS.P.ÁGUILA",
       "desc": "CARTUCHO CALIBRE 30-30 WIN 150 GR SOFT POINT MARCA ÁGUILA",
-      "priceN": 25.58,
+      "priceN": 25.65,
       "qty": 20,
       "fichaId": 2028
     },
     {
-      "idx": 32,
+      "idx": 29,
       "name": "CART.MAR.FIOCCHI,CAL. 12 GA, 7.5, 24 GR.",
       "desc": "CARTUCHO MARCA FIOCCHI, CALIBRE 12 GA, 7.5, 24 GR.",
-      "priceN": 11.52,
-      "qty": 3000,
+      "priceN": 11.55,
+      "qty": 2700,
       "fichaId": 2117
     },
     {
-      "idx": 33,
+      "idx": 30,
       "name": "CART.MARC.FIOCCHI, CAL.12 GA, 7.5, 28 GR",
       "desc": "CARTUCHO MARCA FIOCCHI, CALIBRE 12 GA, 7.5, 28 GR.",
-      "priceN": 11.52,
-      "qty": 3000,
+      "priceN": 11.55,
+      "qty": 2250,
       "fichaId": 2118
     },
     {
-      "idx": 34,
+      "idx": 31,
       "name": "CARTS CAL. 30 CARABINA AGUILA FMJ 110 GR",
       "desc": "CARTUCHO CAL. 30 CARABINA FULL METAL JACKET 110 GRANOS MARCA AGUILA",
       "priceN": 28.16,
@@ -276,31 +252,31 @@
       "fichaId": 2030
     },
     {
-      "idx": 35,
+      "idx": 32,
       "name": "CARTS CAL.308 WIN FIOCCHI DE 150 GRS.",
       "desc": "CARTUCHO CAL. 0.308\" WIN. (7.62 X 51 MM.) MARCA FIOCCHI, F.M.J. DE 150 GR. COD. 308A",
-      "priceN": 15.67,
-      "qty": 4000,
+      "priceN": 15.71,
+      "qty": 3600,
       "fichaId": 2033
     },
     {
-      "idx": 36,
+      "idx": 33,
       "name": "CARTUCHO CAL. 5.56X45 mm PMC X-TAC 55 GR",
       "desc": "CARTUCHO CALIBRE 5.56 X 45 mm MARCA PMC X-TC, 55 GRAINS, FULL METAL JACKET (FMJ-BT)",
-      "priceN": 11.99,
+      "priceN": 12.02,
       "qty": 3900,
       "fichaId": 2034
     },
     {
-      "idx": 37,
+      "idx": 34,
       "name": "CARTUCHO CAL7.62X51 mm PMC BALL M80 147G",
       "desc": "CARTUCHO CALIBRE 7.62 X 51 mm MARCA PMC BALL M80 ESLABONADO, DE 147 GRS",
-      "priceN": 32.96,
+      "priceN": 33.05,
       "qty": 200,
       "fichaId": 2092
     },
     {
-      "idx": 38,
+      "idx": 35,
       "name": "CARTS CAL.5.56 X 45 mm AGUILA FMJ 62 GR",
       "desc": "CARTUCHO CAL. 5.56 X 45 MM. MARCA AGUILA, F.M.J. DE 62 GRS. COD. 1E556110",
       "priceN": 12.09,
@@ -308,31 +284,23 @@
       "fichaId": 2035
     },
     {
-      "idx": 39,
-      "name": "CARTS CAL.9 mm CCI-SPEER LAWN FMJ 115GR",
-      "desc": "CARTUCHO CALIBRE 9 mm LUGER MARCA CCI-SPEER LAWMAN T.M.J. . 115 GRS., CODIGO 53650.",
-      "priceN": 7.84,
-      "qty": 300,
-      "fichaId": 2037
-    },
-    {
-      "idx": 40,
+      "idx": 36,
       "name": "CARTUCHO CAL 22-250 REM AGUILA 60 GR",
       "desc": "CARTUCHO CALIBRE 22-250 REM. MARCA AGUILA 60 GRS SOFT POINT",
-      "priceN": 26.28,
+      "priceN": 26.35,
       "qty": 14200,
       "fichaId": 2042
     },
     {
-      "idx": 41,
+      "idx": 37,
       "name": "CARTUCHO 0.300\" WIN MAG PARTIZAN 150 GR",
       "desc": "CARTUCHO CALIBRE 0.300\" WIN. MAG. MARCA PARTIZAN PUNTA SUAVE DE 150 GR.. CODIGO PP3001.",
-      "priceN": 34.34,
+      "priceN": 34.43,
       "qty": 7620,
       "fichaId": 2043
     },
     {
-      "idx": 42,
+      "idx": 38,
       "name": "CARTS CAL.40\" S&W AGUILA FMJ P R 180GR",
       "desc": "CARTUCHO CALIBRE 0.40\" S&W MARCA AGUILA FULL METAL JACKET 180 GN. PUNTA REDONDA CODIGO: 1E402111.",
       "priceN": 8.96,
@@ -340,10 +308,10 @@
       "fichaId": 2103
     },
     {
-      "idx": 43,
+      "idx": 39,
       "name": "CART.5.56 mm FEDERAL FMJ 62 GR XM855AF90",
       "desc": "CARTUCHO CALIBRE 5.56 mm MARCA FEDERAL AMERICAN EAGLE F.M.J.. 62 GRS., CODIGO XM855AF90.",
-      "priceN": 12.45,
+      "priceN": 12.48,
       "qty": 35,
       "fichaId": 2044
     }
