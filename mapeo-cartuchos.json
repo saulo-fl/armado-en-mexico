@@ -79,15 +79,7 @@
     0.991118,
     0.997496
   ],
-  "sinFicha": [
-    {
-      "idx": 4,
-      "name": "Cart. cal. 0.223” Rem.,PMC, B, 55 grains",
-      "priceN": 0.0,
-      "qty": 6,
-      "desc": "CARTUCHO CALIBRE 0.223” REM, MARCA PMC, BRONZE, 55 GRAINS, FULL METAL JACKET (FMJ-BOAT TAIL)."
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2061,
@@ -108,7 +100,14 @@
   "revisarPrecio": [],
   "totalPdf": 88279,
   "totalMapped": 88273,
-  "excluidos": [],
+  "excluidos": [
+    {
+      "idx": 4,
+      "name": "Cart. cal. 0.223” Rem.,PMC, B, 55 grains",
+      "priceN": 0.0,
+      "qty": 6
+    }
+  ],
   "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
