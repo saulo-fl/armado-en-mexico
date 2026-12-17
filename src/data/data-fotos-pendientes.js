@@ -37,7 +37,6 @@ window.AMX_FOTOS_PENDIENTES = {
   47: ['izquierda'],
   48: ['resolucion'],
   49: ['izquierda'],
-  56: ['reemplazar'],
   70: ['resolucion'],
   71: ['resolucion'],
   72: ['izquierda'],
