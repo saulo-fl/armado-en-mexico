@@ -70,4 +70,12 @@ window.AMX_GALERIA = {
       url: 'https://benelli.it/en/arma/mr1',
       alt: 'Benelli MR1 en acercamiento por el lado derecho, en blanco y negro: cajón con el grabado «MR1» y «BENELLI ARMI», manija de carga, riel superior, culata fija de polímero con pistolete, guardamonte y cargador' },
   ],
+  280: [
+    // Aportadas por Leonel (folio AMX-DQN5YC, 17-dic-2026, aprobadas por Saulo en el admin).
+    // Él mismo tapó el número de serie antes de enviarlas. La portada es la de su otro envío.
+    { img: 'galeria/280-1.webp', tipo: 'comunidad', autor: 'Leonel', folio: 'AMX-DQN5YC',
+      alt: 'Taurus GX4 Carry Graphene .380 de perfil por el lado derecho sobre una tabla blanca: corredera gris Graphene con estrías, armazón negro, gatillo plano y cargador extendido' },
+    { img: 'galeria/280-2.webp', tipo: 'comunidad', autor: 'Leonel', folio: 'AMX-DQN5YC',
+      alt: 'Taurus GX4 Carry Graphene .380 por el lado izquierdo: corredera gris con el grabado «TAURUS GX4 CARRY GRAPHENE» y «D.C.A.M., Cd. Mx.», empuñadura texturizada con el logo del toro y cargador extendido' },
+  ],
 };
