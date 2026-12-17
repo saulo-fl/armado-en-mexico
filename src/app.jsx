@@ -248,12 +248,22 @@ function App() {
   const [buscarLado, setBuscarLado] = useStateApp(null);
   const [history, setHistory] = useStateApp([]);
   const skipPush = useRefApp(false);
+  // La consulta de los filtros del catálogo (?calibre=…&clasificacion=…), 15-dic-2026.
+  // Va en una ref y no en estado: cambia con cada filtro y un estado repintaría la
+  // app entera por toque. Se guarda en cada entrada del historial y se le devuelve
+  // a CatalogScreen al volver (flecha de la app o «atrás» del navegador).
+  const busquedaCatalogo = useRefApp(_init.screen === 'catalog' ? window.location.search : '');
+  const alCambiarBusqueda = (s, escribir) => {
+    busquedaCatalogo.current = s;
+    if (!escribir || window.location.search === s) return;
+    try { window.history.replaceState(window.history.state, '', window.location.pathname + s); } catch (e) {}
+  };
 
   // Contexto de denuncia: solo en memoria, se borra al salir de /soporte
   const [reportContext, setReportContext] = useStateApp(null);
 
   const openReviewReport = (context) => {
-    setHistory((h) => [...h, { screen, productId, accesorioId, municionId, catalogFilter }]);
+    setHistory((h) => [...h, { screen, productId, accesorioId, municionId, catalogFilter, busqueda: busquedaCatalogo.current }]);
     setReportContext(context);
     setScreen('soporte');
   };
@@ -275,10 +285,12 @@ function App() {
     if (skipPush.current) { skipPush.current = false; return; }
     // Basta comparar la dirección que toca con la que hay. Al depender también
     // del filtro, /arsenal y /pistolas son direcciones distintas.
+    // En un listado del catálogo cuenta también la consulta de sus filtros.
     const url = amxBuildUrl(screen, productId, accesorioId, municionId, calibreId, catalogFilter, compareIds);
-    if (window.location.pathname === url) return;
+    const consulta = screen === 'catalog' && catalogFilter ? busquedaCatalogo.current : null;
+    if (window.location.pathname === url && (consulta === null || window.location.search === consulta)) return;
     try {
-      window.history[reemplazar ? 'replaceState' : 'pushState']({ screen, productId, accesorioId, municionId, calibreId }, '', url);
+      window.history[reemplazar ? 'replaceState' : 'pushState']({ screen, productId, accesorioId, municionId, calibreId }, '', url + (consulta || ''));
     } catch (e) {}
   }, [screen, productId, accesorioId, municionId, catalogFilter, compareIds, calibreId]);
 
@@ -288,6 +300,7 @@ function App() {
   useEffectApp(() => {
     const onPop = () => {
       const s = amxParsePath(window.location.pathname);
+      busquedaCatalogo.current = s.screen === 'catalog' ? window.location.search : '';
       skipPush.current = true;
       enTransicion(() => {
         setHistory([]);
@@ -350,6 +363,7 @@ function App() {
   const abrirRecorrido = () => { closeTutorial(); idsAntes.current = compareIds; setRecorrido(true); };
   const irARuta = (ruta) => {
     const s = amxParsePath(ruta);
+    busquedaCatalogo.current = '';
     setHistory([]);
     setScreen(s.screen);
     setProductId(s.productId);
@@ -411,7 +425,8 @@ function App() {
   }, [vp.isMobile]);
 
   const navigate = (target, filter) => enTransicion(() => {
-    setHistory(h => [...h, { screen, productId, catalogFilter }]);
+    setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]);
+    busquedaCatalogo.current = '';
     if (target === 'category') {
       setCatalogFilter(filter);
       setScreen('catalog');
@@ -422,25 +437,25 @@ function App() {
   });
 
   const openArma = (id) => enTransicion(() => {
-    setHistory(h => [...h, { screen, productId, catalogFilter }]);
+    setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]);
     setProductId(id);
     setScreen('product');
   });
 
   const openAccesorio = (id) => enTransicion(() => {
-    setHistory(h => [...h, { screen, productId, catalogFilter }]);
+    setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]);
     setAccesorioId(id);
     setScreen('accesorio');
   });
 
   const openMunicion = (id) => enTransicion(() => {
-    setHistory(h => [...h, { screen, productId, catalogFilter }]);
+    setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]);
     setMunicionId(id);
     setScreen('municion');
   });
 
   const openCalibre = (id) => enTransicion(() => {
-    setHistory(h => [...h, { screen, productId, catalogFilter }]);
+    setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]);
     setCalibreId(id);
     setScreen('calibre');
   });
@@ -452,12 +467,14 @@ function App() {
       setScreen(last.screen);
       setProductId(last.productId);
       setCatalogFilter(last.catalogFilter);
+      busquedaCatalogo.current = last.busqueda || '';
       return h.slice(0, -1);
     });
   });
 
   const navTab = (id) => enTransicion(() => {
     setHistory([]);
+    busquedaCatalogo.current = '';
     if (id === 'menu') setScreen('menu');
     else if (id === 'legal') setScreen('legal');
     else if (id === 'about') setScreen('about');
@@ -532,7 +549,8 @@ function App() {
     content = <window.HomeScreen onNav={navigate} onOpenArma={openArma} onOpenAccesorio={openAccesorio} onOpenMunicion={openMunicion} />;
   } else if (screen === 'catalog') {
     content = catalogFilter
-      ? <window.CatalogScreen initialFilter={catalogFilter}
+      ? <window.CatalogScreen key={JSON.stringify(catalogFilter)} initialFilter={catalogFilter}
+          busqueda={busquedaCatalogo.current} onBusqueda={alCambiarBusqueda}
           onOpenArma={openArma}
           compareIds={compareIds}
           toggleCompare={toggleCompare} />
@@ -658,8 +676,8 @@ function App() {
       {/* Floating Compare Bar (mobile only) */}
       {vp.isMobile && compareIds.length > 0 && screen !== 'compare' && (
         <window.CompareFloat ids={compareIds}
-          onOpen={() => { setHistory(h => [...h, { screen, productId, catalogFilter }]); setScreen('compare'); }}
-          onElegir={() => { setHistory(h => [...h, { screen, productId, catalogFilter }]); setScreen('compare'); setBuscarLado('b'); }}
+          onOpen={() => { setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]); setScreen('compare'); }}
+          onElegir={() => { setHistory(h => [...h, { screen, productId, catalogFilter, busqueda: busquedaCatalogo.current }]); setScreen('compare'); setBuscarLado('b'); }}
           onClear={clearCompare} />
       )}
 
