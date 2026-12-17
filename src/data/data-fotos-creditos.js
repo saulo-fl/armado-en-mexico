@@ -13,4 +13,5 @@
 //   github  su usuario de GitHub, si lo dio (la ficha enlaza a github.com/<usuario>)
 //   folio   el folio del envío (AMX-XXXXXX), para poder retirarla si lo pide
 window.AMX_FOTOS_CREDITO = {
+  280: { firma: "Leonel", folio: "AMX-EE66DG" },
 };
