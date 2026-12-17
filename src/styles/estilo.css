@@ -7808,6 +7808,9 @@
 .amx-v2 .amx-aporta-caja .amx-aporta-seccion { padding-top: var(--e4); border-top: 1px dashed var(--oficio-tinta-2); }
 .amx-v2 .amx-aporta-caja .amx-aporta-seccion:last-of-type { margin-bottom: var(--e4); }
 .amx-v2 .amx-aporta-specs-caja { min-width: 0; }
+/* Accesorios (dic-2026): sus especificaciones van en una caja dentro de su sección y del formulario. */
+.amx-v2 .amx-aporta-h3 { margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--manila-tinta); }
+.amx-v2 .amx-aporta-specs-acc { margin: var(--e3) 0 var(--e4); }
 .amx-v2 .amx-aporta-specs { margin: var(--e3) 0 0; padding-inline-start: 22px; font-family: var(--sans); font-size: 14.5px; line-height: 1.55; }
 .amx-v2 .amx-aporta-specs li + li { margin-top: 8px; }
 .amx-v2 .amx-aporta-specs b { color: var(--manila-tinta); }

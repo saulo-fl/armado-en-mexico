@@ -1425,7 +1425,7 @@ function ReportesWebTab({ onConteo }) {
 window.ReportesWebTab = ReportesWebTab;
 
 // ════════════════════════════════════════════════════════════════
-// FOTOS — fotos de arma aportadas por la comunidad (#536). Llegan por
+// FOTOS — fotos de arma y de accesorio aportadas por la comunidad (#536). Llegan por
 // POST /api/append/fotos al R2 privado; aquí se ven junto a la foto actual de
 // la ficha y se aprueban o se rechazan con un motivo de la lista fija
 // (functions/api/admin/fotos.js). Aprobar no publica nada: la foto entra al
@@ -1444,6 +1444,19 @@ const FOTO_ERROR = {
   sin_conexion_o_sesion: 'sin conexión o la sesión de Access caducó',
 };
 const errorFoto = (e) => (e && (FOTO_ERROR[e] || e)) || '';
+
+// La pieza de una foto: arma o accesorio según `entidad` (los ids chocan: el 113 de accesorio no
+// es el arma 113). Sin `entidad` (D1 sin migrar) es arma. Devuelve { tipo, nombre, foto }.
+function piezaDeFoto(f) {
+  if (f.entidad === 'accesorio') {
+    const acc = (window.ACCESORIOS || []).find((a) => a.id === f.arma_id);
+    const sinFoto = !acc || (window.accesorioSinFoto ? window.accesorioSinFoto(acc) : !acc.img);
+    return { tipo: 'ACCESORIO', nombre: acc ? acc.nombre : 'Accesorio #' + f.arma_id, foto: sinFoto ? null : '/' + acc.img.replace(/^\//, '') };
+  }
+  const arma = (window.DB || []).find((a) => a.id === f.arma_id);
+  return { tipo: 'ARMA', nombre: arma ? arma.nombre : 'Arma #' + f.arma_id, foto: arma && !window.armaSinFoto(arma) ? '/' + arma.img.replace(/^\//, '') : null };
+}
+window.amxPiezaDeFoto = piezaDeFoto;
 
 function FotosTab({ onConteo }) {
   const [filtro, setFiltro] = useState('pendiente');
@@ -1501,8 +1514,9 @@ function FotosTab({ onConteo }) {
     <div>
       <SectionHead title="Fotos de la comunidad" sub={`${c.pendiente || 0} por revisar · ${c.aprobada || 0} aprobadas · llegan del formulario de armado.mx, sin cuenta`} />
       <p style={txtMuted}>
-        La foto aportada se ve a la izquierda y la que tiene hoy la ficha, a la derecha. Revisa: de perfil con el cañón a la derecha,
-        el modelo y el acabado exactos, fondo liso, sin manos ni número de serie visible. Aprobar no publica nada: la foto entra
+        La foto aportada se ve a la izquierda y la que tiene hoy la ficha, a la derecha. Cada una dice si es de un ARMA o de un ACCESORIO.
+        Arma: de perfil con el cañón a la derecha, el modelo y el acabado exactos, fondo liso, sin manos ni número de serie visible.
+        Accesorio: la pieza sola (sin el arma), del modelo y calibre exactos, fondo liso. Aprobar no publica nada: la foto entra
         al catálogo con el flujo de fotos-producto. Rechazar o retirar borra la imagen del servidor. El correo solo se ve aquí.
       </p>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
@@ -1519,14 +1533,15 @@ function FotosTab({ onConteo }) {
 
       {datos.fotos.map((f) => {
         const est = FOTO_ESTADO[f.estado] || { label: f.estado, color: P.textDim };
-        const arma = (window.DB || []).find((a) => a.id === f.arma_id);
-        const actual = arma && !window.armaSinFoto(arma) ? '/' + arma.img.replace(/^\//, '') : null;
+        const pieza = piezaDeFoto(f);
+        const actual = pieza.foto;
         const pendiente = f.estado === 'pendiente';
         return (
           <div key={f.id} style={{ background: P.bgCard, border: `1px solid ${P.border}`, padding: 14, marginBottom: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap', marginBottom: 9 }}>
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '2px 7px', color: '#000', background: est.color }}>{est.label}</span>
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 14, color: P.text, letterSpacing: '0.04em' }}>{arma ? arma.nombre : 'Arma #' + f.arma_id}</span>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '1px 6px', color: P.text, border: `1px solid ${P.border}` }}>{pieza.tipo}</span>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 14, color: P.text, letterSpacing: '0.04em' }}>{pieza.nombre}</span>
               <span style={{ flex: 1 }} />
               <span style={mono}>{f.id} · {String(f.creado || '').slice(0, 16).replace('T', ' ')} UTC</span>
             </div>
@@ -1541,7 +1556,7 @@ function FotosTab({ onConteo }) {
                 <div style={etq}>Aportada</div>
                 <div style={marco}>
                   {f.tiene_imagen
-                    ? <img src={window.Store.fotoComunidadUrl(f.id)} alt={'Foto aportada para ' + (arma ? arma.nombre : f.arma_id)} style={imagen} loading="lazy" />
+                    ? <img src={window.Store.fotoComunidadUrl(f.id)} alt={'Foto aportada para ' + pieza.nombre} style={imagen} loading="lazy" />
                     : <span style={Object.assign({}, mono, { color: '#555' })}>imagen borrada del servidor</span>}
                 </div>
               </div>
@@ -1549,7 +1564,7 @@ function FotosTab({ onConteo }) {
                 <div style={etq}>Foto actual de la ficha</div>
                 <div style={marco}>
                   {actual
-                    ? <img src={actual} alt={'Foto actual de ' + arma.nombre} style={imagen} loading="lazy" />
+                    ? <img src={actual} alt={'Foto actual de ' + pieza.nombre} style={imagen} loading="lazy" />
                     : <span style={Object.assign({}, mono, { color: '#555' })}>la ficha no tiene foto</span>}
                 </div>
               </div>

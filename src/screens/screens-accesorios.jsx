@@ -197,6 +197,11 @@ function AccesorioFicha({ accesorioId, onOpenArma, onNav, compareIds, onReportRe
                     className="amx-sello--estampa" />
                 </span>
               </div>
+              {/* Fotos de la comunidad: el crédito si la aportó alguien y el aviso si le falta
+                  foto o la que tiene no sirve (como en la ficha de arma). Por id de ACCESORIO:
+                  el 113 de aquí no es el arma 113. */}
+              <window.CreditoFoto accesorioId={acc.id} />
+              <window.AvisoFoto accesorio={acc} onNav={onNav} />
             </div>
 
             <div className="amx-carpeta-ficha">

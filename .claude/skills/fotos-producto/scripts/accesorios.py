@@ -13,6 +13,7 @@ Fotos de ACCESORIOS para armado.mx: recorta con alfa lo bajado y lo da de alta e
     uv run accesorios.py preparar [--solo 101,120_1]   # accesorios-fuente/ -> fotos-trabajo/accesorios/ + hoja
     uv run accesorios.py aplicar --aprobar 104,121_2    # copia a imagenes/accesorios/ y reescribe ACC_FOTO
     uv run accesorios.py verificar
+    uv run accesorios.py autocheck                      # credito de la comunidad, con asserts
 
 Las fotos se bajan a `Catalogo de Armas/accesorios-fuente/<id>.<ext>` (lo hace el agente, no el
 script: ver SKILL.md). Carpeta propia y no `fotos-fuente/`, porque los ids de accesorio (101-134,
@@ -42,6 +43,11 @@ DATAJS = fotos.DATOS / "data-accesorios.js"
 EXT = (".jpg", ".jpeg", ".png", ".webp")
 MARCA_INI = "/* ↓ generado por accesorios.py"
 MARCA_FIN = "/* ↑ fin generado por accesorios.py ↑ */"
+# Fotos de la comunidad (#536): `traer.py comunidad` deja las aprobadas de ACCESORIO en
+# accesorios-fuente/ con su procedencia; al aplicarlas, su credito va a un mapa APARTE del de
+# armas (los ids chocan): window.AMX_FOTOS_CREDITO_ACC en data-fotos-creditos-accesorios.js.
+CREDITOS_ACC = fotos.DATOS / "data-fotos-creditos-accesorios.js"
+MANIFIESTO_COMUNIDAD = FUENTE / "procedencia-comunidad.json"
 
 
 def catalogo():
@@ -168,6 +174,66 @@ def _hoja(filas, accs):
         "{z.querySelector('img').src=ev.target.src;z.style.display='grid'}})</script></html>", "utf-8")
 
 
+def credito_de(stem, registros):
+    """{firma, github?, folio} si la candidata `stem` (p. ej. «113») es la foto de la comunidad de
+    `registros` (procedencia-comunidad.json); si no (de fabricante, otra candidata), None."""
+    for g in registros:
+        if (g.get("fuente") == "comunidad" and g.get("entidad", "accesorio") == "accesorio"
+                and Path(str(g.get("archivo") or "")).stem == stem and str(g.get("firma") or "").strip()):
+            c = {"firma": g["firma"].strip(), "folio": g.get("folio") or ""}
+            if g.get("github"):
+                c["github"] = g["github"]
+            return {k: c[k] for k in ("firma", "github", "folio") if k in c}
+    return None
+
+
+def creditos_leer():
+    js = ("global.window=global;require('./data-fotos-creditos-accesorios.js');"
+          "console.log(JSON.stringify(window.AMX_FOTOS_CREDITO_ACC||{}))")
+    out = subprocess.run(["node", "-e", js], cwd=fotos.DATOS, capture_output=True,
+                         text=True, encoding="utf-8", check=True)
+    return {int(k): v for k, v in json.loads(out.stdout).items()}
+
+
+def actualizar_creditos(aplicadas, registros=None):
+    """Pone o quita el credito de cada (stem, id) aplicado; devuelve cuantos cambiaron."""
+    if registros is None:
+        registros = json.loads(MANIFIESTO_COMUNIDAD.read_text("utf-8")) if MANIFIESTO_COMUNIDAD.exists() else []
+    mapa = creditos_leer()
+    antes = dict(mapa)
+    for stem, i in aplicadas:
+        c = credito_de(stem, registros)
+        if c:
+            mapa[int(i)] = c
+        else:
+            mapa.pop(int(i), None)
+    if mapa == antes:
+        return 0
+    texto = CREDITOS_ACC.read_text("utf-8").replace(fotos.CRLF, fotos.NL)
+    CREDITOS_ACC.write_text(fotos.creditos_texto(texto, mapa, "AMX_FOTOS_CREDITO_ACC"), "utf-8")
+    index = fotos.REPO / "src" / "pages" / "index.html"
+    html = index.read_text("utf-8")
+    nuevo, ver = fotos.subir_version(html.replace(fotos.CRLF, fotos.NL), "data-fotos-creditos-accesorios.js")
+    if ver:
+        index.write_text(nuevo.replace(fotos.NL, fotos.CRLF) if fotos.CRLF in html else nuevo, "utf-8")
+        print(f"  data-fotos-creditos-accesorios.js?v={ver} en src/pages/index.html")
+    return sum(1 for i in set(mapa) | set(antes) if mapa.get(i) != antes.get(i))
+
+
+def autocheck(args=None):
+    reg = [{"id": 113, "entidad": "accesorio", "fuente": "comunidad", "archivo": "113.jpg", "firma": "Fer",
+            "github": "fer-gh", "folio": "AMX-FFFFFF"},
+           {"id": 114, "entidad": "accesorio", "fuente": "comunidad", "archivo": "114.jpg", "firma": " ", "folio": "AMX-G"},
+           {"id": 115, "entidad": "arma", "fuente": "comunidad", "archivo": "115.jpg", "firma": "Eva", "folio": "AMX-H"}]
+    assert credito_de("113", reg) == {"firma": "Fer", "github": "fer-gh", "folio": "AMX-FFFFFF"}
+    assert credito_de("113_1", reg) is None, "otra candidata (de fabricante): sin credito"
+    assert credito_de("114", reg) is None, "sin firma no hay credito"
+    assert credito_de("115", reg) is None, "un registro de ARMA no da credito a un accesorio"
+    assert credito_de("116", reg) is None
+    print("accesorios.py: autocheck OK")
+    return 0
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 
 def aplicar(args):
@@ -200,6 +266,9 @@ def aplicar(args):
     bloque = (MARCA_INI + " · no editar a mano ↓ */\nconst ACC_FOTO = {\n" + "\n".join(pares) + "\n};\n" + MARCA_FIN)
     DATAJS.write_text(js[:ini] + bloque + js[fin:], "utf-8")
     print(f"ACC_FOTO: {len(pares)} fotos")
+    cambios = actualizar_creditos(list(zip(stems, ids)))
+    if cambios:
+        print(f"creditos de la comunidad (accesorios) actualizados: {cambios}")
     return verificar(args)
 
 
@@ -225,6 +294,7 @@ def main():
     p = sub.add_parser("aplicar"); p.add_argument("--aprobar", required=True, help="stems aprobados (104,121_2)")
     p.set_defaults(fn=aplicar)
     sub.add_parser("verificar").set_defaults(fn=verificar)
+    sub.add_parser("autocheck").set_defaults(fn=autocheck)
     args = ap.parse_args()
     sys.exit(args.fn(args) or 0)
 
