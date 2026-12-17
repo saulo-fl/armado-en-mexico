@@ -2759,6 +2759,11 @@
 .amx-v2 .amx-articulo:focus-visible .amx-articulo-foto { transform: translateY(-4px); }
 .amx-v2 .amx-articulo-foto img {
   display: block;
+  /* Caja fija (17-dic-2026, repisa sin fotos en iPhone): el tamaño sale de la
+     celda y no de la densidad del srcset, que declara 1200w aunque el original
+     mida menos (pmc__380acp: 433 px) y en pantallas 3x la dejaba diminuta. */
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -4465,6 +4470,7 @@
 .amx-v2 .amx-mostrador .amx-articulo-foto img {
   position: relative;
   z-index: 1;
+  width: auto;                        /* no hereda la caja fija de la repisa */
   height: calc(var(--alto-foto) * var(--escala, 1));
   max-height: none;
   max-width: none;                    /* el casco del calibre 12 es más ancho que la

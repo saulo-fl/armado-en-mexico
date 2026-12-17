@@ -2996,6 +2996,9 @@ window.Repisa = Repisa;
 
 // Un artículo de la repisa: la caja (o la silueta con su sello) apoyada en la
 // tabla y la etiqueta pegada al canto. Si la foto no llega, cae a la silueta.
+// Sin «auto» en sizes (17-dic-2026, reporte de Saulo desde iPhone: la repisa salía sin
+// fotos). La <img> toma su caja de la celda (estilo.css, .amx-articulo-foto img); sizes
+// fijo = la misma elección de archivo en todos los navegadores.
 function RepisaArticulo({ foto, silueta, alt, etiqueta, ariaLabel, onClick }) {
   const [fallo, setFallo] = React.useState(false);
   const conFoto = foto && !fallo;
@@ -3004,7 +3007,7 @@ function RepisaArticulo({ foto, silueta, alt, etiqueta, ariaLabel, onClick }) {
       <button type="button" className="amx-articulo" onClick={onClick} aria-label={ariaLabel}>
         <span className="amx-articulo-foto">
           {conFoto
-            ? <img {...imgResponsiva(foto, 'auto, (max-width: 700px) 140px, 170px')} alt={alt || ''} loading="lazy" decoding="async" onError={() => setFallo(true)} />
+            ? <img {...imgResponsiva(foto, '(max-width: 700px) 140px, 170px')} alt={alt || ''} loading="lazy" decoding="async" onError={() => setFallo(true)} />
             : <span className="amx-articulo-vacio">
                 {silueta && <span className="amx-silueta-acc" aria-hidden="true" style={{ '--silueta-forma': `url(${silueta})` }} />}
                 <span className="amx-sello amx-sello--pendiente" aria-hidden="true">Foto pendiente</span>
