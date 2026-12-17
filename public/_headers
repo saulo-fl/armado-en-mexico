@@ -116,6 +116,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /data-fotos-creditos.js
   Cache-Control: public, max-age=0, must-revalidate
+/data-fotos-pendientes-accesorios.js
+  Cache-Control: public, max-age=0, must-revalidate
+/data-fotos-creditos-accesorios.js
+  Cache-Control: public, max-age=0, must-revalidate
 /fotos-credito.js
   Cache-Control: public, max-age=0, must-revalidate
 /data-galeria.js

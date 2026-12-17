@@ -4,10 +4,13 @@
 // (§7 c, e) de TERMINOS-ADICIONALES.md, en la raíz del repositorio.
 
 // ══════════════════════════════════════════════════════════════
-// APORTA FOTOS (#536) — fotos de arma aportadas por la comunidad
-// · AvisoFoto: el aviso «¿Tienes esta arma? Ayúdanos con su foto» de la ficha.
-// · AportaFotosScreen: la página /aporta-fotos (especificaciones + lista de armas que
-//   necesitan foto + el formulario).
+// APORTA FOTOS (#536) — fotos de arma y de accesorio aportadas por la comunidad
+// · AvisoFoto: el aviso «¿Tienes esta arma? Ayúdanos con su foto» de la ficha (con
+//   `accesorio` en vez de `arma`: «¿Tienes este accesorio?…», en la ficha de accesorio).
+// · AportaFotosScreen: la página /aporta-fotos (especificaciones + listas de armas y de
+//   accesorios que necesitan foto + el formulario). ?arma=ID o ?accesorio=ID lo abre.
+// Los ids de accesorio (101-134, 201…) CHOCAN con los de arma: toda la ruta lleva la entidad
+// junto al id (el envío manda `entidad: 'accesorio'` + `accesorioId`, nunca `armaId`).
 // · FormularioFoto: hasta 3 fotos, firma, usuario de GitHub y correo opcionales, las dos
 //   casillas (la foto es mía / licencia CC BY-SA 4.0) y Turnstile con la acción `foto`.
 //
@@ -47,14 +50,27 @@
     ['La foto es tuya', 'y aceptas publicarla con licencia CC BY-SA 4.0, con tu crédito.'],
   ];
 
+  // La foto de un ACCESORIO: la pieza sola. Lo demás, como en las armas.
+  const SPECS_ACC = [
+    ['La pieza sola, sin el arma,', 'completa y sin cortar por el borde.'],
+    ['Fondo liso y claro', '(sábana, cartulina, pared). El fondo lo quitamos nosotros.'],
+    ['Sin personas ni manos', 'ni otros objetos al lado.'],
+    ['Luz pareja y sin tinte:', 'de día junto a una ventana o con luz blanca; sin flash directo.'],
+    ['Al menos 2000 px de lado mayor', '(cualquier teléfono actual), sin filtros, zoom digital ni marca de agua.'],
+    ['Del modelo y calibre exactos de la ficha.', 'Si la pieza trae grabados el calibre o la marca, que se lean.'],
+    ['La foto es tuya', 'y aceptas publicarla con licencia CC BY-SA 4.0, con tu crédito.'],
+  ];
+
   const MOTIVO_TEXTO = {
     'sin-foto': 'todavía no tiene foto',
     reemplazar: 'la foto actual no sirve (fondo, encuadre o tamaño)',
     izquierda: 'la foto actual mira a la izquierda',
     resolucion: 'la foto actual es de baja resolución',
+    'otro-producto': 'la foto actual es de otro producto',
   };
   const MOTIVO_CORTO = {
     'sin-foto': 'Sin foto', reemplazar: 'Foto por cambiar', izquierda: 'Mira a la izquierda', resolucion: 'Resolución baja',
+    'otro-producto': 'Es otro producto',
   };
   const TIPO_PLURAL = { pistola: 'Pistolas', revolver: 'Revólveres', rifle: 'Rifles', escopeta: 'Escopetas', carabina: 'Carabinas' };
 
@@ -67,6 +83,18 @@
     return Array.isArray(lista) ? lista.slice() : [];
   }
   window.amxMotivosFoto = motivosFoto;
+
+  // Lo mismo para un ACCESORIO: sin foto lo detecta la web (accesorioSinFoto); el resto sale de
+  // data-fotos-pendientes-accesorios.js (a mano, con su razón). Mapa aparte del de armas: los ids
+  // chocan, y el accesorio 113 no es el arma 113.
+  function motivosFotoAccesorio(acc) {
+    if (!acc) return [];
+    if (window.accesorioSinFoto && window.accesorioSinFoto(acc)) return ['sin-foto'];
+    const lista = (window.AMX_FOTOS_PENDIENTES_ACC || {})[acc.id];
+    return Array.isArray(lista) ? lista.slice() : [];
+  }
+  window.amxMotivosFotoAccesorio = motivosFotoAccesorio;
+  const detalleAccesorio = (acc) => (acc && (window.AMX_FOTOS_DETALLE_ACC || {})[acc.id]) || '';
 
   const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const frase = (motivos) => motivos.map((m) => MOTIVO_TEXTO[m] || m).join(' · ');
@@ -142,6 +170,9 @@
     email_invalido: 'Revisa el correo, o déjalo vacío.',
     nota_invalida: 'La nota es demasiado larga (máximo 300 caracteres).',
     arma_invalida: 'No reconocemos esa arma. Recarga la página y elígela de nuevo.',
+    accesorio_invalido: 'No reconocemos ese accesorio. Recarga la página y elígelo de nuevo.',
+    entidad_invalida: 'No sabemos si la foto es de un arma o de un accesorio. Recarga la página y reintenta.',
+    fotos_accesorio_no_disponible: 'Todavía no recibimos fotos de accesorios. Inténtalo en unos días; las de armas sí se reciben.',
     tipo_no_admitido: 'Ese tipo de archivo no se admite. Usa JPG, PNG o WebP.',
     foto_demasiado_grande: 'La foto pesa más de 15 MB.',
     foto_demasiado_chica: 'La foto pesa muy poco para ser original de la cámara. Usa la foto sin reducir.',
@@ -153,6 +184,7 @@
     ticket_invalido: 'Pasaron más de 15 minutos desde la primera foto. Las que faltan se mandarán como un envío nuevo.',
     envio_completo: 'Este envío ya tiene sus 3 fotos.',
     arma_distinta: 'Las fotos de un envío deben ser de la misma arma.',
+    pieza_distinta: 'Las fotos de un envío deben ser de la misma pieza.',
     http_429: 'Demasiados envíos seguidos. Espera unos segundos y reintenta.',
   };
   const CAMPO_DE_ERROR = { firma_invalida: 'firma', github_invalido: 'github', email_invalido: 'email', nota_invalida: 'nota' };
@@ -178,7 +210,12 @@
 
   // ── El formulario ─────────────────────────────────────────────────────────
   let _seq = 0;
-  function FormularioFoto({ arma, onCerrar }) {
+  // Recibe `arma` o `accesorio` (uno de los dos).
+  function FormularioFoto({ arma, accesorio, onCerrar }) {
+    const pieza = arma || accesorio;
+    const esAcc = !arma;
+    // El id va con su entidad: el accesorio 113 no es el arma 113.
+    const idMeta = esAcc ? { entidad: 'accesorio', accesorioId: pieza.id } : { armaId: pieza.id };
     const base = useId();
     const [fotos, setFotos] = useState([]);   // { clave, nombre, estado, blob, url, ancho, alto, error, enviada }
     const [firma, setFirma] = useState('');
@@ -268,9 +305,9 @@
         setEstado({ kind: 'enviando', texto: `Enviando foto ${k} de ${pendientes.length}…` });
         const primera = !envio.current;
         const meta = primera
-          ? { armaId: arma.id, firma: firma.trim(), github: github.trim().replace(/^@/, ''), email: email.trim(),
+          ? { ...idMeta, firma: firma.trim(), github: github.trim().replace(/^@/, ''), email: email.trim(),
             nota: nota.trim(), propia: true, licencia: true, turnstile: token }
-          : { armaId: arma.id, folio: envio.current.folio, ticket: envio.current.ticket };
+          : { ...idMeta, folio: envio.current.folio, ticket: envio.current.ticket };
         const r = await enviarUnaFoto(f.blob, meta);
         if (primera) cap.gastar();             // el token es de un solo uso, pase lo que pase
         if (!r.ok) {
@@ -297,7 +334,7 @@
           <p className="amx-reporte-exito-tit">✓ {estado.n === 1 ? 'Foto recibida' : estado.n + ' fotos recibidas'} · folio <b>{estado.folio}</b></p>
           <p>Gracias. Una persona del equipo la revisará antes de publicarla; hasta entonces no se ve en el sitio.
             Guarda tu folio por si quieres preguntar por ella.</p>
-          <p>Si la aprobamos, entrará a la ficha de {arma.nombre} con licencia CC BY-SA 4.0 y tu firma como crédito.</p>
+          <p>Si la aprobamos, entrará a la ficha de {pieza.nombre} con licencia CC BY-SA 4.0 y tu firma como crédito.</p>
           {onCerrar && <p><button type="button" className="amx-enlace-tinta" onClick={onCerrar}>Aportar otra foto</button></p>}
         </div>
       );
@@ -306,7 +343,7 @@
     const quedan = FOTOS_POR_ENVIO - fotos.length;
     const err = (c) => errores[c];
     return (
-      <form className="amx-reporte amx-foto-form" onSubmit={enviar} noValidate aria-label={'Aportar foto de ' + arma.nombre}>
+      <form className="amx-reporte amx-foto-form" onSubmit={enviar} noValidate aria-label={'Aportar foto de ' + pieza.nombre}>
         <div className="amx-reporte-advertencia" role="note">
           <p className="amx-reporte-advertencia-tit">Antes de subirla</p>
           <p>La foto se vuelve a guardar en tu navegador antes de enviarse, así que no viaja su ubicación ni los datos de tu cámara.
@@ -314,7 +351,7 @@
         </div>
 
         <fieldset className="amx-foto-fotos">
-          <legend className="amx-reporte-sub">Fotos de {arma.nombre}</legend>
+          <legend className="amx-reporte-sub">Fotos de {pieza.nombre}</legend>
           <p className="amx-renglon-ayuda" id={idDe('fotos-ayuda')}>
             Hasta {FOTOS_POR_ENVIO} fotos, JPG, PNG o WebP, de lo más grande que tengas (ideal 2000 px o más).
           </p>
@@ -383,7 +420,7 @@
               <div className="amx-reporte-campo">
                 <label className="amx-renglon-etq" htmlFor={idDe('nota')}>Nota (opcional)</label>
                 <input id={idDe('nota')} ref={registrar('nota')} className="amx-renglon" value={nota} maxLength={300}
-                  placeholder="p. ej. el acabado exacto de tu arma"
+                  placeholder={esAcc ? 'p. ej. el calibre o la capacidad que marca la pieza' : 'p. ej. el acabado exacto de tu arma'}
                   aria-invalid={err('nota') ? 'true' : undefined}
                   onChange={(e) => { setNota(e.target.value); if (errores.nota) setErrores({}); }} />
                 {err('nota') && <p className="amx-reporte-err">{err('nota')}</p>}
@@ -394,7 +431,7 @@
               <legend className="amx-renglon-etq">Tus declaraciones<span className="amx-soporte-req"> *</span></legend>
               <label className="amx-reporte-casilla">
                 <input type="checkbox" checked={propia} ref={registrar('declaracion')} onChange={(e) => { setPropia(e.target.checked); setErrores({}); }} />
-                <span>La foto es mía: yo la tomé, de esta arma, y no sale nadie.</span>
+                <span>La foto es mía: yo la tomé, {esAcc ? 'de este accesorio' : 'de esta arma'}, y no sale nadie.</span>
               </label>
               <label className="amx-reporte-casilla">
                 <input type="checkbox" checked={licencia} onChange={(e) => { setLicencia(e.target.checked); setErrores({}); }} />
@@ -421,26 +458,32 @@
   window.FormularioFoto = FormularioFoto;
 
   // ── El aviso de la ficha ──────────────────────────────────────────────────
-  function irAPortar(id, onNav) {
-    window.amxFotoPreseleccion = id;
+  // La preselección viaja con su entidad: { entidad: 'arma' | 'accesorio', id }.
+  function irAPortar(entidad, id, onNav) {
+    window.amxFotoPreseleccion = { entidad, id };
     if (onNav) onNav('aporta-fotos');
   }
 
-  function AvisoFoto({ arma, onNav }) {
-    const motivos = motivosFoto(arma);
+  // Recibe `arma` o `accesorio`. Mismo aviso y mismo estilo para los dos.
+  function AvisoFoto({ arma, accesorio, onNav }) {
+    const esAcc = !arma && !!accesorio;
+    const pieza = arma || accesorio;
+    const motivos = esAcc ? motivosFotoAccesorio(pieza) : motivosFoto(pieza);
     if (!motivos.length) return null;
-    const href = '/aporta-fotos?arma=' + arma.id;
+    const entidad = esAcc ? 'accesorio' : 'arma';
+    const href = '/aporta-fotos?' + entidad + '=' + pieza.id;
+    const detalle = esAcc ? detalleAccesorio(pieza) : '';
     return (
-      <aside className="amx-foto-aviso" aria-label="Aportar una foto de esta arma">
-        <strong className="amx-foto-aviso-tit">¿Tienes esta arma? Ayúdanos con su foto</strong>
+      <aside className="amx-foto-aviso" aria-label={esAcc ? 'Aportar una foto de este accesorio' : 'Aportar una foto de esta arma'}>
+        <strong className="amx-foto-aviso-tit">{esAcc ? '¿Tienes este accesorio? Ayúdanos con su foto' : '¿Tienes esta arma? Ayúdanos con su foto'}</strong>
         <p className="amx-foto-aviso-texto">
           {motivos[0] === 'sin-foto'
             ? 'Esta ficha todavía no tiene foto.'
-            : 'Esta ficha pide una foto mejor: ' + frase(motivos) + '.'}
+            : detalle ? detalle + '.' : 'Esta ficha pide una foto mejor: ' + frase(motivos) + '.'}
           {' '}Si es tuya, puedes aportarla sin crear cuenta; se revisa antes de publicarla.
         </p>
         <a className="amx-reportar-error-boton" href={href}
-          onClick={(e) => { if (onNav) { e.preventDefault(); irAPortar(arma.id, onNav); } }}>
+          onClick={(e) => { if (onNav) { e.preventDefault(); irAPortar(entidad, pieza.id, onNav); } }}>
           Aportar mi foto
         </a>
       </aside>
@@ -449,9 +492,10 @@
   window.AvisoFoto = AvisoFoto;
 
   // ── El crédito bajo la foto de la ficha ───────────────────────────────────
-  // Solo en las armas cuya foto aportó la comunidad (window.AMX_FOTOS_CREDITO, por id de arma).
-  function CreditoFoto({ armaId }) {
-    const c = window.amxCreditoFoto(armaId);
+  // Solo en las piezas cuya foto aportó la comunidad: armas (window.AMX_FOTOS_CREDITO, por id de
+  // arma) o accesorios (window.AMX_FOTOS_CREDITO_ACC, por id de accesorio; con `accesorioId`).
+  function CreditoFoto({ armaId, accesorioId }) {
+    const c = accesorioId != null ? window.amxCreditoFotoAccesorio(accesorioId) : window.amxCreditoFoto(armaId);
     if (!c) return null;
     return (
       <p className="amx-copia-credito">
@@ -466,8 +510,15 @@
 
   // ── Créditos: las fotos de la comunidad que ya están en el catálogo ───────
   function CreditosFotos() {
-    const fotos = window.amxFotosConCredito();
-    const slugs = window.amxSlugIndex ? window.amxSlugIndex().slugPorA : {};
+    const idx = window.amxSlugIndex ? window.amxSlugIndex() : {};
+    const slugsA = idx.slugPorA || {};
+    const slugsC = idx.slugPorC || {};
+    // Armas y accesorios en una sola lista; cada uno con su enlace (los ids no se mezclan).
+    const fotos = window.amxFotosConCredito().map(({ arma, credito }) => ({
+      clave: 'a' + arma.id, nombre: arma.nombre, ruta: slugsA[arma.id] || 'arsenal', credito,
+    })).concat((window.amxFotosAccConCredito ? window.amxFotosAccConCredito() : []).map(({ accesorio, credito }) => ({
+      clave: 'c' + accesorio.id, nombre: accesorio.nombre, ruta: slugsC[accesorio.id] || 'accesorios', credito,
+    })));
     return (
       <section className="amx-aporta-seccion" id="creditos" aria-labelledby="aporta-creditos">
         <h2 id="aporta-creditos" className="amx-aporta-h2">Fotos de la comunidad</h2>
@@ -477,9 +528,9 @@
             <p className="amx-renglon-ayuda">Estas fotos las tomaron personas como tú y se publican con su crédito, bajo
               {' '}<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
             <ul className="amx-aporta-creditos">
-              {fotos.map(({ arma, credito }) => (
-                <li key={arma.id}>
-                  <a href={'/' + (slugs[arma.id] || 'arsenal')}>{arma.nombre}</a>
+              {fotos.map(({ clave, nombre, ruta, credito }) => (
+                <li key={clave}>
+                  <a href={'/' + ruta}>{nombre}</a>
                   {' — foto de '}
                   {credito.href
                     ? <a href={credito.href} target="_blank" rel="noopener noreferrer nofollow">{credito.firma}</a>
@@ -502,20 +553,50 @@
     return (window.DB || []).map((a) => ({ arma: a, motivos: motivosFoto(a) })).filter((x) => x.motivos.length)
       .sort((x, y) => (Number(y.motivos[0] === 'sin-foto') - Number(x.motivos[0] === 'sin-foto')) || x.arma.nombre.localeCompare(y.arma.nombre, 'es'));
   }
+  function accesoriosQueNecesitanFoto() {
+    return (window.ACCESORIOS || []).map((a) => ({ accesorio: a, motivos: motivosFotoAccesorio(a) })).filter((x) => x.motivos.length)
+      .sort((x, y) => (Number(y.motivos[0] === 'sin-foto') - Number(x.motivos[0] === 'sin-foto')) || x.accesorio.nombre.localeCompare(y.accesorio.nombre, 'es'));
+  }
+
+  // Qué pieza abre el formulario al llegar: la que dejó el aviso de la ficha
+  // ({ entidad, id } en window.amxFotoPreseleccion) o ?arma=ID / ?accesorio=ID en la dirección.
+  // Devuelve { entidad, pieza } o null. Función pura sobre sus entradas: la prueban los tests.
+  function piezaPreseleccionada(pre, busqueda, armas, accesorios) {
+    let entidad = null;
+    let id = null;
+    if (pre != null && typeof pre === 'object') { entidad = pre.entidad; id = pre.id; }
+    else if (pre != null) { entidad = 'arma'; id = pre; }
+    else {
+      const q = new URLSearchParams(busqueda || '');
+      if (q.get('accesorio') != null) { entidad = 'accesorio'; id = q.get('accesorio'); }
+      else if (q.get('arma') != null) { entidad = 'arma'; id = q.get('arma'); }
+    }
+    if (id == null || id === '') return null;
+    const lista = entidad === 'accesorio' ? accesorios : entidad === 'arma' ? armas : null;
+    const pieza = lista ? lista.find((a) => String(a.id) === String(id)) : null;
+    return pieza ? { entidad, pieza } : null;
+  }
+  window.amxPiezaPreseleccionada = piezaPreseleccionada;
 
   function AportaFotosScreen({ onNav }) {
     const vp = window.useViewport();
     const lista = useMemo(armasQueNecesitanFoto, []);
+    const listaAcc = useMemo(accesoriosQueNecesitanFoto, []);
     const [tipo, setTipo] = useState('');
     const [marca, setMarca] = useState('');
     const [visibles, setVisibles] = useState(POR_PAGINA);
+    // { entidad: 'arma' | 'accesorio', pieza } o null.
     const [elegida, setElegida] = useState(() => {
-      let id = window.amxFotoPreseleccion;
+      const pre = window.amxFotoPreseleccion;
       window.amxFotoPreseleccion = null;
-      if (id == null) id = new URLSearchParams(window.location.search).get('arma');
-      const arma = id != null && (window.DB || []).find((a) => String(a.id) === String(id));
-      return arma || null;
+      return piezaPreseleccionada(pre, window.location.search, window.DB || [], window.ACCESORIOS || []);
     });
+    const elegirArma = (a) => setElegida({ entidad: 'arma', pieza: a });
+    const elegirAccesorio = (a) => setElegida({ entidad: 'accesorio', pieza: a });
+    const categoriaDe = (a) => {
+      const c = ((window.ACCESORIO_CATEGORIES || {}).categoria || []).find((x) => x.id === a.categoria);
+      return c ? c.label : a.categoria;
+    };
     const zonaForm = useRef(null);
     useEffect(() => { if (elegida && zonaForm.current) zonaForm.current.scrollIntoView({ block: 'start' }); }, [elegida]);
 
@@ -535,7 +616,7 @@
             de papel (--manila-tinta, --oficio-tinta-2) no se leerían directamente sobre ella. */}
         <div className="amx-aporta-caja">
         <p className="amx-aporta-entrada">
-          El catálogo se completa con fotos de quien tiene el arma. Si tienes una de las que faltan,
+          El catálogo se completa con fotos de quien tiene el arma o el accesorio. Si tienes una de las piezas que faltan,
           puedes aportarla aquí, sin crear cuenta. Se revisa antes de publicarse y sale con tu crédito.
         </p>
 
@@ -560,12 +641,26 @@
           )}
         </section>
 
-        {elegida && (
+        {elegida && elegida.entidad === 'arma' && (
           <section className="amx-aporta-seccion" aria-labelledby="aporta-form" ref={zonaForm}>
-            <h2 id="aporta-form" className="amx-aporta-h2">Tu foto de {elegida.nombre}</h2>
-            <p className="amx-renglon-ayuda">{mayuscula(frase(motivosFoto(elegida))) || 'Ya tiene foto; si la tuya es mejor, también la revisamos'}.
+            <h2 id="aporta-form" className="amx-aporta-h2">Tu foto de {elegida.pieza.nombre}</h2>
+            <p className="amx-renglon-ayuda">{mayuscula(frase(motivosFoto(elegida.pieza))) || 'Ya tiene foto; si la tuya es mejor, también la revisamos'}.
               {' '}<button type="button" className="amx-enlace-tinta" onClick={() => setElegida(null)}>Elegir otra arma</button></p>
-            <window.FormularioFoto key={elegida.id} arma={elegida} onCerrar={() => setElegida(null)} />
+            <window.FormularioFoto key={'a' + elegida.pieza.id} arma={elegida.pieza} onCerrar={() => setElegida(null)} />
+          </section>
+        )}
+        {elegida && elegida.entidad === 'accesorio' && (
+          <section className="amx-aporta-seccion" aria-labelledby="aporta-form" ref={zonaForm} data-accesorio={elegida.pieza.id}>
+            <h2 id="aporta-form" className="amx-aporta-h2">Tu foto de {elegida.pieza.nombre}</h2>
+            <p className="amx-renglon-ayuda">{detalleAccesorio(elegida.pieza) || mayuscula(frase(motivosFotoAccesorio(elegida.pieza))) || 'Ya tiene foto; si la tuya es mejor, también la revisamos'}.
+              {' '}<button type="button" className="amx-enlace-tinta" onClick={() => setElegida(null)}>Elegir otro accesorio</button></p>
+            <div className="amx-aporta-specs-caja amx-aporta-specs-acc">
+              <h3 className="amx-aporta-h3">Cómo debe ser la foto de un accesorio</h3>
+              <ol className="amx-aporta-specs">
+                {SPECS_ACC.map(([a, b], i) => <li key={i}><b>{a}</b> {b}</li>)}
+              </ol>
+            </div>
+            <window.FormularioFoto key={'c' + elegida.pieza.id} accesorio={elegida.pieza} onCerrar={() => setElegida(null)} />
           </section>
         )}
 
@@ -602,7 +697,7 @@
                     {motivos.map((m) => <span key={m} className={'amx-aporta-motivo' + (m === 'sin-foto' ? ' es-falta' : '')}>{MOTIVO_CORTO[m] || m}</span>)}
                   </span>
                 </div>
-                <button type="button" className="amx-reportar-error-boton" onClick={() => setElegida(arma)}
+                <button type="button" className="amx-reportar-error-boton" onClick={() => elegirArma(arma)}
                   aria-label={'Aportar foto de ' + arma.nombre}>Aportar foto</button>
               </li>
             ))}
@@ -612,6 +707,38 @@
               Ver más ({filtradas.length - visibles})</button></p>
           )}
           {filtradas.length === 0 && <p className="amx-renglon-ayuda">Ninguna arma coincide con ese filtro.</p>}
+        </section>
+
+        <section className="amx-aporta-seccion" id="accesorios" aria-labelledby="aporta-lista-acc">
+          <h2 id="aporta-lista-acc" className="amx-aporta-h2">Accesorios que necesitan foto</h2>
+          <p className="amx-renglon-ayuda">
+            {listaAcc.length === 0
+              ? 'Por ahora todos los accesorios tienen una foto que sirve.'
+              : `${listaAcc.length} ${listaAcc.length === 1 ? 'accesorio pide' : 'accesorios piden'} una foto. Elige el tuyo y se abre el formulario.`}
+          </p>
+          <div className="amx-aporta-specs-caja amx-aporta-specs-acc">
+            <h3 className="amx-aporta-h3">Cómo debe ser la foto de un accesorio</h3>
+            <ol className="amx-aporta-specs">
+              {SPECS_ACC.map(([a, b], i) => <li key={i}><b>{a}</b> {b}</li>)}
+            </ol>
+          </div>
+          {listaAcc.length > 0 && (
+            <ul className="amx-aporta-lista">
+              {listaAcc.map(({ accesorio, motivos }) => (
+                <li key={accesorio.id} className="amx-aporta-fila">
+                  <div className="amx-aporta-fila-datos">
+                    <span className="amx-aporta-fila-nombre">{accesorio.nombre}</span>
+                    <span className="amx-aporta-fila-meta">{categoriaDe(accesorio)} · {accesorio.marca}</span>
+                    <span className="amx-aporta-fila-motivos">
+                      {motivos.map((m) => <span key={m} className={'amx-aporta-motivo' + (m === 'sin-foto' ? ' es-falta' : '')}>{MOTIVO_CORTO[m] || m}</span>)}
+                    </span>
+                  </div>
+                  <button type="button" className="amx-reportar-error-boton" onClick={() => elegirAccesorio(accesorio)}
+                    aria-label={'Aportar foto de ' + accesorio.nombre}>Aportar foto</button>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <CreditosFotos />

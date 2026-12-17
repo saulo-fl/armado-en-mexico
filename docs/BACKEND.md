@@ -235,6 +235,23 @@ curl -sD - -o /dev/null -H 'If-None-Match: <etag>' https://armado.mx/api/state |
   usa el D1 y el R2 locales, y lo real pide `--remote`. No cambia el estado en el admin. El crédito va por id de
   arma en `src/data/data-fotos-creditos.js` (`window.AMX_FOTOS_CREDITO`; lo escribe `fotos.py aplicar`) y se lee
   con `src/lib/fotos-credito.js`: la ficha pinta «Foto: <firma>» y `/aporta-fotos` lista los créditos.
+- **Fotos de ACCESORIO (dic-2026).** Los ids de accesorio (101-134, 201…) chocan con los de arma, así que
+  cada foto lleva su entidad: la primera manda `{entidad: 'accesorio', accesorioId, …}` (sin `entidad` es
+  arma, como siempre) y las siguientes la repiten con su folio. `accesorioIdValido` acepta enteros de
+  `ACC_ID_MIN`–`ACC_ID_MAX` (100–999: tres cifras por familia; se valida el rango y no la lista porque el
+  inventario da de alta accesorios sin tocar `_fotos.js`; `scripts/fotos-accesorios.test.mjs` falla si un id
+  del catálogo se sale). Un envío es de UNA pieza: mezclar arma y accesorio con el mismo número, o dos
+  accesorios, da `400 pieza_distinta` (entre armas sigue siendo `arma_distinta`). D1 guarda el id en
+  `arma_id` y la entidad en la columna **`entidad TEXT NOT NULL DEFAULT 'arma'`**, que se añadió después:
+  `scripts/sql/fotos-comunidad-entidad.sql` (un `ALTER TABLE … ADD COLUMN`, una sola vez, con el OK de Saulo).
+  **Mientras no se aplique**, las fotos de arma siguen entrando (su INSERT no nombra la columna) y las de
+  accesorio reciben `503 fotos_accesorio_no_disponible` (se borra lo subido a R2); el admin lee sin la columna
+  y trata todo como arma. El admin devuelve `entidad` y la pestaña FOTOS pinta ARMA / ACCESORIO con su nombre
+  (por eso `admin.html` carga `data-accesorios.js`). Qué accesorios piden foto: los sin foto los detecta la web
+  (`accesorioSinFoto`) y los demás van a mano en `src/data/data-fotos-pendientes-accesorios.js`
+  (`window.AMX_FOTOS_PENDIENTES_ACC`, con motivo `otro-producto` y su detalle en `AMX_FOTOS_DETALLE_ACC`). El
+  crédito va en `src/data/data-fotos-creditos-accesorios.js` (`window.AMX_FOTOS_CREDITO_ACC`, lo escribe
+  `accesorios.py aplicar`), y `traer.py comunidad` baja las aprobadas de accesorio a `accesorios-fuente/<id>`.
 
 ## Alta (una sola vez)
 

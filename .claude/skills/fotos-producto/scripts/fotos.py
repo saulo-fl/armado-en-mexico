@@ -690,8 +690,10 @@ def creditos_leer():
     return {int(k): v for k, v in json.loads(out.stdout).items()}
 
 
-def creditos_texto(js, mapa):
-    """`js` con el bloque `window.AMX_FOTOS_CREDITO = {...};` reescrito desde `mapa`."""
+def creditos_texto(js, mapa, nombre="AMX_FOTOS_CREDITO"):
+    """`js` con el bloque `window.<nombre> = {...};` reescrito desde `mapa`. `nombre` es
+    AMX_FOTOS_CREDITO (armas, data-fotos-creditos.js) o AMX_FOTOS_CREDITO_ACC (accesorios,
+    data-fotos-creditos-accesorios.js, lo escribe `accesorios.py aplicar`)."""
     def linea(i, c):
         cs = [f"firma: {json.dumps(c['firma'], ensure_ascii=False)}"]
         if c.get("github"):
@@ -699,11 +701,11 @@ def creditos_texto(js, mapa):
         cs.append(f"folio: {json.dumps(c.get('folio', ''))}")
         return f"  {i}: {{ {', '.join(cs)} }},"
     cuerpo = "".join(linea(i, mapa[i]) + "\n" for i in sorted(mapa))
-    nuevo, n = re.subn(r"window\.AMX_FOTOS_CREDITO = \{.*?\n\};",
-                       lambda m: "window.AMX_FOTOS_CREDITO = {\n" + cuerpo + "};",
+    nuevo, n = re.subn(r"window\." + re.escape(nombre) + r" = \{.*?\n\};",
+                       lambda m: f"window.{nombre} = {{\n" + cuerpo + "};",
                        js, count=1, flags=re.S)
     if n != 1:
-        raise ValueError("data-fotos-creditos.js: no encuentro el bloque window.AMX_FOTOS_CREDITO")
+        raise ValueError(f"no encuentro el bloque window.{nombre}")
     return nuevo
 
 
@@ -921,6 +923,11 @@ def autocheck(args=None):
     assert "github: " + chr(34) + "ana-gh" + chr(34) in lleno
     assert "github" not in lleno.split("12:")[1].split(NL)[0], "sin github no se escribe la clave"
     assert creditos_texto(lleno, {}) == base, "vaciar el mapa deja el bloque vacio"
+    # el de accesorios es otro bloque: escribir uno no toca el otro (los ids chocan)
+    dos = base + "window.AMX_FOTOS_CREDITO_ACC = {" + NL + "};" + NL
+    solo_acc = creditos_texto(dos, {113: {"firma": "Fer", "folio": "AMX-F"}}, "AMX_FOTOS_CREDITO_ACC")
+    assert solo_acc.split("AMX_FOTOS_CREDITO_ACC")[0] == base + "window.", "el mapa de armas no cambia"
+    assert "  113: { firma: " + chr(34) + "Fer" in solo_acc.split("AMX_FOTOS_CREDITO_ACC")[1]
     assert subir_version('a="data-fotos-creditos.js?v=20261208a"', "data-fotos-creditos.js", "20261208")[1] == "20261208b"
     assert subir_version('a="data-fotos-creditos.js?v=20261201c"', "data-fotos-creditos.js", "20261208")[1] == "20261208a"
     assert subir_version("nada", "data-fotos-creditos.js")[1] is None
