@@ -4,7 +4,10 @@
 // (§7 c, e) de TERMINOS-ADICIONALES.md, en la raíz del repositorio.
 
 // /api/admin/fotos — la pestaña FOTOS del admin: moderar las fotos de la comunidad (#536).
+// Cada foto lleva `entidad` ('arma' | 'accesorio') y su id en `arma_id` (los ids de accesorio
+// chocan con los de arma: sin `entidad`, el 113 sería ambiguo).
 //   GET  ?estado=pendiente|aprobada|rechazada|retirada|todas → { fotos: [...], conteo: { estado: n } }
+//        (cada foto con `entidad` y su id en `arma_id`)
 //   GET  ?id=AMX-XXXXXX-1&imagen=1                         → la imagen, desde el R2 privado
 //   POST { accion: 'aprobar', id }
 //   POST { accion: 'rechazar', id, motivo }   motivo de MOTIVOS_RECHAZO; borra la foto de R2
@@ -30,9 +33,25 @@ export const MOTIVOS_RECHAZO = Object.freeze({
 const ID = /^AMX-[A-Z0-9]{6}-[1-9]$/;
 const LIMITE = 300;
 const COLUMNAS = 'id, folio, n, arma_id, firma, github, email, nota, tipo, bytes, estado, motivo, creado, actualizado, clave IS NOT NULL AS tiene_imagen';
+const SIN_ENTIDAD = /no such column:? *entidad/i;
+
+// SELECT de las columnas públicas con `entidad`. Si D1 aún no tiene la columna (la migración
+// scripts/sql/fotos-comunidad-entidad.sql va aparte del deploy), repite sin ella: todas las
+// fotos de antes son de arma.
+async function seleccionar(db, resto, binds, metodo) {
+  const correr = (cols) => db.prepare(`SELECT ${cols} FROM fotos_comunidad ${resto}`).bind(...binds)[metodo]();
+  try {
+    return await correr(COLUMNAS + ', entidad');
+  } catch (e) {
+    if (!SIN_ENTIDAD.test(String(e && e.message))) throw e;
+    const r = await correr(COLUMNAS);
+    const conEntidad = (f) => (f ? { ...f, entidad: 'arma' } : f);
+    return metodo === 'all' ? { ...r, results: r.results.map(conEntidad) } : conEntidad(r);
+  }
+}
 
 const leerFila = (db, id) => db.prepare('SELECT * FROM fotos_comunidad WHERE id = ?').bind(id).first();
-const publica = async (db, id) => db.prepare(`SELECT ${COLUMNAS} FROM fotos_comunidad WHERE id = ?`).bind(id).first();
+const publica = (db, id) => seleccionar(db, 'WHERE id = ?', [id], 'first');
 
 export async function onRequestGet({ request, env }) {
   const denied = await requireAdmin(request, env);
@@ -65,9 +84,8 @@ export async function onRequestGet({ request, env }) {
   else return json({ error: 'estado_invalido' }, 400);
   try {
     const marcas = estados.map(() => '?').join(', ');
-    const { results } = await env.DB.prepare(
-      `SELECT ${COLUMNAS} FROM fotos_comunidad WHERE estado IN (${marcas}) ORDER BY creado DESC, n LIMIT ${LIMITE}`
-    ).bind(...estados).all();
+    const { results } = await seleccionar(env.DB,
+      `WHERE estado IN (${marcas}) ORDER BY creado DESC, n LIMIT ${LIMITE}`, estados, 'all');
     const conteo = {};
     const { results: grupos } = await env.DB.prepare('SELECT estado, COUNT(*) AS c FROM fotos_comunidad GROUP BY estado').all();
     for (const g of grupos) conteo[g.estado] = g.c;

@@ -3,7 +3,7 @@
 // Software libre bajo AGPL-3.0. Sujeto además a los términos adicionales
 // (§7 c, e) de TERMINOS-ADICIONALES.md, en la raíz del repositorio.
 
-// Fotos de arma aportadas por la comunidad (#536). Archivo con prefijo "_": no es ruta, solo
+// Fotos de arma y de accesorio aportadas por la comunidad (#536). Archivo con prefijo "_": no es ruta, solo
 // se importa (lo usa POST /api/append/fotos). Plan: Documentos de Proyecto/
 // 2026-12-06-fotos-comunidad-536-plan.md.
 //
@@ -13,7 +13,14 @@
 // bytes para comprobar el tipo real. Leer 5 MB en el handler costaba ~8.5 ms de CPU medidos en
 // Node (el límite del plan gratis es 10 ms); el resto del handler cuesta ~1 ms.
 //
-// Un envío admite hasta FOTOS_POR_ENVIO fotos de la misma arma. La primera paga el captcha
+// ARMA O ACCESORIO (dic-2026): los ids de accesorio (101-134, 201…) chocan con los de arma, así
+// que cada foto dice su `entidad` ('arma' por defecto, o 'accesorio' con `accesorioId`) y D1 la
+// guarda en la columna `entidad`. Esa columna se añadió después (scripts/sql/
+// fotos-comunidad-entidad.sql): mientras no esté en remoto, las fotos de arma siguen entrando con
+// el INSERT de siempre (sin nombrarla; su DEFAULT es 'arma') y las de accesorio reciben 503
+// `fotos_accesorio_no_disponible`.
+//
+// Un envío admite hasta FOTOS_POR_ENVIO fotos de la misma pieza (misma entidad, mismo id). La primera paga el captcha
 // (Turnstile, acción `foto`) y recibe un `ticket`; las siguientes lo presentan con su folio
 // durante TICKET_VIGENCIA_MS. En D1 solo se guarda el hash del ticket.
 //
@@ -38,6 +45,13 @@ export const TICKET_VIGENCIA_MS = 15 * 60_000;
 export const NOTA_MAX = 300;
 export const TIPOS = Object.freeze({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' });
 export const FOLIO = /^AMX-[A-Z0-9]{6}$/;
+export const ENTIDADES = Object.freeze(['arma', 'accesorio']);
+// Ids de accesorio: tres cifras por familia (1xx cargadores, 2xx ópticas, 3xx culatas, 4xx
+// refacciones…; src/data/data-accesorios.js). Se valida el RANGO y no la lista: el inventario de
+// la DCAM da de alta accesorios sin que se toque este archivo. scripts/fotos-accesorios.test.mjs
+// falla si algún id del catálogo se sale del rango.
+export const ACC_ID_MIN = 100;
+export const ACC_ID_MAX = 999;
 const META_MAX = 6000;
 const TICKET = /^[A-Za-z0-9]{24}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,18 +59,42 @@ const GITHUB_USUARIO = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
 const fallo = (error) => ({ ok: false, error });
+
+// Id de accesorio válido o null. Number() y no parseInt() ('12abc' no es un id), y solo de un
+// número o un texto: Number([113]) también da 113.
+export function accesorioIdValido(v) {
+  if ((typeof v !== 'number' && typeof v !== 'string') || v === '') return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= ACC_ID_MIN && n <= ACC_ID_MAX ? n : null;
+}
+
+// { entidad, id } de la pieza, o un fallo. Sin `entidad` es arma (los clientes de antes). Cada
+// entidad lleva SU campo de id y no el de la otra: un envío ambiguo no se adivina.
+export function piezaDeMeta(meta) {
+  const entidad = meta.entidad == null ? 'arma' : meta.entidad;
+  if (!ENTIDADES.includes(entidad)) return fallo('entidad_invalida');
+  if (entidad === 'arma') {
+    if (meta.accesorioId != null) return fallo('entidad_invalida');
+    const id = armaIdValido(meta.armaId);
+    return id == null ? fallo('arma_invalida') : { ok: true, entidad, id };
+  }
+  if (meta.armaId != null) return fallo('entidad_invalida');
+  const id = accesorioIdValido(meta.accesorioId);
+  return id == null ? fallo('accesorio_invalido') : { ok: true, entidad, id };
+}
 const texto = (v) => (v == null ? '' : typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(CONTROL, '').trim() : null);
 
 // Los campos de la cabecera. Función pura: la prueban las propiedades de functions-fotos.
 export function normalizarMetaFoto(meta) {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return fallo('meta_invalida');
-  const armaId = armaIdValido(meta.armaId);
-  if (armaId == null) return fallo('arma_invalida');
+  const p = piezaDeMeta(meta);
+  if (!p.ok) return p;
+  const pieza = { entidad: p.entidad, id: p.id };
   if (meta.folio != null || meta.ticket != null) {
     // Foto 2 o 3 de un envío: la firma y lo demás ya quedaron con la primera.
     if (typeof meta.folio !== 'string' || !FOLIO.test(meta.folio)) return fallo('folio_invalido');
     if (typeof meta.ticket !== 'string' || !TICKET.test(meta.ticket)) return fallo('ticket_invalido');
-    return { ok: true, value: { armaId, folio: meta.folio, ticket: meta.ticket } };
+    return { ok: true, value: { ...pieza, folio: meta.folio, ticket: meta.ticket } };
   }
   if (meta.propia !== true || meta.licencia !== true) return fallo('falta_declaracion');
   const firma = (texto(meta.firma) || '').replace(/\s+/g, ' ');
@@ -71,7 +109,7 @@ export function normalizarMetaFoto(meta) {
   if (nota == null || nota.length > NOTA_MAX) return fallo('nota_invalida');
   return {
     ok: true,
-    value: { armaId, firma, github: github || null, email: email || null, nota: nota ? limpiarTextoUsuario(nota) : null },
+    value: { ...pieza, firma, github: github || null, email: email || null, nota: nota ? limpiarTextoUsuario(nota) : null },
   };
 }
 
@@ -136,7 +174,11 @@ export async function recibirFoto(context) {
       || ahora - Date.parse(primera.creado) > TICKET_VIGENCIA_MS) {
       return json({ error: 'ticket_invalido' }, 403);
     }
-    if (primera.arma_id !== v.armaId) return json({ error: 'arma_distinta' }, 400);
+    // La 2.ª y la 3.ª foto son de la MISMA pieza: ni otra arma, ni el accesorio con el mismo
+    // número que un arma (113 de arma ≠ 113 de accesorio). Sin columna `entidad`, todo es arma.
+    if ((primera.entidad || 'arma') !== v.entidad || primera.arma_id !== v.id) {
+      return json({ error: v.entidad === 'arma' && (primera.entidad || 'arma') === 'arma' ? 'arma_distinta' : 'pieza_distinta' }, 400);
+    }
     if (cuantas >= FOTOS_POR_ENVIO) return json({ error: 'envio_completo' }, 409);
     folio = v.folio;
     num = cuantas + 1;
@@ -176,15 +218,21 @@ export async function recibirFoto(context) {
     return bytes !== largo ? json({ error: 'foto_incompleta' }, 400) : json({ error: 'tipo_no_admitido' }, 415);
   }
   const marca = new Date(ahora).toISOString();
+  // Arma: el INSERT de siempre, que no nombra `entidad` (vale con o sin la columna; su DEFAULT
+  // es 'arma'). Accesorio: la nombra, y si la columna aún no existe en D1 es un 503 claro.
+  const acc = v.entidad === 'accesorio';
   try {
     await db.prepare(`INSERT INTO fotos_comunidad
-        (id, folio, n, arma_id, firma, github, email, nota, clave, tipo, bytes, ticket, estado, motivo, creado, actualizado)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', NULL, ?, ?)`)
-      .bind(`${folio}-${num}`, folio, num, v.armaId, fila.firma, fila.github, fila.email, fila.nota,
+        (id, folio, n, arma_id, firma, github, email, nota, clave, tipo, bytes, ticket, estado, motivo, creado, actualizado${acc ? ', entidad' : ''})
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', NULL, ?, ?${acc ? ", 'accesorio'" : ''})`)
+      .bind(`${folio}-${num}`, folio, num, v.id, fila.firma, fila.github, fila.email, fila.nota,
         clave, tipo, bytes, ticket ? await sha256(ticket) : null, marca, marca)
       .run();
   } catch (e) {
     await env.FOTOS.delete(clave).catch(() => {});
+    if (acc && /no column named entidad|no such column:? *entidad/i.test(String(e && e.message))) {
+      return json({ error: 'fotos_accesorio_no_disponible' }, 503);
+    }
     // Dos fotos del mismo envío a la vez se llevan el mismo número: la segunda reintenta.
     if (/UNIQUE|PRIMARY KEY|constraint/i.test(String(e && e.message))) {
       return json({ error: 'ocupado_reintenta' }, 409, { 'Retry-After': '1' });

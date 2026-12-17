@@ -248,6 +248,29 @@ uv run $R/fotos.py pendientes --exportar    # la lista de lo que aún se pide a 
   wrangler de mentira) y `fotos.py autocheck` (el crédito); la suite
   `scripts/fotos-creditos.test.mjs` corre el primero.
 
+### Fotos de ACCESORIO aportadas
+
+Los ids de accesorio (101-134, 201…) CHOCAN con los de arma: cada foto de la comunidad lleva su
+`entidad` en D1 (`'arma'` | `'accesorio'`; ver docs/BACKEND.md) y nunca comparten carpeta ni mapa.
+
+```bash
+uv run $R/traer.py comunidad                # las de arma → fotos-fuente/, las de accesorio → accesorios-fuente/
+uv run $R/accesorios.py preparar --solo 113 # los ids que imprimió «accesorios:»
+uv run $R/accesorios.py aplicar --aprobar 113
+```
+
+- `traer.py` deja en `accesorios-fuente/<id>.<ext>` la foto y su procedencia en
+  `accesorios-fuente/procedencia-comunidad.json` (con `"entidad": "accesorio"`). `--carpeta-acc`
+  cambia la carpeta. Si D1 aún no tiene la columna `entidad`, lee sin ella y todo es arma.
+- `accesorios.py aplicar`, si la candidata aplicada es la de la comunidad (mismo `archivo` en ese
+  manifiesto), escribe su crédito en `src/data/data-fotos-creditos-accesorios.js`
+  (`window.AMX_FOTOS_CREDITO_ACC`, por id de ACCESORIO) y sube su `?v=`; si es otra, lo quita.
+  La ficha de accesorio pinta «Foto: <firma>» bajo la foto.
+- Qué se pide: los accesorios sin foto los detecta la web; los que tienen una foto que no sirve
+  van **a mano** en `src/data/data-fotos-pendientes-accesorios.js` con su razón (`otro-producto`
+  + el detalle que lee el visitante). Cuando llegue la buena, se quita su línea.
+- Pruebas: `uv run $R/accesorios.py autocheck` y `scripts/fotos-accesorios.test.mjs`.
+
 ## Cajas de munición — `cajas.py`
 
 **El PNG del cartucho es del CALIBRE, no del producto.** `imagenes/cartuchos/*.webp`
