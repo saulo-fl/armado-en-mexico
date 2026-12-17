@@ -618,18 +618,50 @@ const RejillaCatalogo = React.memo(function RejillaCatalogo({ armas, compareIds,
     </div>);
 });
 
-function CatalogScreen({ initialFilter, onOpenArma, compareIds, toggleCompare }) {
-  const [query, setQuery] = useState(initialFilter?.mode === 'search' ? initialFilter.value : '');
+// Los valores válidos de cada filtro, para leer la dirección sin aceptar basura.
+// El calibre sale también de las armas: la portada filtra por calibres que no
+// están en CATEGORIES (.45 ACP, .357 Magnum…).
+function validosCatalogo() {
+  const ids = (l) => (l || []).map((c) => c.id);
+  const C = window.CATEGORIES || {};
+  const DB = window.DB || [];
+  return {
+    tipo: ids(C.tipo), uso: ids(C.uso), avail: ids(C.disponibilidad),
+    calibre: Array.from(new Set(ids(C.calibre).concat(DB.map((a) => a.calibre)))),
+    marca: Array.from(new Set(DB.map((a) => a.marca))),
+    sucursal: ['DCAM', 'OTCA'], disponible: ['si', 'no'],
+    mecanismo: ['semi', 'cerrojo', 'bomba', 'revolver', 'sobrepuesta'],
+    era: ['clasico', 'moderno', 'vanguardia'],
+  };
+}
+
+// `busqueda` es la consulta de la dirección (?calibre=…) con la que se vuelve a
+// este listado; `onBusqueda` recibe la nueva cada vez que cambian los filtros.
+function CatalogScreen({ initialFilter, busqueda, onBusqueda, onOpenArma, compareIds, toggleCompare }) {
+  // `base` = lo que dice la ruta (/pistolas → tipo pistola); la consulta solo
+  // guarda lo que difiere de ella.
+  const [base] = useState(() => ({
+    query: initialFilter?.mode === 'search' ? initialFilter.value : '',
+    tipo: initialFilter?.mode === 'tipo' ? initialFilter.value : 'all',
+    avail: initialFilter?.mode === 'avail' ? initialFilter.value : 'all',
+    sucursal: initialFilter?.mode === 'sucursal' ? initialFilter.value : (initialFilter?.sucursal || 'all'),
+    calibre: initialFilter?.mode === 'calibre' ? initialFilter.value : 'all',
+    uso: initialFilter?.mode === 'uso' ? initialFilter.value : 'all',
+    marca: 'all', era: 'all', mecanismo: 'all',
+    disponible: initialFilter?.mode === 'disponible' ? 'si' : 'all', // 'all' | 'si' | 'no'
+  }));
+  const [inicio] = useState(() => window.amxFiltrosDeUrl(busqueda, base, validosCatalogo()));
+  const [query, setQuery] = useState(inicio.query);
   const buscadorRef = React.useRef(null);
-  const [tipo, setTipo] = useState(initialFilter?.mode === 'tipo' ? initialFilter.value : 'all');
-  const [avail, setAvail] = useState(initialFilter?.mode === 'avail' ? initialFilter.value : 'all');
-  const [sucursal, setSucursal] = useState(initialFilter?.mode === 'sucursal' ? initialFilter.value : (initialFilter?.sucursal || 'all'));
-  const [calibre, setCalibre] = useState(initialFilter?.mode === 'calibre' ? initialFilter.value : 'all');
-  const [uso, setUso] = useState(initialFilter?.mode === 'uso' ? initialFilter.value : 'all');
-  const [marca, setMarca] = useState('all');
-  const [era, setEra] = useState('all');
-  const [mecanismo, setMecanismo] = useState('all');
-  const [disponible, setDisponible] = useState(initialFilter?.mode === 'disponible' ? 'si' : 'all'); // 'all' | 'si' | 'no'
+  const [tipo, setTipo] = useState(inicio.tipo);
+  const [avail, setAvail] = useState(inicio.avail);
+  const [sucursal, setSucursal] = useState(inicio.sucursal);
+  const [calibre, setCalibre] = useState(inicio.calibre);
+  const [uso, setUso] = useState(inicio.uso);
+  const [marca, setMarca] = useState(inicio.marca);
+  const [era, setEra] = useState(inicio.era);
+  const [mecanismo, setMecanismo] = useState(inicio.mecanismo);
+  const [disponible, setDisponible] = useState(inicio.disponible);
 
   // Los criterios van DIFERIDOS (useDeferredValue): el texto y los chips cambian
   // en el mismo cuadro del toque y la lista se recalcula después, sin bloquearlo.
@@ -680,9 +712,30 @@ function CatalogScreen({ initialFilter, onOpenArma, compareIds, toggleCompare })
 
   // Límites de precio DINÁMICOS según lo filtrado; paso $1,000 y tope $100,000 («$100,000+»).
   const precios = useMemo(() => baseFiltered.map(parsePrice), [baseFiltered]);
-  const rango = window.useRangoPrecio(precios, 1000, 100000);
+  const rango = window.useRangoPrecio(precios, 1000, 100000, inicio.precio);
   const filtered = useMemo(() => baseFiltered.filter((a) => rango.deja(parsePrice(a))),
     [baseFiltered, rango.lo, rango.hi, rango.limites]);
+
+  // La selección va a la dirección (la reemplaza app.jsx, sin apilar historial),
+  // así volver de una ficha la recupera. Con pausa de 300 ms: al teclear no se
+  // reescribe la dirección por letra (Safari limita replaceState).
+  const consulta = window.amxFiltrosAUrl(Object.assign({}, criterios,
+    { precio: rango.activo ? [rango.lo, rango.hi] : null }), base);
+  // La consulta se le pasa a app.jsx al momento (para el historial de la flecha) y
+  // la dirección se escribe con la pausa; si se sale antes, al desmontar.
+  const avisar = React.useRef(onBusqueda);
+  avisar.current = onBusqueda;
+  const pendiente = React.useRef(null);
+  React.useEffect(() => {
+    if (!avisar.current) return undefined;
+    avisar.current(consulta, false);
+    pendiente.current = consulta;
+    const t = setTimeout(() => { pendiente.current = null; avisar.current(consulta, true); }, 300);
+    return () => clearTimeout(t);
+  }, [consulta]);
+  React.useEffect(() => () => {
+    if (pendiente.current !== null && avisar.current) avisar.current(pendiente.current, true);
+  }, []);
 
   const marcas = useMemo(() => Array.from(new Set(window.DB.map((a) => a.marca))).sort(), []);
   const filtros = useMemo(() => {

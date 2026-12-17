@@ -94,3 +94,84 @@ test('precio numérico de un texto de inventario', () => {
   assert.equal(window.amxPrecioNumero(''), 0);
   assert.equal(window.amxPrecioNumero(undefined), 0);
 });
+
+// ─── Los filtros del catálogo en la dirección (15-dic-2026, reporte web) ───
+// Al volver de una ficha se perdían el calibre y la clasificación: ahora viajan en
+// la consulta (?calibre=…). Ida y vuelta tienen que dar la misma selección.
+const VALIDOS = {
+  tipo: ['pistola', 'revolver', 'rifle'], calibre: ['.380 ACP', '9mm Parabellum', '.40 S&W', '12 GA'],
+  sucursal: ['DCAM', 'OTCA'], disponible: ['si', 'no'], uso: ['domicilio', 'club'],
+  avail: ['dcam', 'seguridad', 'ejercito'], marca: ['Glock', 'Smith & Wesson', 'Beretta'],
+  mecanismo: ['semi', 'cerrojo'], era: ['clasico', 'moderno'],
+};
+const BASE_PISTOLAS = {
+  query: '', tipo: 'pistola', calibre: 'all', sucursal: 'all', disponible: 'all', uso: 'all',
+  avail: 'all', marca: 'all', mecanismo: 'all', era: 'all',
+};
+
+test('dirección: el caso del reporte (.380 ACP + uso civil en /pistolas) va y vuelve', () => {
+  const sel = { ...BASE_PISTOLAS, calibre: '.380 ACP', avail: 'dcam', precio: null };
+  const q = window.amxFiltrosAUrl(sel, BASE_PISTOLAS);
+  assert.equal(q, '?calibre=.380+ACP&clasificacion=dcam');
+  assert.deepEqual(window.amxFiltrosDeUrl(q, BASE_PISTOLAS, VALIDOS), sel);
+});
+
+test('dirección: sin cambios no hay consulta y lo que dice la ruta no se repite', () => {
+  assert.equal(window.amxFiltrosAUrl({ ...BASE_PISTOLAS, precio: null }, BASE_PISTOLAS), '');
+  // Quitar el tipo de la ruta sí se escribe: /pistolas?tipo=all
+  assert.equal(window.amxFiltrosAUrl({ ...BASE_PISTOLAS, tipo: 'all', precio: null }, BASE_PISTOLAS), '?tipo=all');
+});
+
+test('dirección: búsqueda, precio y caracteres raros (&, espacios, acentos)', () => {
+  const sel = { ...BASE_PISTOLAS, query: 'glock 19 & más', marca: 'Smith & Wesson', precio: [12000, 45000] };
+  const q = window.amxFiltrosAUrl(sel, BASE_PISTOLAS);
+  assert.deepEqual(window.amxFiltrosDeUrl(q, BASE_PISTOLAS, VALIDOS), sel);
+});
+
+test('dirección: lo desconocido o mal formado se ignora (enlace viejo o escrito a mano)', () => {
+  const r = window.amxFiltrosDeUrl('?calibre=.45+Inventado&clasificacion=dcam&precio=9-1&tipo=<script>&zzz=1',
+    BASE_PISTOLAS, VALIDOS);
+  assert.deepEqual(r, { ...BASE_PISTOLAS, avail: 'dcam', precio: null });
+  assert.deepEqual(window.amxFiltrosDeUrl('', BASE_PISTOLAS, VALIDOS), { ...BASE_PISTOLAS, precio: null });
+  assert.deepEqual(window.amxFiltrosDeUrl(undefined, BASE_PISTOLAS, VALIDOS), { ...BASE_PISTOLAS, precio: null });
+  assert.equal(window.amxFiltrosDeUrl('?q=' + 'x'.repeat(500), BASE_PISTOLAS, VALIDOS).query.length, 100);
+});
+
+// Propiedad: cualquier selección válida, sobre cualquier base, vuelve idéntica; y
+// cualquier consulta basura solo produce valores válidos. Semilla impresa si falla.
+function mulberry32(a) {
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+test('propiedad: ida y vuelta de los filtros por la dirección', () => {
+  const semilla = Number(process.env.PROPIEDADES_SEMILLA) || 1215;
+  const azar = mulberry32(semilla);
+  const uno = (l) => l[Math.floor(azar() * l.length)];
+  const TEXTOS = ['', 'glock', ' 9mm ', 'a&b=c', 'año ñ', '?#%+', 'x'.repeat(100)];
+  const elegir = () => {
+    const s = { query: uno(TEXTOS) };
+    Object.keys(VALIDOS).forEach((k) => { s[k] = azar() < 0.4 ? 'all' : uno(VALIDOS[k]); });
+    return s;
+  };
+  let conPrecio = 0, vacias = 0;
+  for (let i = 0; i < 600; i++) {
+    const base = elegir();
+    // Uno de cada diez es la base tal cual: la consulta tiene que salir vacía.
+    const sel = i % 10 === 0 ? { ...base } : elegir();
+    // Precio en los bordes: 0, iguales, el tope de la regla y por encima.
+    const lo = uno([0, 1000, 5000, 100000]);
+    sel.precio = i % 10 === 0 || azar() < 0.5 ? null : [lo, lo + uno([0, 1000, 99000])];
+    if (sel.precio) conPrecio++;
+    const q = window.amxFiltrosAUrl(sel, base);
+    if (!q) vacias++;
+    const vuelta = window.amxFiltrosDeUrl(q, base, VALIDOS);
+    assert.deepEqual(vuelta, sel, `semilla ${semilla}, caso ${i}: ${q}`);
+    // Basura alrededor de la consulta buena: nunca rompe ni mete valores inválidos.
+    const sucia = window.amxFiltrosDeUrl(q + '&' + uno(['tipo=ovni', 'precio=abc', 'calibre=', '%E0%A4%A']), base, VALIDOS);
+    Object.keys(VALIDOS).forEach((k) => {
+      assert.ok(sucia[k] === 'all' || VALIDOS[k].includes(sucia[k]), `semilla ${semilla}, caso ${i}: ${k}=${sucia[k]}`);
+    });
+  }
+  // El generador tiene que cubrir los dos lados (con y sin precio, con y sin consulta).
+  assert.ok(conPrecio > 200 && conPrecio < 400, `semilla ${semilla}: ${conPrecio} con precio`);
+  assert.ok(vacias > 0, `semilla ${semilla}: ninguna selección igual a su base`);
+});
