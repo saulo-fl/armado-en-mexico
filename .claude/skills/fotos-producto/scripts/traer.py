@@ -14,7 +14,7 @@ Trae fotos de producto de la web del fabricante a `Catalogo de Armas/fotos-fuent
     uv run traer.py bajar  115 https://benelli.it/uploads/abc123.png
     uv run traer.py manifiesto procedencia-2026-09-22.json [--carpeta ../accesorios-fuente]
     uv run traer.py hoja procedencia.json        # elegir.html junto al manifiesto
-    uv run traer.py comunidad [--local|--remote] [--lista] [--reemplazar]   # fotos aprobadas (#536)
+    uv run traer.py comunidad [--local|--remote] [--lista] [--reemplazar] [--carpeta D] [--carpeta-acc D]   # aprobadas (#536)
     uv run traer.py autocheck                    # las promesas de `comunidad`, con asserts
 
 `listar` descarga la pagina, saca TODAS las imagenes candidatas, las mide y las
@@ -26,10 +26,12 @@ Por que curl y no la herramienta de fetch: benelli.it y otras devuelven 403 al
 user-agent por defecto y 200 a uno de navegador. No se salta ningun muro de pago
 ni ninguna autenticacion — es la misma pagina publica que sirve a cualquiera.
 
-`comunidad` es otra cosa: baja de R2 las fotos que Saulo aprobo en el admin (pestana FOTOS) a
-`fotos-fuente/<arma_id>.<ext>` y anota firma, github, folio y fecha en
-`fotos-fuente/procedencia-comunidad.json`. Solo LEE (D1 y R2). Por defecto `--local` (lo que
-levanta `wrangler pages dev`); lo real exige `--remote` explicito.
+`comunidad` es otra cosa: baja de R2 las fotos que Saulo aprobo en el admin (pestana FOTOS) y
+anota firma, github, folio y fecha en un `procedencia-comunidad.json` junto a ellas. Las de ARMA
+van a `fotos-fuente/<arma_id>.<ext>`; las de ACCESORIO (columna `entidad` = 'accesorio') a
+`accesorios-fuente/<id>.<ext>`, la carpeta de `accesorios.py`: los ids de accesorio chocan con los
+de arma y no pueden compartir carpeta. Solo LEE (D1 y R2). Por defecto `--local` (lo que levanta
+`wrangler pages dev`); lo real exige `--remote` explicito.
 """
 import ipaddress, os, tempfile, json, re, socket, subprocess, sys, io
 from collections import Counter
@@ -42,6 +44,7 @@ from urllib.parse import urljoin, urlparse
 REPO = Path(__file__).resolve().parents[4]
 _PROY = next((p for p in Path(__file__).resolve().parents if (p / "Catalogo de Armas").is_dir()), REPO)
 FUENTE = _PROY / "Catalogo de Armas" / "fotos-fuente"
+FUENTE_ACC = _PROY / "Catalogo de Armas" / "accesorios-fuente"     # la de accesorios.py
 
 
 def _pil():
@@ -272,8 +275,12 @@ def hoja(ruta):
 BUCKET = "armado-fotos-comunidad"
 BASE_D1 = "armado-en-mexico"
 MANIFIESTO_COMUNIDAD = "procedencia-comunidad.json"
-SQL_APROBADAS = ("SELECT id, folio, n, arma_id, firma, github, clave, tipo, bytes, creado, actualizado "
-                 "FROM fotos_comunidad WHERE estado = 'aprobada' AND clave IS NOT NULL ORDER BY creado, n")
+_COLS = "id, folio, n, arma_id, firma, github, clave, tipo, bytes, creado, actualizado"
+_DONDE = "FROM fotos_comunidad WHERE estado = 'aprobada' AND clave IS NOT NULL ORDER BY creado, n"
+SQL_APROBADAS = f"SELECT {_COLS}, entidad {_DONDE}"
+# D1 sin la columna `entidad` (scripts/sql/fotos-comunidad-entidad.sql sin aplicar): todo es arma.
+SQL_APROBADAS_SIN_ENTIDAD = f"SELECT {_COLS} {_DONDE}"
+ENTIDADES = {"arma", "accesorio"}
 EXT_POR_TIPO = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
 
 
@@ -341,42 +348,66 @@ def _leer_manifiesto(ruta):
     return json.loads(ruta.read_text("utf-8")) if ruta.exists() else []
 
 
+def _aprobadas(wr, base, modo):
+    """Filas aprobadas de D1, cada una con su `entidad`. Si D1 aún no tiene la columna, repite la
+    consulta sin ella y las marca 'arma' (todo lo de antes era de arma)."""
+    try:
+        filas = parsear_d1(wr(["d1", "execute", base, modo, "--json", "--command", SQL_APROBADAS]))
+    except RuntimeError as e:
+        if not re.search(r"no such column:? *entidad", str(e), re.I):
+            raise
+        print("D1 sin la columna `entidad` (migración pendiente): todas las fotos se tratan como de arma")
+        filas = parsear_d1(wr(["d1", "execute", base, modo, "--json", "--command", SQL_APROBADAS_SIN_ENTIDAD]))
+    return [dict(f, entidad=f.get("entidad") or "arma") for f in filas]
+
+
 def comunidad(destino=None, modo="--local", lista=False, reemplazar=False, base=BASE_D1,
-              wrangler=None):
-    """Baja a `fotos-fuente/<arma_id>.<ext>` las fotos aprobadas y anota su procedencia.
+              wrangler=None, destino_acc=None):
+    """Baja las fotos aprobadas y anota su procedencia: las de arma a `fotos-fuente/<arma_id>.<ext>`
+    y las de accesorio a `accesorios-fuente/<id>.<ext>` (cada carpeta con su
+    `procedencia-comunidad.json`).
 
     `modo` es «--local» (el D1 y el R2 de `wrangler pages dev`; por defecto) o «--remote» (los
     reales: hay que pedirlo). `wrangler` es una función `args -> salida` y existe para probar sin
     red. Es idempotente: una foto ya traída (su `foto_id` está en el manifiesto y su archivo en
-    disco) se salta. Devuelve (traidas, saltadas).
+    disco) se salta. `destino_acc`, si no se da, es `accesorios-fuente` junto a `destino`.
+    Devuelve (traidas, saltadas).
     """
     destino = Path(destino) if destino else FUENTE
+    destino_acc = Path(destino_acc) if destino_acc else (destino.parent / "accesorios-fuente" if destino != FUENTE else FUENTE_ACC)
+    carpetas = {"arma": destino, "accesorio": destino_acc}
     wr = wrangler or _wrangler
-    manifiesto = destino / MANIFIESTO_COMUNIDAD
     print(f"leyendo D1 y R2 {'REMOTOS (los reales)' if modo == '--remote' else 'LOCALES (wrangler pages dev)'}"
           f" — solo lectura")
-    filas = parsear_d1(wr(["d1", "execute", base, modo, "--json", "--command", SQL_APROBADAS]))
-    regs = _leer_manifiesto(manifiesto)
-    hechas = {r.get("foto_id") for r in regs if r.get("foto_id")}
+    filas = _aprobadas(wr, base, modo)
+    regs_de = {e: _leer_manifiesto(c / MANIFIESTO_COMUNIDAD) for e, c in carpetas.items()}
     traidas, saltadas = [], []
+    hechas_de = {"arma": [], "accesorio": []}
     print(f"{len(filas)} foto(s) aprobada(s) en D1")
     for f in filas:
-        fid, aid = f["id"], int(f["arma_id"])
-        previa = next((r for r in regs if r.get("foto_id") == fid), None)
-        if previa and (destino / previa["archivo"]).exists():
-            saltadas.append((fid, "ya traída"))
-            print(f"  {fid:16} #{aid}: ya traída ({previa['archivo']})")
+        fid, aid, ent = f["id"], int(f["arma_id"]), f["entidad"]
+        if ent not in ENTIDADES:
+            saltadas.append((fid, "entidad desconocida"))
+            print(f"  {fid:16} entidad «{ent}» desconocida: se salta")
             continue
-        otros = [q for q in destino.glob(f"{aid}.*") if q.name != (previa or {}).get("archivo")] if destino.exists() else []
+        carpeta, regs = carpetas[ent], regs_de[ent]
+        manifiesto = carpeta / MANIFIESTO_COMUNIDAD
+        quien = f"{'acc' if ent == 'accesorio' else 'arma'} #{aid}"
+        previa = next((r for r in regs if r.get("foto_id") == fid), None)
+        if previa and (carpeta / previa["archivo"]).exists():
+            saltadas.append((fid, "ya traída"))
+            print(f"  {fid:16} {quien}: ya traída ({previa['archivo']})")
+            continue
+        otros = [q for q in carpeta.glob(f"{aid}.*") if q.name != (previa or {}).get("archivo")] if carpeta.exists() else []
         if otros and not reemplazar:
             saltadas.append((fid, "ya hay otro origen"))
-            print(f"  {fid:16} #{aid}: ya hay {otros[0].name} en {destino.name}/ — no se pisa "
+            print(f"  {fid:16} {quien}: ya hay {otros[0].name} en {carpeta.name}/ — no se pisa "
                   f"(--reemplazar si esta es la que vale)")
             continue
         if lista:
-            print(f"  {fid:16} #{aid}: se traería ({f['firma']})")
+            print(f"  {fid:16} {quien}: se traería a {carpeta.name}/ ({f['firma']})")
             continue
-        destino.mkdir(parents=True, exist_ok=True)
+        carpeta.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(suffix=".bin")
         os.close(fd)
         tmp = Path(tmp)
@@ -385,38 +416,43 @@ def comunidad(destino=None, modo="--local", lista=False, reemplazar=False, base=
             datos = tmp.read_bytes()
         except Exception as e:
             saltadas.append((fid, "no se pudo bajar"))
-            print(f"  {fid:16} #{aid}: NO SE PUDO BAJAR ({e})")
+            print(f"  {fid:16} {quien}: NO SE PUDO BAJAR ({e})")
             continue
         finally:
             tmp.unlink(missing_ok=True)
         tipo = tipo_real(datos[:16])
         if tipo is None or len(datos) != int(f["bytes"]):
             saltadas.append((fid, "no cuadra"))
-            print(f"  {fid:16} #{aid}: NO CUADRA — tipo {tipo}, {len(datos)} bytes (D1 dice {f['bytes']}); se descarta")
+            print(f"  {fid:16} {quien}: NO CUADRA — tipo {tipo}, {len(datos)} bytes (D1 dice {f['bytes']}); se descarta")
             continue
-        for viejo in destino.glob(f"{aid}.*"):       # una pieza, un origen (con --reemplazar)
+        for viejo in carpeta.glob(f"{aid}.*"):       # una pieza, un origen (con --reemplazar)
             viejo.unlink()
         archivo = f"{aid}{EXT_POR_TIPO[tipo]}"
-        (destino / archivo).write_bytes(datos)
+        (carpeta / archivo).write_bytes(datos)
         px = ""
         try:
-            with _pil().open(destino / archivo) as im:
+            with _pil().open(carpeta / archivo) as im:
                 px = f"{im.size[0]}x{im.size[1]}"
         except Exception:
             pass
-        reg = {"id": aid, "foto_id": fid, "fuente": "comunidad", "estado": "COMUNIDAD",
+        reg = {"id": aid, "entidad": ent, "foto_id": fid, "fuente": "comunidad", "estado": "COMUNIDAD",
                "firma": f["firma"], "github": f.get("github") or "", "folio": f["folio"],
                "fecha": str(f.get("actualizado") or f.get("creado") or "")[:10],
                "archivo": archivo, "px": px,
                "nota": "Foto aportada por la comunidad (CC BY-SA 4.0); su crédito sale en la ficha."}
         regs = [r for r in regs if r.get("foto_id") != fid and r.get("id") != aid] + [reg]
+        regs_de[ent] = regs
         manifiesto.write_text(json.dumps(regs, ensure_ascii=False, indent=1), "utf-8")
         traidas.append(fid)
-        print(f"  {fid:16} #{aid}: traída -> {archivo} {px} (de {f['firma']})")
+        hechas_de[ent].append(aid)
+        print(f"  {fid:16} {quien}: traída -> {carpeta.name}/{archivo} {px} (de {f['firma']})")
     print(f"\ntraídas {len(traidas)} · saltadas {len(saltadas)}")
-    if traidas:
-        ids = ",".join(str(r["id"]) for r in regs if r["foto_id"] in traidas)
-        print(f"siguiente: fotos.py preparar --solo {ids} → hoja → aplicar --aprobar {ids}")
+    if hechas_de["arma"]:
+        ids = ",".join(map(str, hechas_de["arma"]))
+        print(f"armas: fotos.py preparar --solo {ids} → hoja → aplicar --aprobar {ids}")
+    if hechas_de["accesorio"]:
+        ids = ",".join(map(str, hechas_de["accesorio"]))
+        print(f"accesorios: accesorios.py preparar --solo {ids} → hoja → aplicar --aprobar {ids}")
     return traidas, saltadas
 
 
@@ -434,6 +470,7 @@ def autocheck():
             continue
         raise AssertionError(f"debía rechazar {malo}")
     _solo_lectura(["d1", "execute", "bd", "--local", "--json", "--command", SQL_APROBADAS])
+    _solo_lectura(["d1", "execute", "bd", "--local", "--json", "--command", SQL_APROBADAS_SIN_ENTIDAD])
     _solo_lectura(["r2", "object", "get", "b/k", "--file", "x", "--local"])
     assert "UPDATE" not in SQL_APROBADAS.upper() and SQL_APROBADAS.lstrip().upper().startswith("SELECT")
     # 2) parseo, con líneas de log delante y detrás (como las deja wrangler)
@@ -466,9 +503,13 @@ def autocheck():
         Path(args[args.index("--file") + 1]).write_bytes(jpg)
         return ""
 
-    carpeta = Path(tempfile.mkdtemp(prefix="comunidad-autocheck-"))
+    raiz = Path(tempfile.mkdtemp(prefix="comunidad-autocheck-"))
+    carpeta, acc = raiz / "fotos-fuente", raiz / "accesorios-fuente"
+
+    def com(*a, **k):                                         # las dos carpetas, dentro de `raiz`
+        return comunidad(*a, destino_acc=acc, **k)
     try:
-        t, s = comunidad(carpeta, "--local", wrangler=falso)
+        t, s = com(carpeta, "--local", wrangler=falso)
         assert t == ["AMX-AAAAAA-1"] and not s, (t, s)
         assert (carpeta / "280.jpg").read_bytes() == jpg
         reg = json.loads((carpeta / MANIFIESTO_COMUNIDAD).read_text("utf-8"))
@@ -476,28 +517,61 @@ def autocheck():
             and reg[0]["folio"] == "AMX-AAAAAA" and reg[0]["fecha"] == "2026-12-08" and reg[0]["id"] == 280
         assert all("--local" in c and "--remote" not in c for c in llamadas)
         n = len(llamadas)
-        t, s = comunidad(carpeta, "--local", wrangler=falso)         # segunda corrida: nada nuevo
+        t, s = com(carpeta, "--local", wrangler=falso)         # segunda corrida: nada nuevo
         assert t == [] and s == [("AMX-AAAAAA-1", "ya traída")], (t, s)
         assert sum(1 for c in llamadas[n:] if c[0] == "r2") == 0, "no debe volver a bajar la foto"
         assert len(json.loads((carpeta / MANIFIESTO_COMUNIDAD).read_text("utf-8"))) == 1
         # otra foto de la misma arma: no pisa la que está en espera
         otra = dict(fila, id="AMX-BBBBBB-1", folio="AMX-BBBBBB", firma="Beto")
         falso2 = lambda a: json.dumps([{"results": [otra], "success": True}]) if a[0] == "d1" else falso(a)
-        t, s = comunidad(carpeta, "--local", wrangler=falso2)
+        t, s = com(carpeta, "--local", wrangler=falso2)
         assert t == [] and s == [("AMX-BBBBBB-1", "ya hay otro origen")], (t, s)
         assert (carpeta / "280.jpg").read_bytes() == jpg
         # tamaño que no cuadra con D1: se descarta y no deja nada
         mala = dict(fila, id="AMX-CCCCCC-1", arma_id=281, bytes=999)
         falso3 = lambda a: json.dumps([{"results": [mala], "success": True}]) if a[0] == "d1" else falso(a)
-        t, s = comunidad(carpeta, "--local", wrangler=falso3)
+        t, s = com(carpeta, "--local", wrangler=falso3)
         assert t == [] and s == [("AMX-CCCCCC-1", "no cuadra")] and not list(carpeta.glob("281.*")), (t, s)
         # --lista no baja nada
         nueva = dict(fila, id="AMX-DDDDDD-1", arma_id=282)
         falso4 = lambda a: json.dumps([{"results": [nueva], "success": True}]) if a[0] == "d1" else falso(a)
-        comunidad(carpeta, "--local", lista=True, wrangler=falso4)
+        com(carpeta, "--local", lista=True, wrangler=falso4)
         assert not list(carpeta.glob("282.*"))
+        # 5) ACCESORIO: el 113 de accesorio va a accesorios-fuente/ y NO pisa al arma 113.
+        arma113 = dict(fila, id="AMX-EEEEEE-1", folio="AMX-EEEEEE", arma_id=113, firma="Eva", entidad="arma")
+        acc113 = dict(fila, id="AMX-FFFFFF-1", folio="AMX-FFFFFF", arma_id=113, firma="Fer", entidad="accesorio")
+        falso5 = lambda a: json.dumps([{"results": [arma113, acc113], "success": True}]) if a[0] == "d1" else falso(a)
+        t, s = com(carpeta, "--local", wrangler=falso5)
+        assert t == ["AMX-EEEEEE-1", "AMX-FFFFFF-1"] and not s, (t, s)
+        assert (carpeta / "113.jpg").exists() and (acc / "113.jpg").exists(), "cada una en su carpeta"
+        reg_acc = json.loads((acc / MANIFIESTO_COMUNIDAD).read_text("utf-8"))
+        assert [(r["id"], r["entidad"], r["firma"]) for r in reg_acc] == [(113, "accesorio", "Fer")], reg_acc
+        reg_arma = json.loads((carpeta / MANIFIESTO_COMUNIDAD).read_text("utf-8"))
+        assert [r["firma"] for r in reg_arma if r["id"] == 113] == ["Eva"], "el arma 113 no se mezcla con el accesorio"
+        t, s = com(carpeta, "--local", wrangler=falso5)
+        assert t == [] and sorted(x[1] for x in s) == ["ya traída", "ya traída"], (t, s)
+        # 6) D1 sin la columna `entidad` (migración sin aplicar): repite sin ella y todo es arma.
+        vista = []
+
+        def sin_columna(a):
+            if a[0] == "d1":
+                vista.append(a[a.index("--command") + 1])
+                if "entidad" in a[a.index("--command") + 1]:
+                    raise RuntimeError("wrangler d1 execute falló (1): no such column: entidad")
+                return json.dumps([{"results": [dict(fila, id="AMX-GGGGGG-1", folio="AMX-GGGGGG", arma_id=290)],
+                                    "success": True}])
+            return falso(a)
+        t, s = com(carpeta, "--local", wrangler=sin_columna)
+        assert vista == [SQL_APROBADAS, SQL_APROBADAS_SIN_ENTIDAD], vista
+        assert t == ["AMX-GGGGGG-1"] and (carpeta / "290.jpg").exists() and not (acc / "290.jpg").exists()
+        # una entidad que no se conoce no se baja a ninguna carpeta
+        rara = dict(fila, id="AMX-HHHHHH-1", folio="AMX-HHHHHH", arma_id=291, entidad="municion")
+        falso6 = lambda a: json.dumps([{"results": [rara], "success": True}]) if a[0] == "d1" else falso(a)
+        t, s = com(carpeta, "--local", wrangler=falso6)
+        assert t == [] and s == [("AMX-HHHHHH-1", "entidad desconocida")], (t, s)
+        assert not list(raiz.rglob("291.*"))
     finally:
-        shutil.rmtree(carpeta, ignore_errors=True)
+        shutil.rmtree(raiz, ignore_errors=True)
     print("traer.py comunidad: autocheck OK")
 
 
@@ -513,7 +587,9 @@ if __name__ == "__main__":
             sys.exit("--local y --remote a la vez no: elige uno")
         modo = "--remote" if "--remote" in sys.argv else "--local"
         carpeta = sys.argv[sys.argv.index("--carpeta") + 1] if "--carpeta" in sys.argv else None
-        comunidad(carpeta, modo, lista="--lista" in sys.argv, reemplazar="--reemplazar" in sys.argv)
+        carpeta_acc = sys.argv[sys.argv.index("--carpeta-acc") + 1] if "--carpeta-acc" in sys.argv else None
+        comunidad(carpeta, modo, lista="--lista" in sys.argv, reemplazar="--reemplazar" in sys.argv,
+                  destino_acc=carpeta_acc)
     elif len(sys.argv) >= 3 and sys.argv[1] == "listar":
         listar(sys.argv[2])
     elif len(sys.argv) >= 4 and sys.argv[1] == "bajar":

@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS fotos_comunidad (
   id          TEXT PRIMARY KEY,     -- folio + '-' + n: 'AMX-XXXXXX-1'
   folio       TEXT NOT NULL,        -- el que ve quien aporta
   n           INTEGER NOT NULL,     -- 1..3 dentro del envío
-  arma_id     INTEGER NOT NULL,
+  arma_id     INTEGER NOT NULL,     -- id de la pieza: de arma o de accesorio, según `entidad`
   firma       TEXT NOT NULL,        -- nombre o apodo: el crédito de la foto
   github      TEXT,
   email       TEXT,                 -- opcional y PRIVADO
@@ -23,7 +23,11 @@ CREATE TABLE IF NOT EXISTS fotos_comunidad (
   estado      TEXT NOT NULL,        -- 'pendiente' | 'aprobada' | 'rechazada' | 'retirada'
   motivo      TEXT,                 -- motivo de rechazo (clave de MOTIVOS_RECHAZO) o nota de retiro
   creado      TEXT NOT NULL,
-  actualizado TEXT NOT NULL
+  actualizado TEXT NOT NULL,
+  -- 'arma' | 'accesorio' (dic-2026). Los ids de accesorio (101-134, 201…) CHOCAN con los de
+  -- arma: sin esta columna, una foto del accesorio 113 sería del arma 113. Se añadió después
+  -- de crear la tabla: en remoto va con scripts/sql/fotos-comunidad-entidad.sql.
+  entidad     TEXT NOT NULL DEFAULT 'arma'
 );
 CREATE INDEX IF NOT EXISTS fotos_comunidad_estado ON fotos_comunidad (estado, creado);
 CREATE INDEX IF NOT EXISTS fotos_comunidad_folio ON fotos_comunidad (folio, n);

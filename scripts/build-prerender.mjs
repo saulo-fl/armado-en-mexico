@@ -47,7 +47,7 @@ const ctx = createContext({ window: win, console });
 ctx.window = win;
 for (const f of ['data-precios.js', 'data.js', 'data-extra.js', 'data-traumaticas.js', 'data-soporte.js',
                  'data-legal.js', 'data-entrevista.js', 'data-accesorios.js', 'data-municiones.js', 'data-historias.js',
-                 'data-fotos-creditos.js', 'data-galeria.js']) {
+                 'data-fotos-creditos.js', 'data-fotos-creditos-accesorios.js', 'data-galeria.js']) {
   runInContext(readFileSync(join(SRC, 'data', f), 'utf8'), ctx, { filename: f });
 }
 runInContext(readFileSync(join(SRC, 'lib', 'legal.js'), 'utf8'), ctx, { filename: 'legal.js' });
@@ -362,6 +362,7 @@ ${dl([['Marca', c.marca], ['Categoría', CAT_LABEL[rama] || c.categoria], ['Paí
       ['Compatibilidad', c.compatibilidad], ['Especificaciones', c.specs],
       ['Clasificación', c.avail], ['Precio de referencia', c.priceExact]])}
 ${notaErrata(histAcc(c.id))}
+${win.amxCreditoFotoAccesorioHtml(c.id, esc)}
 </article>`,
   });
   fechaPorRuta.set(ruta, fechaAcc(c));
@@ -488,17 +489,19 @@ for (const l of listados) {
 }
 
 // Cuerpo de /aporta-fotos: lo de siempre más los créditos de las fotos de la comunidad (#536).
-// La lista sale de AMX_FOTOS_CREDITO, así que el HTML estático ya lleva a cada autor.
+// La lista sale de AMX_FOTOS_CREDITO (armas) y AMX_FOTOS_CREDITO_ACC (accesorios), así que el
+// HTML estático ya lleva a cada autor.
 function renderAportaFotosHtml() {
   const titulo = 'Aporta fotos de armas — ayuda a completar el catálogo';
-  const fotos = win.amxFotosConCredito();
-  const creditos = fotos.length ? `\n<section id="creditos"><h2>Fotos de la comunidad</h2>\n<p>Fotos aportadas por quien tiene el arma, publicadas con su crédito bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license noopener">CC BY-SA 4.0</a>.</p>\n<ul>\n${fotos.map(({ arma, credito }) => {
+  const fotos = win.amxFotosConCredito().map(({ arma, credito }) => ({ ruta: rutaArma.get(arma.id), nombre: arma.nombre, credito }))
+    .concat(win.amxFotosAccConCredito().map(({ accesorio, credito }) => ({ ruta: rutaAcc.get(accesorio.id), nombre: accesorio.nombre, credito })));
+  const creditos = fotos.length ? `\n<section id="creditos"><h2>Fotos de la comunidad</h2>\n<p>Fotos aportadas por quien tiene la pieza, publicadas con su crédito bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license noopener">CC BY-SA 4.0</a>.</p>\n<ul>\n${fotos.map(({ ruta, nombre, credito }) => {
     const quien = credito.href ? `<a href="${esc(credito.href)}" rel="noopener nofollow">${esc(credito.firma)}</a>` : esc(credito.firma);
-    return `<li><a href="/${rutaArma.get(arma.id)}">${esc(arma.nombre)}</a> — foto de ${quien}</li>`;
+    return `<li><a href="/${ruta}">${esc(nombre)}</a> — foto de ${quien}</li>`;
   }).join('\n')}\n</ul></section>` : '';
   return `<article>
 <nav aria-label="Ruta"><a href="/">Inicio</a> › ${esc(titulo)}</nav>
-<h1>${esc(titulo)}</h1><p>Las armas del catálogo que necesitan una foto mejor, cómo debe ser la foto y un formulario sin cuenta para aportarla con licencia CC BY-SA 4.0.</p>${creditos}</article>`;
+<h1>${esc(titulo)}</h1><p>Las armas y los accesorios del catálogo que necesitan una foto mejor, cómo debe ser la foto y un formulario sin cuenta para aportarla con licencia CC BY-SA 4.0.</p>${creditos}</article>`;
 }
 
 // 5e. Páginas fijas de la app
@@ -536,7 +539,7 @@ const FIJAS = [
     desc: 'Qué se puede publicar en las reseñas, cómo denunciar contenido y cómo se modera. Catálogo divulgativo: aquí no se compran ni se venden armas.',
     cuerpo: renderSoporteHtml(SOPORTE) },
   { ruta: 'aporta-fotos', titulo: 'Aporta fotos de armas — ayuda a completar el catálogo', enSitemap: true,
-    desc: 'Las armas del catálogo que necesitan una foto mejor, cómo debe ser la foto y un formulario sin cuenta para aportarla con licencia CC BY-SA 4.0.',
+    desc: 'Las armas y los accesorios del catálogo que necesitan una foto mejor, cómo debe ser la foto y un formulario sin cuenta para aportarla con licencia CC BY-SA 4.0.',
     cuerpo: renderAportaFotosHtml() },
   { ruta: 'preguntas', titulo: 'Preguntas frecuentes sobre armas legales en México', enSitemap: true,
     desc: 'Dudas habituales sobre licencias, calibres permitidos, portación y trámite ante la SEDENA.' },
