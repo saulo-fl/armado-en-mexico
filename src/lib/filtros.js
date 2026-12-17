@@ -88,6 +88,51 @@
     return parseFloat(String(texto || '').replace(/[^\d.]/g, '')) || 0;
   }
 
+  // LOS FILTROS DEL CATÁLOGO EN LA DIRECCIÓN (15-dic-2026, reporte web). Vivían solo
+  // en el estado de CatalogScreen: al abrir una ficha y volver (con la flecha de la
+  // app o con el «atrás» del teléfono) el catálogo se armaba de nuevo con el filtro
+  // de la ruta (/pistolas) y se perdían el calibre, la clasificación, la búsqueda…
+  // Ahora viajan en la consulta: /pistolas?calibre=.380+ACP&clasificacion=dcam.
+  // Solo se escribe lo que difiere de `base` (lo que ya dice la ruta), en un orden
+  // fijo para que la misma selección dé siempre la misma dirección.
+  const FILTROS_URL = [
+    ['query', 'q'], ['tipo', 'tipo'], ['calibre', 'calibre'], ['sucursal', 'armeria'],
+    ['disponible', 'existencias'], ['uso', 'uso'], ['avail', 'clasificacion'],
+    ['marca', 'marca'], ['mecanismo', 'mecanismo'], ['era', 'era'],
+  ];
+  const MAX_TEXTO_URL = 100;
+
+  // valores: { query, tipo, …, precio: [lo, hi] | null }  ->  '' o '?a=b&…'
+  function amxFiltrosAUrl(valores, base) {
+    const p = new URLSearchParams();
+    FILTROS_URL.forEach(([k, param]) => {
+      const v = valores[k] == null ? '' : String(valores[k]);
+      const b = base[k] == null ? '' : String(base[k]);
+      if (v !== b) p.set(param, k === 'query' ? v.slice(0, MAX_TEXTO_URL) : v);
+    });
+    if (valores.precio) p.set('precio', Math.round(valores.precio[0]) + '-' + Math.round(valores.precio[1]));
+    const s = p.toString();
+    return s ? '?' + s : '';
+  }
+
+  // La vuelta: parte de `base` y aplica solo lo que la consulta trae y vale. Un
+  // valor desconocido (enlace viejo, a mano) se ignora en vez de dejar el catálogo
+  // vacío. `validos` = { tipo: [...ids], … } sin 'all', que siempre vale.
+  function amxFiltrosDeUrl(search, base, validos) {
+    const out = Object.assign({}, base, { precio: null });
+    let p;
+    try { p = new URLSearchParams(search || ''); } catch (e) { return out; }
+    FILTROS_URL.forEach(([k, param]) => {
+      if (!p.has(param)) return;
+      const v = p.get(param);
+      if (k === 'query') { out.query = v.slice(0, MAX_TEXTO_URL); return; }
+      if (v === 'all' || (validos[k] || []).indexOf(v) !== -1) out[k] = v;
+    });
+    const m = /^(\d{1,7})-(\d{1,7})$/.exec(p.get('precio') || '');
+    if (m && +m[1] <= +m[2]) out.precio = [+m[1], +m[2]];
+    return out;
+  }
+
   window.amxLimitesPrecio = amxLimitesPrecio;
   window.amxDentroDePrecio = amxDentroDePrecio;
   window.amxMarcasRegla = amxMarcasRegla;
@@ -96,4 +141,6 @@
   window.amxNumeroMarca = amxNumeroMarca;
   window.amxTextoConteo = amxTextoConteo;
   window.amxPrecioNumero = amxPrecioNumero;
+  window.amxFiltrosAUrl = amxFiltrosAUrl;
+  window.amxFiltrosDeUrl = amxFiltrosDeUrl;
 })();

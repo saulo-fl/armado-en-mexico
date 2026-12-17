@@ -3502,9 +3502,13 @@ window.MostradorCalibres = MostradorCalibres;
 // El rango de precio de un catálogo. Los límites salen de los precios que dejan
 // los DEMÁS filtros (`precios`, memoizado por la pantalla) y el rango vuelve a
 // los límites cuando estos cambian: la regla de siempre del catálogo.
-function useRangoPrecio(precios, paso, tope) {
+// `inicial` ([lo, hi], opcional) es el tramo con el que arranca, recortado a los
+// límites: el que trae la dirección al volver de una ficha (15-dic-2026).
+function useRangoPrecio(precios, paso, tope, inicial) {
   const limites = React.useMemo(() => window.amxLimitesPrecio(precios, { paso, tope }), [precios, paso, tope]);
-  const [rango, setRango] = React.useState([limites.min, limites.max]);
+  const [rango, setRango] = React.useState(() => (inicial
+    ? [Math.max(limites.min, Math.min(inicial[0], limites.max)), Math.min(limites.max, Math.max(inicial[1], limites.min))]
+    : [limites.min, limites.max]));
   const previo = React.useRef(limites);
   const cambio = previo.current.min !== limites.min || previo.current.max !== limites.max;
   if (cambio) {
