@@ -75,7 +75,7 @@
     "149": 13,
     "150": 4,
     "159": 21,
-    "160": 9,
+    "160": 19,
     "162": 3,
     "165": 4,
     "166": 5,
@@ -295,15 +295,7 @@
     1.004654,
     0.999752
   ],
-  "sinFicha": [
-    {
-      "idx": 71,
-      "name": "ESCOPETA 12 BROWNING B525SL LAM. 28\"",
-      "priceN": 72955.76,
-      "qty": 10,
-      "desc": "ESCOPETA SOBREPUESTA DE DOS CAÑONES MARCA BROWNING, MODELO B5.25SL (SPORTER LAMINADA), VERSION CULATA AJUSTABLE, CULATA "
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 251,
@@ -388,7 +380,7 @@
     {
       "fichaId": 160,
       "dcamRef": "ESC. SOB. BROWNING B525 SPORTER",
-      "renglon": "ESC.SBP.2C.CAL12.BROWNING.B5.25SL.SPR.76",
+      "renglon": "ESCOPETA 12 BROWNING B525SL LAM. 28\"",
       "precio": 72955.76,
       "ultimo": 51218.54,
       "motivo": "encadenado"
@@ -411,7 +403,7 @@
     }
   ],
   "totalPdf": 1380,
-  "totalMapped": 1370,
+  "totalMapped": 1380,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],

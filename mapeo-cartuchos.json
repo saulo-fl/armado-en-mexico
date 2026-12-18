@@ -18,6 +18,7 @@
     "2057": 1450,
     "2061": 1450,
     "2068": 1000,
+    "2071": 1400,
     "2079": 1500,
     "2085": 2400,
     "2087": 200,
@@ -53,6 +54,7 @@
     "2057": 14.38,
     "2061": 10.66,
     "2068": 9.42,
+    "2071": 9.03,
     "2079": 10.16,
     "2085": 10.41,
     "2087": 12.39,
@@ -73,15 +75,7 @@
     1.004661,
     1.0
   ],
-  "sinFicha": [
-    {
-      "idx": 11,
-      "name": "CART.MAR.PMC.CAL.9*19 mmLUGER, BRONZ",
-      "priceN": 9.03,
-      "qty": 1400,
-      "desc": "CARTUCHO, MARCA PMC, CALIBRE 9*19 mm LUGER, BRONZE, 115 GRAINS, FULL METAL JACKET (FMJ)."
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2075,
@@ -131,7 +125,7 @@
   ],
   "revisarPrecio": [],
   "totalPdf": 87704,
-  "totalMapped": 83298,
+  "totalMapped": 84698,
   "excluidos": [
     {
       "idx": 7,
