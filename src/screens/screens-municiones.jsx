@@ -236,7 +236,10 @@ function HomeMunicionesSection({ onNav }) {
               <span className="amx-puesto-luz" aria-hidden="true" />
               {/* alt vacío a propósito: el botón ya se anuncia con el calibre y
                   su cuenta, y repetir «Caja de PMC .380 ACP» detrás lo duplica. */}
-              <img className="amx-puesto-caja" {...window.imgResponsiva(caja.src, 'auto, 105px')} alt="" loading="lazy" decoding="async" />
+              {/* Sin `auto` en sizes: con `sizes="auto"` Chrome aplica `contain-intrinsic-size:
+                  300px 150px` y la caja sale de 300 px de ancho aunque el puesto mida 160:
+                  en móvil se salía 130 px a la derecha. El ancho sale del alto (48 %). */}
+              <img className="amx-puesto-caja" {...window.imgResponsiva(caja.src, '(max-width: 719px) 160px, 280px')} alt="" loading="lazy" decoding="async" />
             </button>
           );
         })}
