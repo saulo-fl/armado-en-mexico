@@ -674,6 +674,9 @@ window.DB = [
   // Alta 09-dic-2026 (Saulo): capacidad de la hermana 196; peso/longitud sin dato (cañón de 30").
   mk(289, "Franchi Affinity 3 Sporting", "Franchi", "escopeta", "Italia", "12 GA", "4+1", "", "", "Semi-auto, sistema inercial", null, "dcam", "ESCOPETA CAL.12 FRANCHI AFFINITY3 LIN/SP", "", ""),
   mk(290, "CZ P-10 F OR", "Ceska Zbrojovka", "pistola", "Rep. Checa", "9mm Parabellum", "19+1", "800g", "204mm", "Semi-auto, striker-fired full-size", null, "ejercito", "PISTOLA 9 mm CESKA CZ P-10 F VERS.OR.", "", ""),
+  mk(291, "Browning Buck Mark Hunter", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA 22\"L.R. BROWNING BUCKMARK HUNTER", "", ""),
+  mk(292, "Browning Buck Mark Contour", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA CAL.22 LR BROW BUCK. CONTOUR", "", ""),
+  mk(293, "Browning Buck Mark Field Target", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA 22\" L.R. BROWNING BUCK TARGET", "", ""),
 ];
 
 // ──────────────────────────────────────────────────────────────
