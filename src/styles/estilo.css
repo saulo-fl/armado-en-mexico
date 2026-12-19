@@ -1535,6 +1535,11 @@
   left: 6%; right: 6%; bottom: 10%;
   z-index: 2;
   height: 48%;
+  /* `left/right` no estiran un <img> absoluto: su ancho sale del alto y de la
+     proporción. Sin márgenes automáticos se pegaba a la izquierda, y sin tope
+     una caja ancha (PMC) se salía del puesto en móvil. */
+  margin-inline: auto;
+  max-width: 88%;
   object-fit: contain;
   object-position: bottom center;     /* nunca deja aire ABAJO: el sobrante de
                                          `contain` se va siempre arriba */
