@@ -1535,11 +1535,6 @@
   left: 6%; right: 6%; bottom: 10%;
   z-index: 2;
   height: 48%;
-  /* `left/right` no estiran un <img> absoluto: su ancho sale del alto y de la
-     proporción. Sin márgenes automáticos se pegaba a la izquierda, y sin tope
-     una caja ancha (PMC) se salía del puesto en móvil. */
-  margin-inline: auto;
-  max-width: 88%;
   object-fit: contain;
   object-position: bottom center;     /* nunca deja aire ABAJO: el sobrante de
                                          `contain` se va siempre arriba */
@@ -1554,6 +1549,15 @@
   /* Menos aire que en escritorio pero la misma proporción de cartón: con los
      7/4/8 de cuando era un rectángulo de color, la foto salía una cinta. */
   .amx-v2 .amx-puesto-letrero { left: 11%; right: 11%; padding: 14px 8px 18px; }
+  /* `left/right` no estiran un <img> absoluto: su ancho sale del alto y de la
+     proporción. Sin tope, la caja PMC se salía del puesto (hasta 130 px) y sin
+     márgenes automáticos quedaba corrida. Solo en móvil (Saulo, 19-dic-2026). */
+  .amx-v2 .amx-puesto-caja { margin-inline: auto; max-width: 88%; }
+}
+/* Escritorio: la mesa de la portada conserva la caja fija de 300 px que tenía
+   (antes venía de `sizes="auto"`; ahora se declara). Saulo, 19-dic-2026. */
+@media (min-width: 720px) {
+  .amx-v2 .amx-puestos .amx-puesto-caja { width: 300px; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
