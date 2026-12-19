@@ -1467,9 +1467,21 @@
      cortados a mano; y en la foto el canto de abajo cae más que el de arriba,
      así que el rótulo necesita más aire por debajo para no montarse en él. */
   padding: 22px 12px 28px;
+  transform: rotate(-2.2deg);
+}
+/* La foto y su sombra van en `::before`, NO en el letrero: con el `filter` en el
+   mismo elemento que el texto, Chrome con aceleración por GPU (Windows, RTX)
+   borraba el rótulo al repintar —aparecía un instante con el hover y se iba—.
+   Así el filtro solo toca la foto y el texto se pinta encima, fuera de él.
+   El `z-index: 3` del letrero ya crea su contexto de apilado: el -1 queda dentro,
+   detrás del rótulo y delante de la vara. Saulo, 19-dic-2026. */
+.amx-v2 .amx-puesto-letrero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--letrero) 50% 50% / 100% 100% no-repeat;
   filter: drop-shadow(0 3px 4px rgba(23, 27, 25, .34));
-  transform: rotate(-2.2deg);
 }
 .amx-v2 .amx-puesto:nth-child(even) .amx-puesto-letrero { transform: rotate(1.8deg); }
 .amx-v2 .amx-puesto-rotulo {
