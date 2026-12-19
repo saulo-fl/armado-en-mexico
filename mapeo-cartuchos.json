@@ -8,157 +8,146 @@
     "2026": 892,
     "2028": 20,
     "2030": 1300,
-    "2032": 2000,
-    "2033": 2100,
+    "2032": 700,
+    "2033": 2949,
     "2034": 3900,
-    "2035": 5900,
+    "2035": 5700,
     "2042": 14200,
     "2043": 7420,
     "2044": 35,
-    "2057": 1450,
-    "2061": 1450,
+    "2057": 1200,
+    "2061": 3650,
     "2068": 1000,
-    "2071": 1400,
-    "2079": 1500,
+    "2069": 3000,
+    "2071": 2200,
+    "2072": 3000,
     "2085": 2400,
-    "2087": 200,
     "2088": 25,
     "2092": 200,
-    "2097": 600,
-    "2098": 1500,
-    "2100": 25,
+    "2098": 3000,
+    "2099": 3000,
+    "2100": 3025,
     "2103": 5600,
-    "2105": 3000,
-    "2117": 100,
-    "2123": 1750,
-    "2129": 10050,
+    "2105": 6000,
+    "2120": 9900,
+    "2122": 3000,
+    "2129": 14650,
+    "2131": 3000,
     "2135": 525,
-    "2136": 200
+    "2137": 3000
   },
   "precios": {
     "2004": 8.96,
     "2019": 8.96,
-    "2021": 28.02,
-    "2022": 28.02,
-    "2024": 25.71,
-    "2026": 55.12,
-    "2028": 25.71,
+    "2021": 27.97,
+    "2022": 27.97,
+    "2024": 25.66,
+    "2026": 55.01,
+    "2028": 25.66,
     "2030": 28.16,
-    "2032": 11.81,
-    "2033": 15.75,
-    "2034": 12.04,
+    "2032": 11.79,
+    "2033": 15.72,
+    "2034": 12.02,
     "2035": 12.09,
-    "2042": 26.4,
-    "2043": 34.51,
-    "2044": 12.51,
-    "2057": 14.38,
-    "2061": 10.66,
-    "2068": 9.42,
-    "2071": 9.03,
-    "2079": 10.16,
-    "2085": 10.41,
-    "2087": 12.39,
-    "2088": 14.38,
-    "2092": 33.12,
-    "2097": 12.97,
-    "2098": 13.9,
-    "2100": 9.42,
+    "2042": 26.35,
+    "2043": 34.44,
+    "2044": 12.48,
+    "2057": 14.34,
+    "2061": 10.63,
+    "2068": 9.4,
+    "2069": 9.65,
+    "2071": 9.01,
+    "2072": 11.87,
+    "2085": 10.39,
+    "2088": 14.34,
+    "2092": 33.05,
+    "2098": 13.87,
+    "2099": 15.26,
+    "2100": 9.4,
     "2103": 8.96,
-    "2105": 10.66,
-    "2117": 11.58,
-    "2123": 10.41,
-    "2129": 13.43,
-    "2135": 10.91,
-    "2136": 16.36
+    "2105": 10.63,
+    "2120": 17.06,
+    "2122": 11.13,
+    "2129": 13.41,
+    "2131": 11.38,
+    "2135": 10.88,
+    "2137": 10.39
   },
   "factores": [
-    1.004661,
-    1.0
+    0.998216,
+    0.997186
   ],
-  "sinFicha": [],
+  "sinFicha": [
+    {
+      "idx": 1,
+      "name": "CART CAL 12,GB, 32 GR, PERDIGON 7.5",
+      "priceN": 9.89,
+      "qty": 3000,
+      "desc": "CARTUCHO CALIBRE 12, MARCA GB, GB CLUB, 32 GRAMOS, PERDIGON 7.5"
+    },
+    {
+      "idx": 15,
+      "name": "CART.CALI.308WIN150GR,SOFTPOIN.AGUI",
+      "priceN": 57.78,
+      "qty": 3000,
+      "desc": "CARTUCHO CALIBRE 308 WIN 150 GR, SOFT POINT, MARCA ÁGUILA"
+    }
+  ],
   "sinPrecio": [
     {
-      "fichaId": 2075,
-      "refName": "CART.CAL.12.A.VEL.1330.M#7.5,36G",
-      "refPrice": 12.68
+      "fichaId": 2123,
+      "refName": "CART. CAL. 12 ELEY EOB 28GR 7.5",
+      "refPrice": 10.41
     },
     {
-      "fichaId": 2063,
-      "refName": "CART.AGUILA.CAL12.TRP.AMER.1350M#7.5,24G",
-      "refPrice": 8.76
+      "fichaId": 2079,
+      "refName": "CART CAL.12 EG DEL SUR TRAP 28 GR M. 7.5",
+      "refPrice": 10.16
     },
     {
-      "fichaId": 2095,
-      "refName": "CAR.AGUI. CAL.12G SKEET 9,24G",
-      "refPrice": 8.76
+      "fichaId": 2097,
+      "refName": "CART.STERLINGCAL.12GA.28GRA,7.5",
+      "refPrice": 12.97
     },
     {
-      "fichaId": 2120,
-      "refName": "CART.ESCP.TRUST.CAL12.C.L.A00BUCK35.9POS",
-      "refPrice": 17.11
+      "fichaId": 2136,
+      "refName": "CART CAL12 BORNAGHI PIG/PAPER 36GR N71/2",
+      "refPrice": 16.36
     },
     {
-      "fichaId": 2076,
-      "refName": "CART. CAL12 SAGA KING PIGEON CD 36GR M8",
-      "refPrice": 13.39
+      "fichaId": 2087,
+      "refName": "CART.BULLETT-4C.CAL.12MUN8 36GR.C0072-08",
+      "refPrice": 12.39
     },
     {
-      "fichaId": 2077,
-      "refName": "CART. CAL12 SAGA KING PIGEON CD 36GR M9",
-      "refPrice": 13.39
-    },
-    {
-      "fichaId": 2115,
-      "refName": "CART. CAL. 12 G.A. MAR. SAGA TOP EXPORT",
-      "refPrice": 11.16
-    },
-    {
-      "fichaId": 2127,
-      "refName": "CAR. BULLETT4C.CAL12MUN.7.5-36GR.0072-75",
-      "refPrice": 12.4
-    },
-    {
-      "fichaId": 2118,
-      "refName": "CART.MARC.FIOCCHI, CAL.12 GA, 7.5, 28 GR",
-      "refPrice": 11.53
+      "fichaId": 2117,
+      "refName": "CART.MAR.FIOCCHI,CAL. 12 GA, 7.5, 24 GR.",
+      "refPrice": 11.58
     }
   ],
   "revisarPrecio": [],
-  "totalPdf": 87704,
-  "totalMapped": 84698,
+  "totalPdf": 130553,
+  "totalMapped": 122447,
   "excluidos": [
     {
-      "idx": 7,
+      "idx": 10,
       "name": "Cart. cal. 0.223” Rem.,PMC, B, 55 grains",
-      "priceN": 14.59,
-      "qty": 3006
+      "priceN": 14.56,
+      "qty": 2106
     }
   ],
   "regresos": [
     {
-      "idx": 13,
-      "name": "CART.STERLINGCAL.12GA.28GRA,7.5",
-      "priceN": 12.97,
-      "fichaId": 2097,
-      "fechaAntes": "2026-12-09",
-      "antes": 12.94,
-      "razon": 1.002318,
+      "idx": 19,
+      "name": "CART.STERLINGCAL.12GA.36GR.7.5.",
+      "priceN": 15.26,
+      "fichaId": 2099,
+      "fechaAntes": "2026-12-02",
+      "antes": 15.05,
+      "razon": 1.013953,
       "motivo": "aumento general",
-      "apoyos": 26,
-      "general": 1.001119,
-      "tramo": 0
-    },
-    {
-      "idx": 14,
-      "name": "CART.STERLINGCAL.12GA.32G.7.5.",
-      "priceN": 13.9,
-      "fichaId": 2098,
-      "fechaAntes": "2026-11-27",
-      "antes": 13.73,
-      "razon": 1.012382,
-      "motivo": "aumento general",
-      "apoyos": 21,
-      "general": 1.011765,
+      "apoyos": 23,
+      "general": 1.0,
       "tramo": 0
     }
   ],
