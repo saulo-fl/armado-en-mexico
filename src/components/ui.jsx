@@ -3377,7 +3377,7 @@ function PuestoPieza({ rotulo, foto, silueta, ariaLabel, onClick }) {
       </React.Fragment>}
       <span className="amx-puesto-luz" aria-hidden="true" />
       {conFoto
-        ? <img className="amx-puesto-caja" {...imgResponsiva(foto, 'auto, 105px')} alt="" loading="lazy" decoding="async" onError={() => setFallo(true)} />
+        ? <img className="amx-puesto-caja" {...imgResponsiva(foto, '(max-width: 719px) 160px, 280px')} alt="" loading="lazy" decoding="async" onError={() => setFallo(true)} />
         : <span className="amx-puesto-silueta amx-silueta-acc" aria-hidden="true" style={{ '--silueta-forma': `url(${silueta})` }} />}
     </button>
   );
