@@ -9,6 +9,7 @@
     "10": 47,
     "11": 2,
     "15": 2,
+    "17": 30,
     "18": 96,
     "19": 32,
     "20": 13,
@@ -140,7 +141,10 @@
     "286": 30,
     "287": 49,
     "288": 42,
-    "290": 4
+    "290": 4,
+    "291": 30,
+    "292": 29,
+    "293": 30
   },
   "precios": {
     "1": 11655.14,
@@ -152,6 +156,7 @@
     "10": 37531.05,
     "11": 12568.14,
     "15": 18648.29,
+    "17": 16080.42,
     "18": 12794.88,
     "19": 11170.67,
     "20": 10750.0,
@@ -283,42 +288,16 @@
     "286": 26049.27,
     "287": 23136.93,
     "288": 21357.16,
-    "290": 13579.36
+    "290": 13579.36,
+    "291": 21680.76,
+    "292": 22489.74,
+    "293": 21357.16
   },
   "factores": [
     0.997982,
     1.0
   ],
-  "sinFicha": [
-    {
-      "idx": 184,
-      "name": "PISTOLA 22\"L.R. BROWNING BUCKMARK CAMPER",
-      "priceN": 20062.79,
-      "qty": 30,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22 \" L.R., MARCA BROWNING, MODELO BUCKMARK, VERSION CAMPER ACERO INOXIDABLE, 2 CARGADOR"
-    },
-    {
-      "idx": 185,
-      "name": "PISTOLA 22\"L.R. BROWNING BUCKMARK HUNTER",
-      "priceN": 21680.76,
-      "qty": 30,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\" L.R., MARCA BROWNING, MODELO BUCKMARK, VERSION HUNTER, 2 CARGADORES DE 10 CARTUCHOS"
-    },
-    {
-      "idx": 186,
-      "name": "PISTOLA CAL.22 LR BROW BUCK. CONTOUR",
-      "priceN": 22489.74,
-      "qty": 29,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\" L.R., MARCA BROWNING, MODELO BUCKMARK, VERSION CONTOUR, 2 CARGADORES DE 10 CARTUCHO"
-    },
-    {
-      "idx": 187,
-      "name": "PISTOLA 22\" L.R. BROWNING BUCK TARGET",
-      "priceN": 21357.16,
-      "qty": 30,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.22\" L.R., MARCA BROWNING, MODELO BUCKMARK, VERSION FIELD TARGET, 2 CARGADORES DE 10 CAR"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 180,
@@ -423,10 +402,18 @@
       "precio": 18839.84,
       "ultimo": 17944.18,
       "motivo": "encadenado"
+    },
+    {
+      "fichaId": 17,
+      "dcamRef": "PISTOLA 22 L.R. BROWNING BUCKMARK",
+      "renglon": "PISTOLA 22\"L.R. BROWNING BUCKMARK CAMPER",
+      "precio": 20062.79,
+      "ultimo": 16080.42,
+      "motivo": "encadenado"
     }
   ],
   "totalPdf": 1699,
-  "totalMapped": 1580,
+  "totalMapped": 1699,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],

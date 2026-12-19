@@ -1,9 +1,11 @@
 {
   "existencias": {
     "2004": 16,
+    "2008": 3000,
     "2019": 10900,
     "2021": 180,
     "2022": 2800,
+    "2023": 3000,
     "2024": 60,
     "2026": 892,
     "2028": 20,
@@ -38,9 +40,11 @@
   },
   "precios": {
     "2004": 8.96,
+    "2008": 9.89,
     "2019": 8.96,
     "2021": 27.97,
     "2022": 27.97,
+    "2023": 24.14,
     "2024": 25.66,
     "2026": 55.01,
     "2028": 25.66,
@@ -77,22 +81,7 @@
     0.998216,
     0.997186
   ],
-  "sinFicha": [
-    {
-      "idx": 1,
-      "name": "CART CAL 12,GB, 32 GR, PERDIGON 7.5",
-      "priceN": 9.89,
-      "qty": 3000,
-      "desc": "CARTUCHO CALIBRE 12, MARCA GB, GB CLUB, 32 GRAMOS, PERDIGON 7.5"
-    },
-    {
-      "idx": 15,
-      "name": "CART.CALI.308WIN150GR,SOFTPOIN.AGUI",
-      "priceN": 57.78,
-      "qty": 3000,
-      "desc": "CARTUCHO CALIBRE 308 WIN 150 GR, SOFT POINT, MARCA ÁGUILA"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 2123,
@@ -125,9 +114,18 @@
       "refPrice": 11.58
     }
   ],
-  "revisarPrecio": [],
+  "revisarPrecio": [
+    {
+      "fichaId": 2023,
+      "dcamRef": "CART. CAL. 308 WIN AGUILA 150GR SP",
+      "renglon": "CART.CALI.308WIN150GR,SOFTPOIN.AGUI",
+      "precio": 57.78,
+      "ultimo": 24.14,
+      "motivo": "x2.39 contra su último registro (16-jun-2026) y contra la .270 SP Águila hermana (27.97 hoy); se retiene el último precio (regla C4/C18)"
+    }
+  ],
   "totalPdf": 130553,
-  "totalMapped": 122447,
+  "totalMapped": 128447,
   "excluidos": [
     {
       "idx": 10,
