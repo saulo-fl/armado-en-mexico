@@ -450,11 +450,13 @@ $VENV $SCRIPTS/mapear-existencias.py /tmp/armas.json --verbose
 
 # Cartuchos
 $VENV $SCRIPTS/parse_pdf.py <cartuchos.pdf> --json /tmp/carts.json
-$VENV $SCRIPTS/mapear-existencias.py /tmp/carts.json --ref $SCRIPTS/referencia-cartuchos.json --verbose
+$VENV $SCRIPTS/mapear-existencias.py /tmp/carts.json --ref $SCRIPTS/referencia-cartuchos.json --verbose \
+  --catalogo src/data --antes-de <AAAA-MM-DD>   # guardia de saltos, igual que armas
 
 # Accesorios
 $VENV $SCRIPTS/parse_pdf.py <accesorios.pdf> --json /tmp/accs.json
-$VENV $SCRIPTS/mapear-existencias.py /tmp/accs.json --ref $SCRIPTS/referencia-accesorios.json --verbose
+$VENV $SCRIPTS/mapear-existencias.py /tmp/accs.json --ref $SCRIPTS/referencia-accesorios.json --verbose \
+  --catalogo src/data --antes-de <AAAA-MM-DD>
 ```
 
 El JSON de salida tiene `{existencias, factores, sinFicha, sinPrecio, totalPdf, totalMapped}`:
@@ -464,7 +466,8 @@ El JSON de salida tiene `{existencias, factores, sinFicha, sinPrecio, totalPdf, 
   completo antes de crear una ficha nueva.
 - `sinPrecio`: fichas de la referencia sin renglón en el nuevo PDF → **marcar como agotadas**,
   salvo que la ficha siga mapeada por otro renglón (`aplicar-mecanico.py` ya no las marca).
-- `revisarPrecio` (con `--catalogo`): fichas cuyo precio no se publicó por no encadenar.
+- `revisarPrecio` (con `--catalogo`, en las tres categorías desde el 22-dic-2026): fichas cuyo
+  precio no se publicó por no encadenar.
 
 El mapa de `existencias` es la BASE pero NO es definitivo: las fichas en `sinFicha` pueden ser
 regresos que necesitan sumarse a una ficha existente, y las de `sinPrecio` pueden ser variantes

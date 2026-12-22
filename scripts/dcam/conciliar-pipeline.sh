@@ -290,6 +290,8 @@ step_mapeo() {
   if [ -f "$WORKDIR/armas.json" ]; then
     # --catalogo: precio por variante representativa (nombre de la ficha) y
     # guardia de saltos que no encadenan (van a revisarPrecio, no se publican).
+    # Va en las tres categorías: hasta el 22-dic-2026 solo armas, y un cartucho
+    # encadenado contra una referencia mal guardada publicó x2.41 (2023, 21-dic).
     $VENV "$SCRIPTS/mapear-existencias.py" "$WORKDIR/armas.json" --verbose \
       --catalogo src/data --antes-de "$FECHA_ISO" --ligas "$SCRIPTS/ligas-armas.json" \
       --regresos src/data > "$WORKDIR/mapeo-armas.json" 2>>"$LOG" \
@@ -301,18 +303,18 @@ step_mapeo() {
   if [ -f "$WORKDIR/cartuchos.json" ]; then
     $VENV "$SCRIPTS/mapear-existencias.py" "$WORKDIR/cartuchos.json" \
       --ref "$SCRIPTS/referencia-cartuchos.json" --ligas "$SCRIPTS/ligas-cartuchos.json" --verbose \
-      --regresos src/data --antes-de "$FECHA_ISO" > "$WORKDIR/mapeo-cartuchos.json" 2>>"$LOG" \
+      --catalogo src/data --regresos src/data --antes-de "$FECHA_ISO" > "$WORKDIR/mapeo-cartuchos.json" 2>>"$LOG" \
       || { log "  mapeo cartuchos falló"; return 1; }
-    log "  mapeo cartuchos: $(jq '.totalMapped' "$WORKDIR/mapeo-cartuchos.json") mapeados"
+    log "  mapeo cartuchos: $(jq '.totalMapped' "$WORKDIR/mapeo-cartuchos.json") mapeados, $(jq '.revisarPrecio | length' "$WORKDIR/mapeo-cartuchos.json") precios a revisar"
   fi
 
   # Accesorios
   if [ -f "$WORKDIR/accesorios.json" ]; then
     $VENV "$SCRIPTS/mapear-existencias.py" "$WORKDIR/accesorios.json" \
       --ref "$SCRIPTS/referencia-accesorios.json" --ligas "$SCRIPTS/ligas-accesorios.json" --verbose \
-      --regresos src/data --antes-de "$FECHA_ISO" > "$WORKDIR/mapeo-accesorios.json" 2>>"$LOG" \
+      --catalogo src/data --regresos src/data --antes-de "$FECHA_ISO" > "$WORKDIR/mapeo-accesorios.json" 2>>"$LOG" \
       || { log "  mapeo accesorios falló"; return 1; }
-    log "  mapeo accesorios: $(jq '.totalMapped' "$WORKDIR/mapeo-accesorios.json") mapeados"
+    log "  mapeo accesorios: $(jq '.totalMapped' "$WORKDIR/mapeo-accesorios.json") mapeados, $(jq '.revisarPrecio | length' "$WORKDIR/mapeo-accesorios.json") precios a revisar"
   fi
 
   # Sin ningún mapeo no hay nada que aplicar: fallar aquí con motivo y no

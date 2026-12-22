@@ -101,9 +101,10 @@ Lo que sobrevive es alta nueva.
 - **Síntoma**: salto grande en una ficha con varios renglones (acabados).
 - **Causa**: el precio salió de otro renglón del modelo.
 - **Regla de Saulo**: manda el renglón cuyo texto es igual al `dcamRef` de la
-  ficha; si ninguno, el que mejor encadena con el último precio. El script ya la
-  aplica para armas (`--catalogo`); los saltos que no encadenan van a
-  `revisarPrecio` y conservan el precio anterior.
+  ficha; si ninguno, el que mejor encadena con el último precio. El script la
+  aplica en las tres categorías (`--catalogo`; cartuchos y accesorios desde el
+  22-dic-2026, C22); los saltos que no encadenan van a `revisarPrecio` y
+  conservan el precio anterior.
 
 ### C5. Fechas en dos formatos (01-oct)
 - **Síntoma**: `aplicar-mecanico.py` muere con `ValueError … 'OCT'`, o PDFs que dan
@@ -336,3 +337,24 @@ Lo que sobrevive es alta nueva.
 - **Altas de arma desde la jaula**: ver § D (historia en `historias-pendientes.json`).
 - **Decisiones de Saulo del día**: alta 289 Franchi Affinity 3 Sporting (LIN/SP); Browning 160 y
   254 se quedan retenidas con su último precio hasta ver otro PDF con el mismo precio.
+
+### C22. Cartucho que encadena con una referencia mal guardada: sin guardia fuera de armas (21-dic-2026)
+
+- **Qué pasó**: la 2023 (.308 Win Águila, dcamRef «CART. CAL. 308 WIN AGUILA 150GR SP») se retuvo
+  el 18-dic en `revisarPrecio` con 24.14, pero la referencia guardó el renglón
+  «CART.CALI.308WIN150GR,SOFTPOIN.AGUI» (57.78) con fichaId 2023. El 21-dic vino a 58.27, encadenó
+  contra él y se publicó x2.41: `cargar_catalogo` solo leía armas y el pipeline pasaba `--catalogo`
+  solo en armas, así que en cartuchos y accesorios la guardia del paso 3b no corría (solo la atajó
+  `verificar-cierre`).
+- **Ya corregido en código**: `cargar_catalogo(data_dir, antes_de, cat)` lee `MUNICIONES` /
+  `ACCESORIOS` y su último registro DCAM por fecha (sin `man_*_otca_*`); la categoría sale del nombre
+  de la referencia. El paso 1 del pipeline y `verificar-cierre.py` pasan `--catalogo src/data` en las
+  tres. Las fichas retenidas siguen contando con su precio del PDF para medir el catálogo (mediana y
+  tramos de regresos), así un regreso no pierde su tramo porque la guardia retuvo a sus vecinas.
+  `cargar_historial` (regresos) tampoco cuenta ya los registros OTCA de accesorios.
+  Prueba: `test_guardia_cartuchos_accesorios.py`.
+- **Qué esperar**: un cartucho/accesorio que vuelve tras semanas con un salto que no cuadra con la
+  mediana desde su último registro (±1.5 %) ni con un tramo se retiene igual que un arma (27-nov:
+  Saga 32 gr M8 2072 x1.028 y Eley EOB 28 gr 2123 x1.030 contra una mediana de x1.049/x1.054).
+  Si es una subida real de su línea, justifícalo en `saltos`, publica el precio del PDF en el mapeo y
+  dilo en `pendiente` para Saulo.
