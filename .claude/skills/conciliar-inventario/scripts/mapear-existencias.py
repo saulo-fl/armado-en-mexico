@@ -300,27 +300,58 @@ def era_representante(ref_row, dcam_ref, ultimo, tol=0.002):
     return bool(ultimo) and p > 0 and abs(p / ultimo - 1) <= tol
 
 
-def cargar_catalogo(data_dir, antes_de=None):
+def cargar_catalogo(data_dir, antes_de=None, cat="armas"):
     """{fichaId: {dcamRef, ultimo}} evaluando los data-*.js con node.
 
     `ultimo` = precio del último registro DCAM del historial con fecha < antes_de.
+
+    Hasta el 22-dic-2026 solo leía armas (window.DB) y el pipeline pasaba
+    --catalogo solo en armas: en cartuchos y accesorios la guardia de saltos
+    (paso 3b) no corría. La 2023 (.308 Win Águila SP) se retuvo el 18-dic en
+    revisarPrecio (24.14), pero la referencia guardó su renglón a 57.78; el
+    21-dic encadenó contra él y publicó x2.41 sin guardia. Ahora cartuchos lee
+    MUNICIONES + MUNICIONES_PRICE_HISTORY (man_mun_dcam_*) y accesorios
+    ACCESORIOS + ACCESORIOS_PRICE_HISTORY (man_acc_*, sin los man_acc_otca_*,
+    que son otra sucursal y otro precio). En esas dos categorías el último
+    registro es el de fecha más reciente (sus historiales mezclan registros
+    literales y helpers, no siempre en orden).
     """
     import subprocess
     js = r"""
 const fs = require('fs'); global.window = {};
-for (const f of ['data-precios.js', 'data.js', 'data-extra.js']) {
+const files = process.argv[3] === 'armas' ? ['data-precios.js', 'data.js', 'data-extra.js']
+  : ['data-precios.js', 'data.js', 'data-extra.js', 'data-accesorios.js', 'data-municiones.js'];
+for (const f of files) {
   try { eval(fs.readFileSync(process.argv[1] + '/' + f, 'utf8')); } catch (e) {}
 }
 const antes = process.argv[2] || '9999-12-31';
-const H = window.AMX_PRICE_HISTORY_SEED || {}; const out = {};
-for (const a of (window.DB || [])) {
-  const regs = (H[a.id] || []).filter(r => /^man_dcam_/.test(r.manualId) && r.date < antes);
-  const u = regs.length ? parseFloat(regs[regs.length - 1].price.replace(/[^\d.]/g, '')) : null;
-  out[a.id] = { dcamRef: a.dcamRef || '', ultimo: u };
+const cat = process.argv[3];
+const precio = (r) => parseFloat(String(r.price || '').replace(/[^\d.]/g, '')) || null;
+const out = {};
+if (cat === 'armas') {
+  const H = window.AMX_PRICE_HISTORY_SEED || {};
+  for (const a of (window.DB || [])) {
+    const regs = (H[a.id] || []).filter(r => /^man_dcam_/.test(r.manualId) && r.date < antes);
+    const u = regs.length ? parseFloat(regs[regs.length - 1].price.replace(/[^\d.]/g, '')) : null;
+    out[a.id] = { dcamRef: a.dcamRef || '', ultimo: u };
+  }
+} else {
+  const fichas = { cartuchos: window.MUNICIONES, accesorios: window.ACCESORIOS }[cat] || [];
+  const H = { cartuchos: window.MUNICIONES_PRICE_HISTORY, accesorios: window.ACCESORIOS_PRICE_HISTORY }[cat] || {};
+  const pref = { cartuchos: 'man_mun_dcam_', accesorios: 'man_acc_' }[cat];
+  for (const a of fichas) {
+    const regs = (H[a.id] || []).filter(r => r && String(r.manualId || '').startsWith(pref)
+        && !String(r.manualId).includes('otca') && r.date < antes && precio(r) > 0)
+      .sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+    out[a.id] = { dcamRef: a.dcamRef || '', ultimo: regs.length ? precio(regs[regs.length - 1]) : null };
+  }
 }
 console.log(JSON.stringify(out));
 """
-    r = subprocess.run(["node", "-e", js, str(data_dir), antes_de or ""],
+    if cat not in ("armas", "cartuchos", "accesorios"):
+        print(f"  ⚠ catálogo: categoría desconocida «{cat}»", file=sys.stderr)
+        return None
+    r = subprocess.run(["node", "-e", js, str(data_dir), antes_de or "", cat],
                        capture_output=True, text=True)
     if r.returncode != 0:
         print(f"  ⚠ catálogo no cargado: {r.stderr[:300]}", file=sys.stderr)
@@ -374,7 +405,9 @@ const H = { armas: win.AMX_PRICE_HISTORY_SEED, cartuchos: win.MUNICIONES_PRICE_H
             accesorios: win.ACCESORIOS_PRICE_HISTORY }[cat] || {};
 const out = {};
 for (const a of fichas) {
-  const regs = (H[a.id] || []).filter(r => r && String(r.manualId || '').startsWith(pref) && r.date < antes)
+  // Sin los OTCA (man_acc_otca_* empieza con man_acc_): otra sucursal, otro precio.
+  const regs = (H[a.id] || []).filter(r => r && String(r.manualId || '').startsWith(pref)
+      && !String(r.manualId).includes('otca') && r.date < antes)
     .map(r => [r.date, parseFloat(String(r.price || '').replace(/[^\d.]/g, '')) || 0])
     .filter(r => r[1] > 0).sort((x, y) => x[0] < y[0] ? -1 : 1);
   out[a.id] = { dcamRef: a.dcamRef || '', regs };
@@ -606,6 +639,12 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
     # mapeado, su existencia también se suma a la ficha.
     revisar = []
     consumidos = set()
+    # Precio del PDF de hoy de las fichas retenidas por la guardia. `ficha_prices`
+    # guarda su último precio (lo que se publica), pero para medir cuánto se movió
+    # el catálogo (mediana y tramos de regresos / _cuadra_desde_ultimo) cuenta lo que
+    # trae el PDF: con el último precio, una ficha retenida le quitaba a un regreso
+    # el apoyo de su tramo (27-nov-2026, cartuchos Sprint/Bullet).
+    pdf_hoy = {}
     if catalogo:
         dueno = {}
         ref_de = {}   # id(renglón nuevo) → su renglón de la referencia (solo cadena)
@@ -647,7 +686,7 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
             # contra lo que se movió el catálogo desde su último registro, igual
             # que un regreso (222/271 Winchester SX4 el 02-dic: x1.0255 acumulado).
             if not ok and len(cands) == 1 and historial:
-                ok = _cuadra_desde_ultimo(fid, elegido["priceN"], ficha_prices, historial)
+                ok = _cuadra_desde_ultimo(fid, elegido["priceN"], {**ficha_prices, **pdf_hoy}, historial)
             if elegido in libres:
                 existencias[fid] += elegido["qty"]
                 ficha_rows[fid].append(elegido)
@@ -659,6 +698,7 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
                 # Guardia: no se publica un salto que no encadena; se queda el último.
                 if info.get("ultimo"):
                     ficha_prices[fid] = info["ultimo"]
+                pdf_hoy[fid] = elegido["priceN"]
                 revisar.append({"fichaId": fid, "dcamRef": dref, "renglon": elegido["name"],
                                 "precio": elegido["priceN"], "ultimo": info.get("ultimo"),
                                 "motivo": motivo})
@@ -670,7 +710,7 @@ def map_existencias(ref_path, new_items, verbose=False, catalogo=None, ligas=Non
     if historial:
         cands = [ni for ni in unmatched_new + huerfanos if id(new_items[ni]) not in consumidos]
         aceptados, regresos, regresos_rechazados = detectar_regresos(
-            new_items, cands, ficha_prices, historial)
+            new_items, cands, {**ficha_prices, **pdf_hoy}, historial)
         for ni, fid in aceptados.items():
             nr = new_items[ni]
             if nr["qty"] > 0:
@@ -900,11 +940,16 @@ def main():
             pdf_data["items"] = aplicar_traslados(new_path, pdf_data["items"], json.load(f))
 
     # --catalogo <src/data> [--antes-de AAAA-MM-DD]: activa la variante
-    # representativa (solo armas; cartuchos y accesorios no usan dcamRef).
+    # representativa y la guardia de saltos (paso 3b) en las tres categorías.
+    # La categoría sale del nombre de la referencia (referencia-<cat>.json);
+    # cualquier otro nombre se trata como armas (comportamiento de siempre).
     catalogo = None
     if "--catalogo" in sys.argv:
         antes = sys.argv[sys.argv.index("--antes-de") + 1] if "--antes-de" in sys.argv else None
-        catalogo = cargar_catalogo(sys.argv[sys.argv.index("--catalogo") + 1], antes)
+        cat_cat = Path(ref_path).stem.replace("referencia-", "")
+        if cat_cat not in PREFIJO_DCAM:
+            cat_cat = "armas"
+        catalogo = cargar_catalogo(sys.argv[sys.argv.index("--catalogo") + 1], antes, cat_cat)
 
     ligas = None
     if "--ligas" in sys.argv:
