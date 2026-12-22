@@ -79,8 +79,8 @@ Prefiere dejar algo sin resolver (y decirlo) a inventarlo.
    quede es alta nueva. Escribe las ligas y re-mapea, con la salida directo en
    `/trabajo/repo` (raíz del repo — ahí es donde tiene que quedar `mapeo-<cat>.json`
    para el paso 3 y para lo que el host valide después; no hay que copiarlo luego):
-   `python3 /trabajo/repo/.claude/skills/conciliar-inventario/scripts/mapear-existencias.py /trabajo/entrada/<cat>.json --ref /trabajo/repo/.claude/skills/conciliar-inventario/scripts/referencia-<cat>.json --ligas /trabajo/repo/.claude/skills/conciliar-inventario/scripts/ligas-<cat>.json [--catalogo src/data --antes-de <ISO>] > /trabajo/repo/mapeo-<cat>.json`
-   (`--catalogo` solo armas; es una ruta relativa porque tu directorio de trabajo YA
+   `python3 /trabajo/repo/.claude/skills/conciliar-inventario/scripts/mapear-existencias.py /trabajo/entrada/<cat>.json --ref /trabajo/repo/.claude/skills/conciliar-inventario/scripts/referencia-<cat>.json --ligas /trabajo/repo/.claude/skills/conciliar-inventario/scripts/ligas-<cat>.json --catalogo src/data --regresos src/data --antes-de <ISO> > /trabajo/repo/mapeo-<cat>.json`
+   (`--catalogo` en las tres categorías, como el pipeline; es una ruta relativa porque tu directorio de trabajo YA
    es `/trabajo/repo`). `sinFicha` debe quedar vacío.
 2. **Altas**: crea las fichas, añade su liga, re-mapea. Un arma nueva lleva su id en
    `historias-pendientes.json` (no escribas `data-historias.js`; runbook § D).

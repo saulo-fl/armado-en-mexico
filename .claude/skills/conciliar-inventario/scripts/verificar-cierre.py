@@ -121,9 +121,9 @@ def remapear(workdir, cat, fecha):
     cmd = [sys.executable, str(SCRIPTS / "mapear-existencias.py"), str(pdf),
            "--ref", str(SCRIPTS / f"referencia-{cat}.json"),
            "--ligas", str(SCRIPTS / f"ligas-{cat}.json"),
-           "--regresos", "src/data", "--antes-de", fecha]
-    if cat == "armas":
-        cmd += ["--catalogo", "src/data"]
+           "--regresos", "src/data", "--antes-de", fecha,
+           # Las tres categorías, igual que el paso 1 (hasta el 22-dic-2026 solo armas).
+           "--catalogo", "src/data"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"mapear-existencias {cat} falló: {r.stderr[-400:]}")
