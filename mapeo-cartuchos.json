@@ -43,7 +43,7 @@
     "2019": 8.96,
     "2021": 28.2,
     "2022": 28.2,
-    "2023": 58.27,
+    "2023": 24.14,
     "2024": 25.87,
     "2026": 55.47,
     "2028": 25.87,
@@ -87,7 +87,16 @@
       "refPrice": 33.05
     }
   ],
-  "revisarPrecio": [],
+  "revisarPrecio": [
+    {
+      "fichaId": 2023,
+      "dcamRef": "CART. CAL. 308 WIN AGUILA 150GR SP",
+      "renglon": "CART.CALI.308WIN150GR,SOFTPOIN.AGUI",
+      "precio": 58.27,
+      "ultimo": 24.14,
+      "motivo": "x2.41 contra su último precio publicado (24.14, 16-jun-2026, retenido el 18-dic) y x2.07 contra la .270 SP Águila hermana (28.20 hoy); se retiene el último precio (regla C4/C18) hasta que Saulo decida"
+    }
+  ],
   "totalPdf": 120153,
   "totalMapped": 118847,
   "excluidos": [
