@@ -88,7 +88,7 @@ test('el HTML del prerender lleva el crédito y escapa la firma', () => {
   const h5 = win.amxCreditoFotoHtml(5, esc);
   assert.match(h5, /Foto: <a href="https:\/\/github\.com\/ana-gh"[^>]*>Ana &lt;script&gt;x&lt;\/script&gt;<\/a>/);
   assert.match(h5, /CC BY-SA 4\.0/);
-  assert.doesNotMatch(h5, /<script>/);
+  assert.doesNotMatch(h5, /<script\b/i);
   assert.match(win.amxCreditoFotoHtml(6, esc), /Foto: Beto/);
   assert.equal(win.amxCreditoFotoHtml(77777, esc), '');
 });
@@ -135,7 +135,7 @@ test('los créditos de /aporta-fotos: lista por arma con su autor; vacío sin fo
   const arma5 = w.DB.find((a) => a.id === 5);
   const sec = w.CreditosFotos();
   assert.match(aplana(sec), new RegExp(`${arma5.nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} — foto de Ana`));
-  assert.ok(enlaces(sec).includes('/ficha-5') && enlaces(sec).includes('https://github.com/ana-gh'));
+  assert.ok(enlaces(sec).includes('/ficha-5') && enlaces(sec).some((u) => u === 'https://github.com/ana-gh'));
   const vacia = componentes({}).CreditosFotos();
   assert.match(aplana(vacia), /Todavía no hay fotos aportadas/);
 });
@@ -149,7 +149,7 @@ test('la ficha pinta el crédito bajo la foto; el prerender lo lleva; index y _h
   assert.match(pre, /fotos-credito\.js/);
   assert.match(pre, /renderAportaFotosHtml\(\)/);
   const idx = leer('src/pages/index.html');
-  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/\./g, '\\.')}\\?v=\\d{8}[a-z]"`));
+  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=\\d{8}[a-z]"`));
   for (const f of ['data-fotos-creditos.js', 'fotos-credito.js']) assert.ok(pos(f) > 0, `index.html no carga ${f} con ?v=`);
   assert.ok(pos('data-fotos-creditos.js') < pos('aporta-foto.js') && pos('fotos-credito.js') < pos('aporta-foto.js'));
   const cabeceras = leer('public/_headers').replace(/\r\n/g, '\n');
