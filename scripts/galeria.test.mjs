@@ -121,7 +121,7 @@ test('el HTML del prerender: figura por foto, crédito escapado; nada si no hay 
   assert.match(h, /<h2>Galería<\/h2>/);
   assert.match(h, /<img src="\/imagenes\/galeria\/c1\.webp" alt="a &quot;b&quot;" loading="lazy">/);
   assert.match(h, /Fuente: Comunidad · Ana &lt;script&gt;/);
-  assert.doesNotMatch(h, /<script>/);
+  assert.doesNotMatch(h, /<script\b/i);
   assert.equal(win.amxGaleriaHtml(77777, esc), '');
 });
 
@@ -225,7 +225,7 @@ test('la ficha monta la galería antes de la vitrina; prerender, index y _header
   assert.match(pre, /galeria-fotos\.js/);
   assert.match(pre, /win\.amxGaleriaHtml\(a\.id, esc\)/);
   const idx = leer('src/pages/index.html');
-  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/\./g, '\\.')}\\?v=\\d{8}[a-z]"`));
+  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=\\d{8}[a-z]"`));
   for (const f of ['data-galeria.js', 'galeria-fotos.js', 'galeria.js']) assert.ok(pos(f) > 0, `index.html no carga ${f} con ?v=`);
   assert.ok(pos('data-galeria.js') < pos('galeria-fotos.js') && pos('galeria-fotos.js') < pos('galeria.js'));
   assert.ok(pos('galeria.js') < pos('screens-2.js'));
