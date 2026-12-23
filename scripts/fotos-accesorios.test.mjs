@@ -367,13 +367,13 @@ test('todo cableado: ficha de accesorio, index, admin, _headers, prerender', () 
   assert.match(ficha, /<window\.AvisoFoto accesorio=\{acc\} onNav=\{onNav\} \/>/);
   assert.match(ficha, /<window\.CreditoFoto accesorioId=\{acc\.id\} \/>/);
   const idx = leer('src/pages/index.html');
-  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/\./g, '\\.')}\\?v=\\d{8}[a-z]"`));
+  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=\\d{8}[a-z]"`));
   for (const f of ['data-fotos-pendientes-accesorios.js', 'data-fotos-creditos-accesorios.js']) {
     assert.ok(pos(f) > 0, `index.html no carga ${f} con ?v=`);
     assert.ok(pos(f) > pos('data-accesorios.js') && pos(f) < pos('aporta-foto.js'), `${f} va tras data-accesorios y antes de aporta-foto`);
   }
   const admin = leer('src/pages/admin.html');
-  const apos = (f) => admin.search(new RegExp(`src="${f.replace(/\./g, '\\.')}\\?v=`));
+  const apos = (f) => admin.search(new RegExp(`src="${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
   assert.ok(apos('data-accesorios.js') > apos('data.js') && apos('data-accesorios.js') < apos('admin.js'), 'el admin nombra los accesorios');
   assert.match(leer('src/admin.jsx'), /f\.entidad === 'accesorio'/);
   const cab = leer('public/_headers').replace(/\r\n/g, '\n');
