@@ -1,42 +1,22 @@
 {
   "existencias": {
-    "1": 10,
     "2": 24,
-    "3": 1,
     "5": 1,
-    "8": 77,
-    "9": 55,
-    "10": 34,
-    "11": 2,
     "15": 2,
-    "17": 29,
-    "18": 89,
-    "19": 32,
-    "20": 13,
-    "21": 12,
-    "23": 9,
-    "24": 22,
+    "23": 1,
+    "24": 6,
     "25": 15,
-    "26": 5,
-    "27": 15,
-    "31": 7,
     "36": 29,
-    "38": 20,
-    "40": 12,
-    "41": 14,
-    "46": 3,
-    "47": 10,
-    "48": 5,
-    "49": 10,
-    "52": 7,
-    "53": 3,
+    "49": 1,
+    "52": 6,
+    "53": 2,
     "54": 13,
     "57": 20,
     "67": 1,
     "73": 1,
     "74": 4,
     "75": 3,
-    "79": 2,
+    "79": 1,
     "80": 4,
     "81": 9,
     "83": 1,
@@ -48,24 +28,13 @@
     "91": 5,
     "92": 5,
     "94": 11,
-    "99": 44,
+    "99": 43,
     "103": 3,
     "112": 1,
     "113": 1,
     "122": 1,
-    "124": 10,
-    "126": 74,
     "128": 1,
     "129": 1,
-    "132": 34,
-    "133": 40,
-    "136": 15,
-    "137": 13,
-    "138": 8,
-    "139": 10,
-    "140": 18,
-    "141": 16,
-    "142": 20,
     "143": 13,
     "144": 1,
     "145": 9,
@@ -80,220 +49,492 @@
     "166": 5,
     "167": 1,
     "169": 2,
-    "173": 11,
-    "178": 10,
+    "178": 9,
     "179": 1,
     "184": 1,
-    "192": 15,
-    "198": 18,
+    "198": 17,
     "200": 4,
     "201": 5,
     "203": 3,
     "204": 1,
     "205": 4,
-    "206": 6,
+    "206": 5,
     "207": 2,
     "208": 6,
     "211": 10,
     "214": 1,
-    "217": 25,
-    "220": 13,
     "221": 12,
     "226": 14,
     "227": 4,
-    "231": 5,
+    "231": 4,
     "234": 8,
     "236": 14,
     "237": 5,
-    "241": 5,
-    "244": 6,
+    "241": 4,
+    "244": 5,
     "245": 6,
     "246": 5,
     "247": 9,
     "248": 4,
     "252": 5,
-    "254": 12,
+    "254": 11,
     "255": 2,
     "264": 5,
     "265": 4,
     "266": 5,
     "267": 5,
     "268": 5,
-    "269": 5,
+    "269": 4,
     "271": 3,
-    "272": 2,
+    "272": 1,
     "274": 4,
-    "276": 2,
-    "279": 9,
-    "280": 12,
     "282": 3,
     "283": 4,
-    "284": 1,
-    "285": 20,
-    "286": 28,
-    "287": 47,
-    "288": 42,
-    "290": 4,
-    "291": 27,
-    "292": 27,
-    "293": 30,
-    "294": 9
+    "284": 1
   },
   "precios": {
-    "1": 11677.54,
-    "2": 11463.33,
-    "3": 17944.18,
-    "5": 10581.0,
-    "8": 13258.09,
-    "9": 13576.52,
-    "10": 37603.19,
-    "11": 12592.29,
+    "2": 11430.71,
+    "5": 10550.9,
     "15": 18648.29,
-    "17": 16080.42,
-    "18": 12819.48,
-    "19": 11192.15,
-    "20": 10770.67,
-    "21": 12456.59,
-    "23": 10247.52,
+    "23": 10218.37,
     "24": 9853.83,
-    "25": 11052.27,
-    "26": 8464.34,
-    "27": 12603.87,
-    "31": 13866.0,
-    "36": 11930.2,
-    "38": 12852.82,
-    "40": 12592.29,
-    "41": 16644.98,
-    "46": 13026.51,
-    "47": 12592.29,
-    "48": 11706.59,
-    "49": 173686.8,
+    "25": 11020.82,
+    "36": 11896.26,
+    "49": 173192.64,
     "52": 10687.93,
     "53": 10687.93,
     "54": 11863.1,
-    "57": 15023.91,
-    "67": 23158.24,
-    "73": 40526.92,
-    "74": 40526.92,
-    "75": 46374.38,
-    "79": 49211.26,
-    "80": 33289.97,
-    "81": 30395.19,
-    "83": 42495.37,
-    "85": 5729.42,
-    "86": 412332.25,
-    "87": 682822.7,
-    "89": 426980.98,
-    "90": 694838.99,
-    "91": 11153.01,
-    "92": 12644.4,
+    "57": 14981.16,
+    "67": 23092.35,
+    "73": 40411.62,
+    "74": 40411.62,
+    "75": 46242.43,
+    "79": 49071.25,
+    "80": 33195.26,
+    "81": 30308.71,
+    "83": 42374.47,
+    "85": 5704.04,
+    "86": 410505.97,
+    "87": 679798.38,
+    "89": 425089.81,
+    "90": 691761.45,
+    "91": 11121.28,
+    "92": 12608.42,
     "94": 31229.1,
-    "99": 14589.69,
-    "103": 15886.55,
-    "112": 42553.27,
-    "113": 33550.5,
-    "122": 29179.38,
-    "124": 15487.07,
-    "126": 11192.61,
-    "128": 115791.2,
+    "99": 14548.18,
+    "103": 15841.35,
+    "112": 42432.2,
+    "113": 33455.04,
+    "122": 29096.36,
+    "128": 115461.76,
     "129": 37405.82,
-    "132": 12592.29,
-    "133": 8973.82,
-    "136": 14246.12,
-    "137": 9680.14,
-    "138": 8116.96,
-    "139": 13588.1,
-    "140": 10606.47,
-    "141": 15915.04,
-    "142": 10997.62,
-    "143": 23853.45,
-    "144": 29235.51,
-    "145": 14913.91,
-    "146": 19128.71,
-    "148": 43421.7,
-    "149": 33579.45,
-    "150": 33289.97,
-    "159": 89159.22,
+    "143": 23747.8,
+    "144": 29106.03,
+    "145": 14871.47,
+    "146": 19074.28,
+    "148": 43298.16,
+    "149": 33483.91,
+    "150": 33195.26,
+    "159": 88905.56,
     "160": 51218.54,
-    "162": 38092.88,
-    "165": 20425.57,
-    "166": 22695.08,
-    "167": 25937.23,
-    "169": 437541.69,
-    "173": 16855.26,
-    "178": 18545.12,
+    "162": 37924.17,
+    "165": 20367.45,
+    "166": 22630.5,
+    "167": 25863.43,
+    "169": 435603.75,
+    "178": 18492.36,
     "179": 10687.93,
-    "184": 17252.89,
-    "192": 7451.16,
-    "198": 32270.56,
-    "200": 19572.93,
-    "201": 20749.78,
-    "203": 21884.54,
-    "204": 29295.17,
-    "205": 30047.82,
-    "206": 30858.35,
-    "207": 30163.61,
-    "208": 30163.61,
-    "211": 15821.71,
-    "214": 17086.15,
-    "217": 12447.55,
-    "220": 12114.77,
-    "221": 58329.82,
-    "226": 20587.68,
-    "227": 22463.49,
-    "231": 38030.95,
-    "234": 18966.6,
-    "236": 23302.98,
-    "237": 17831.84,
-    "241": 21826.64,
+    "184": 17203.8,
+    "198": 32127.63,
+    "200": 19486.24,
+    "201": 20657.88,
+    "203": 21822.27,
+    "204": 29211.83,
+    "205": 29962.33,
+    "206": 30770.56,
+    "207": 30077.79,
+    "208": 30077.79,
+    "211": 15776.69,
+    "214": 17037.54,
+    "221": 58163.86,
+    "226": 20529.1,
+    "227": 22399.58,
+    "231": 37862.5,
+    "234": 18912.64,
+    "236": 23236.68,
+    "237": 17781.11,
+    "241": 21764.54,
     "244": 21055.34,
-    "245": 26943.75,
-    "246": 33292.56,
-    "247": 36234.7,
-    "248": 35150.75,
-    "252": 193660.78,
+    "245": 26824.41,
+    "246": 33145.1,
+    "247": 36074.21,
+    "248": 34995.06,
+    "252": 193109.79,
     "254": 46977.24,
-    "255": 193660.78,
+    "255": 193109.79,
     "264": 11863.1,
-    "265": 26053.02,
-    "266": 37632.14,
-    "267": 17947.64,
+    "265": 25978.9,
+    "266": 37525.07,
+    "267": 17896.57,
     "268": 10139.41,
-    "269": 44434.87,
+    "269": 44308.45,
     "271": 32375.12,
     "272": 33763.59,
-    "274": 58682.98,
-    "276": 13354.2,
-    "279": 13224.05,
-    "280": 9560.42,
-    "282": 133900.94,
-    "283": 16048.66,
-    "284": 24964.58,
-    "285": 14155.47,
-    "286": 26099.34,
-    "287": 23181.4,
-    "288": 21398.21,
-    "290": 13605.47,
-    "291": 21722.43,
-    "292": 22532.97,
-    "293": 21398.21,
-    "294": 11134.02
+    "274": 58516.02,
+    "282": 133519.98,
+    "283": 16003.0,
+    "284": 24893.56
   },
   "factores": [
-    1.000943,
-    1.000197
+    0.997155,
+    0.995571
   ],
   "sinFicha": [],
   "sinPrecio": [
     {
-      "fichaId": 281,
-      "refName": "ESC.SEMI.MOD.AST.CAMO.CAL.12.71CM.28\"",
-      "refPrice": 27402.91
+      "fichaId": 132,
+      "refName": "PIST.SEMI.,CAL.9X19MMGLOCK,17GEN4,L.CÑ17",
+      "refPrice": 12592.29
     },
     {
-      "fichaId": 229,
-      "refName": "RIFLE CESKA Z. CZ 457 STAINLESS CAL. 22",
-      "refPrice": 16600.39
+      "fichaId": 40,
+      "refName": "PIST.SEMIA.CAL.9X19MMGLOCK,19GEN4,LC:102",
+      "refPrice": 12592.29
+    },
+    {
+      "fichaId": 133,
+      "refName": "PISTOLA CAL. 22 GLOCK, MOD. 44, L.C. 102",
+      "refPrice": 8973.82
+    },
+    {
+      "fichaId": 124,
+      "refName": "PISTOLA CAL. 9MM GLOCK, MOD. 19X, 102MM",
+      "refPrice": 15487.07
+    },
+    {
+      "fichaId": 10,
+      "refName": "PISTOLA CESKA Z. CZ SHADOW 2 CAL. 0.380\"",
+      "refPrice": 37603.19
+    },
+    {
+      "fichaId": 10,
+      "refName": "PISTOLA CAL. 380\" CESKA CZ SHADOW 2",
+      "refPrice": 37603.19
+    },
+    {
+      "fichaId": 290,
+      "refName": "PISTOLA 9 mm CESKA CZ P-10 F VERS.OR.",
+      "refPrice": 13605.47
+    },
+    {
+      "fichaId": 285,
+      "refName": "PIS. 9mm CESK ZB. MOD. CZP-09 NOCTU 15 C",
+      "refPrice": 14155.47
+    },
+    {
+      "fichaId": 38,
+      "refName": "PISTOLA 9MM MCA IWI MOD JERICHO II C4.4",
+      "refPrice": 12852.82
+    },
+    {
+      "fichaId": 11,
+      "refName": "PISTOLA, CAL .380 A,GLOCK, MOD: 25",
+      "refPrice": 12592.29
+    },
+    {
+      "fichaId": 47,
+      "refName": "PISTOLA CAL. 40S&W GLOCK MOD. 22 GEN4",
+      "refPrice": 12592.29
+    },
+    {
+      "fichaId": 41,
+      "refName": "PISTOLA CAL 9MM SIG SAUER P320 FULL SIZE",
+      "refPrice": 16644.98
+    },
+    {
+      "fichaId": 279,
+      "refName": "PIST. F.C.TAURUS TH380 GRAPHE,CAL.0.380",
+      "refPrice": 13224.05
+    },
+    {
+      "fichaId": 280,
+      "refName": "PIST. DE F.C.TAURGX4 CARR.GRAP,CAL.380",
+      "refPrice": 9560.42
+    },
+    {
+      "fichaId": 141,
+      "refName": "REVL.F.C.TAURUS889,C. 4” CAL.38 SPL.",
+      "refPrice": 15915.04
+    },
+    {
+      "fichaId": 141,
+      "refName": "REVL.F.C.TAURUS889,C.6” C.38SPL.",
+      "refPrice": 15915.04
+    },
+    {
+      "fichaId": 173,
+      "refName": "REVL.F.C.TAURUS838,C.4” CAL .38 SPL.",
+      "refPrice": 16855.26
+    },
+    {
+      "fichaId": 173,
+      "refName": "REVL.TAURUSMATE838,C.6.5” CAL.38 SPL.",
+      "refPrice": 16855.26
+    },
+    {
+      "fichaId": 173,
+      "refName": "REVL.F.C.TAURUS838,C.6.5” CAL .38 SPL.",
+      "refPrice": 17082.21
+    },
+    {
+      "fichaId": 126,
+      "refName": "REVL.F.C.TAURUS82S,C. 4” CAL .38 SPL.",
+      "refPrice": 11732.66
+    },
+    {
+      "fichaId": 126,
+      "refName": "REVL.F.C.TAURUS82S,C.4” .38 SPL.",
+      "refPrice": 12186.56
+    },
+    {
+      "fichaId": 126,
+      "refName": "REVL.F.C.TAURUS82S,C. 4” CAL.38 SPL.",
+      "refPrice": 11733.12
+    },
+    {
+      "fichaId": 142,
+      "refName": "REVL.F.C.TAURUS85S,C.2” CAL.38 SPL.",
+      "refPrice": 11571.01
+    },
+    {
+      "fichaId": 142,
+      "refName": "REVL.F.C.TAURUS85S,CÑ.3” CAL.38 SPL.",
+      "refPrice": 11344.06
+    },
+    {
+      "fichaId": 20,
+      "refName": "REVL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
+      "refPrice": 11117.11
+    },
+    {
+      "fichaId": 19,
+      "refName": "RVOL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
+      "refPrice": 11571.01
+    },
+    {
+      "fichaId": 276,
+      "refName": "REVL.F.A.TAURUS970T.,CÑ.6.5” CAL .22 LR",
+      "refPrice": 13354.2
+    },
+    {
+      "fichaId": 136,
+      "refName": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
+      "refPrice": 14246.12
+    },
+    {
+      "fichaId": 136,
+      "refName": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
+      "refPrice": 14555.82
+    },
+    {
+      "fichaId": 31,
+      "refName": "PISTOLA 9 mm CESKA CZ P-09",
+      "refPrice": 13866.0
+    },
+    {
+      "fichaId": 48,
+      "refName": "PISTOLA CAL.40 S & W BERETTA PX4 STORM",
+      "refPrice": 11706.59
+    },
+    {
+      "fichaId": 217,
+      "refName": "PIST.CAL .22 LR CESKA CZ P-07 KADET.",
+      "refPrice": 12447.55
+    },
+    {
+      "fichaId": 9,
+      "refName": "PISTOLA CESKA Z. CZ P-10 C CAL. 0.380\"",
+      "refPrice": 13576.52
+    },
+    {
+      "fichaId": 8,
+      "refName": "PISTOLA CALIBRE .380\" CESKA CZ P07",
+      "refPrice": 13258.09
+    },
+    {
+      "fichaId": 26,
+      "refName": "PIST.F.C.TAURUS GX4 CARRY,CAL.9MM",
+      "refPrice": 8464.34
+    },
+    {
+      "fichaId": 137,
+      "refName": "PIST.F.C.TAURUS G3,CAL.9MM",
+      "refPrice": 9680.14
+    },
+    {
+      "fichaId": 137,
+      "refName": "PIST.F.C.TAURUS G3,CAL.9MM",
+      "refPrice": 9680.14
+    },
+    {
+      "fichaId": 138,
+      "refName": "PIST.F.C.TAURUS G3C, CAL.9MM",
+      "refPrice": 8116.96
+    },
+    {
+      "fichaId": 139,
+      "refName": "PIST.F.C.TAURUSG3TAC.,CAL.9MM",
+      "refPrice": 13588.1
+    },
+    {
+      "fichaId": 192,
+      "refName": "PIST.F.C.TAURUSGX2,CAL.9MM",
+      "refPrice": 7451.16
+    },
+    {
+      "fichaId": 140,
+      "refName": "PIST.F.C.TAURUSTH9,CAL.9MM",
+      "refPrice": 10606.47
+    },
+    {
+      "fichaId": 27,
+      "refName": "PIST.F.C.TAURUSPT 92 AF-D,CAL.9 MM",
+      "refPrice": 12343.34
+    },
+    {
+      "fichaId": 27,
+      "refName": "PIST.F.C.TAURUS MODELO PT 92 AFS-D,CAL.9",
+      "refPrice": 12603.87
+    },
+    {
+      "fichaId": 3,
+      "refName": "PIST.F.C.TAURUS,PT 59,CAL.0.380",
+      "refPrice": 18876.05
+    },
+    {
+      "fichaId": 1,
+      "refName": "PIST. F.C.TAURUS TH380,CAL.0.380",
+      "refPrice": 11677.54
+    },
+    {
+      "fichaId": 126,
+      "refName": "REVL.F.C.TAURUS82S,C. 4” CAL .38 SPL.",
+      "refPrice": 11192.61
+    },
+    {
+      "fichaId": 126,
+      "refName": "REVL.F.C.TAURUS82S,C. 4” CAL.38 SPL.",
+      "refPrice": 11192.61
+    },
+    {
+      "fichaId": 142,
+      "refName": "REVL.F.C.TAURUS85S,CÑ.3” CAL.38 SPL.",
+      "refPrice": 10997.62
+    },
+    {
+      "fichaId": 19,
+      "refName": "REVL.TAURUS.856.,CÑ.3\"CAL.38SPL.AC.IN.MT",
+      "refPrice": 11192.15
+    },
+    {
+      "fichaId": 20,
+      "refName": "REVL.TAURUS.856,CÑ.3\"CAL.38SPL.PV.MT",
+      "refPrice": 10770.67
+    },
+    {
+      "fichaId": 19,
+      "refName": "REVL.TAURUS.856,CÑ.3\"CAL.38SPL.AC.IN.MT",
+      "refPrice": 11192.15
+    },
+    {
+      "fichaId": 21,
+      "refName": "REVL.TAURUS856,CÑ.3\"CAL.38SPL.TUNGS.N.MT",
+      "refPrice": 12456.59
+    },
+    {
+      "fichaId": 286,
+      "refName": "PISTOLA 380\" BROWNING 1911-380 BLACK LAB",
+      "refPrice": 26099.34
+    },
+    {
+      "fichaId": 287,
+      "refName": "PIST.SEMIA.CAL. 0.22\"L.R.BROWNING1911-22",
+      "refPrice": 23181.4
+    },
+    {
+      "fichaId": 288,
+      "refName": "PIST.SEMIA.CAL. 0.22\"L.R.BROW 1911-22 ME",
+      "refPrice": 21398.21
+    },
+    {
+      "fichaId": 17,
+      "refName": "PISTOLA 22\"L.R. BROWNING BUCKMARK CAMPER",
+      "refPrice": 20101.35
+    },
+    {
+      "fichaId": 291,
+      "refName": "PISTOLA 22\"L.R. BROWNING BUCKMARK HUNTER",
+      "refPrice": 21722.43
+    },
+    {
+      "fichaId": 292,
+      "refName": "PISTOLA CAL.22 LR BROW BUCK. CONTOUR",
+      "refPrice": 22532.97
+    },
+    {
+      "fichaId": 293,
+      "refName": "PISTOLA 22\" L.R. BROWNING BUCK TARGET",
+      "refPrice": 21398.21
+    },
+    {
+      "fichaId": 220,
+      "refName": "PISTOLA CAL. 9mm SYSTEM DEFENCE C102mm",
+      "refPrice": 12114.77
+    },
+    {
+      "fichaId": 46,
+      "refName": "PISTOLA CAL 9mm SYSTEM DEFENCE C122mm",
+      "refPrice": 13026.51
+    },
+    {
+      "fichaId": 294,
+      "refName": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO",
+      "refPrice": 11134.02
+    },
+    {
+      "fichaId": 294,
+      "refName": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO",
+      "refPrice": 11134.02
+    },
+    {
+      "fichaId": 294,
+      "refName": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO.PL",
+      "refPrice": 11134.02
+    },
+    {
+      "fichaId": 18,
+      "refName": "PISTOLA 22 LR SIG SAUER P322, 2 CARGS.",
+      "refPrice": 16500.25
+    },
+    {
+      "fichaId": 18,
+      "refName": "PISTOLA 22 LR SIG SAUER P322 COYOTE",
+      "refPrice": 15714.26
+    },
+    {
+      "fichaId": 18,
+      "refName": "PISTOLA 22 LR SIG SAUER P322 NIT. NEG.",
+      "refPrice": 12819.48
+    },
+    {
+      "fichaId": 18,
+      "refName": "PISTOLA 22 LR SIG SAUER P322 COYOTE",
+      "refPrice": 15714.26
+    },
+    {
+      "fichaId": 18,
+      "refName": "PISTOLA 22 LR SIG SAUER P322, 2 CARGS.",
+      "refPrice": 16500.25
     }
   ],
   "revisarPrecio": [
@@ -301,15 +542,23 @@
       "fichaId": 244,
       "dcamRef": "ESC.SEMI.MOD.EVO.CAL.12.71CM(28\")",
       "renglon": "ESC.SEMI.MOD.EVO.CAMO.CAL.12.CAÑ.71CM28\"",
-      "precio": 21678.88,
+      "precio": 21582.86,
       "ultimo": 21055.34,
+      "motivo": "encadenado"
+    },
+    {
+      "fichaId": 24,
+      "dcamRef": "PISTOLA CAL 9mm TAURUS GX4",
+      "renglon": "PISTOLA CAL 9 mm TAURUS GX4 CO PAVON",
+      "precio": 9332.31,
+      "ultimo": 9853.83,
       "motivo": "encadenado"
     },
     {
       "fichaId": 129,
       "dcamRef": "PISTOLA CAL .380 ACP GRAND POWER STRIBOG SP380 A2",
       "renglon": "PISTOLA CAL.380 ACP GRAND P. MOD.STRIBO",
-      "precio": 27538.37,
+      "precio": 27416.4,
       "ultimo": 37405.82,
       "motivo": "encadenado"
     },
@@ -317,7 +566,7 @@
       "fichaId": 272,
       "dcamRef": "ESCOPETA 12 WINCHESTER SX4 CAMO",
       "renglon": "ESCOPETA 12 WINCHESTER SX4 CAMO",
-      "precio": 38112.67,
+      "precio": 38004.24,
       "ultimo": 33763.59,
       "motivo": "nombre exacto"
     },
@@ -325,7 +574,7 @@
       "fichaId": 94,
       "dcamRef": "ESCOPETA SEMI WINCHESTER SX4 CAL 12",
       "renglon": "ESCOPETA 12 WINCHESTER SX4 SINTETICA",
-      "precio": 36601.6,
+      "precio": 36497.46,
       "ultimo": 31229.1,
       "motivo": "encadenado"
     },
@@ -333,7 +582,7 @@
       "fichaId": 271,
       "dcamRef": "ESCOPETA 12 WINCHESTER SX4 SILVER",
       "renglon": "ESCOPETA 12 WINCHESTER SX4 SILVER",
-      "precio": 37944.78,
+      "precio": 37836.82,
       "ultimo": 32375.12,
       "motivo": "nombre exacto"
     },
@@ -341,7 +590,7 @@
       "fichaId": 160,
       "dcamRef": "ESC. SOB. BROWNING B525 SPORTER",
       "renglon": "ESCOPETA 12 BROWNING B525SL LAM. 28\"",
-      "precio": 72948.46,
+      "precio": 72740.91,
       "ultimo": 51218.54,
       "motivo": "encadenado"
     },
@@ -349,45 +598,15 @@
       "fichaId": 254,
       "dcamRef": "ESC.S.2C,BROWNING.CAL.12.B5.25S.MAD.71CM",
       "renglon": "ESC.SBP.2C.CAL12.BROWNING.B5.25S.MAD.71",
-      "precio": 56575.58,
+      "precio": 56414.62,
       "ultimo": 46977.24,
       "motivo": "encadenado"
-    },
-    {
-      "fichaId": 3,
-      "dcamRef": "PISTOLA F.C. TAURUS PT 59 CAL .380",
-      "renglon": "PIST.F.C.TAURUS,PT 59,CAL.0.380",
-      "precio": 18876.05,
-      "ultimo": 17944.18,
-      "motivo": "encadenado"
-    },
-    {
-      "fichaId": 17,
-      "dcamRef": "PISTOLA 22 L.R. BROWNING BUCKMARK",
-      "renglon": "PISTOLA 22\"L.R. BROWNING BUCKMARK CAMPER",
-      "precio": 20101.35,
-      "ultimo": 16080.42,
-      "motivo": "encadenado"
     }
   ],
-  "totalPdf": 1619,
-  "totalMapped": 1619,
+  "totalPdf": 549,
+  "totalMapped": 549,
   "excluidos": [],
-  "regresos": [
-    {
-      "idx": 50,
-      "name": "RIFLE BENELLI CAL. 223REM MR1 CAÑ. 16\"",
-      "priceN": 38030.95,
-      "fichaId": 231,
-      "fechaAntes": "2026-12-21",
-      "antes": 38329.73,
-      "razon": 0.992205,
-      "motivo": "aumento general",
-      "apoyos": 135,
-      "general": 0.993595,
-      "tramo": 0
-    }
-  ],
+  "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []

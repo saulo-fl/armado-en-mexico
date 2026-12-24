@@ -1,11 +1,5 @@
 {
   "existencias": {
-    "101": 2,
-    "102": 42,
-    "103": 18,
-    "105": 6,
-    "108": 53,
-    "111": 4,
     "112": 4,
     "114": 36,
     "115": 16,
@@ -18,59 +12,82 @@
     "125": 27,
     "126": 20,
     "127": 6,
-    "131": 16,
     "133": 13,
-    "201": 8,
-    "202": 5,
     "301": 1,
     "402": 5
   },
   "precios": {
-    "101": 694.75,
-    "102": 347.37,
-    "103": 144.74,
-    "105": 346.86,
-    "108": 578.96,
-    "111": 1100.02,
-    "112": 723.69,
+    "112": 721.64,
     "114": 368.86,
     "115": 546.2,
-    "116": 9842.25,
-    "119": 243.16,
-    "120": 542.83,
-    "121": 542.83,
-    "122": 542.83,
-    "123": 617.91,
-    "125": 723.69,
-    "126": 1134.75,
-    "127": 1134.75,
-    "131": 1302.65,
-    "133": 781.59,
-    "201": 30395.19,
-    "202": 25763.54,
-    "301": 6193.97,
-    "402": 774.25
+    "116": 9814.25,
+    "119": 242.47,
+    "120": 541.28,
+    "121": 541.28,
+    "122": 541.28,
+    "123": 615.17,
+    "125": 721.64,
+    "126": 1131.53,
+    "127": 1131.53,
+    "133": 779.37,
+    "301": 6166.53,
+    "402": 770.82
   },
   "factores": [
-    1.00094,
-    1.0
+    0.997145,
+    0.99557
   ],
   "sinFicha": [],
   "sinPrecio": [
     {
-      "fichaId": 130,
-      "refName": "CAR.PIST.SEMIA.CAL..22\"L.R.BROWNINGBUCKM",
-      "refPrice": 723.01
+      "fichaId": 131,
+      "refName": "CARGADOR_P/RIFLE 22_CESKA_CZ457/5/512/10",
+      "refPrice": 1302.65
     },
     {
-      "fichaId": 401,
-      "refName": "CAÑON ESCOPETA BOMBA MOD500 MOSSBERG 28",
-      "refPrice": 5263.54
+      "fichaId": 101,
+      "refName": "CARGADOR 22 LR NORDIC COMPONENTS C. 25 C",
+      "refPrice": 694.75
+    },
+    {
+      "fichaId": 102,
+      "refName": "CARGADOR CAL.22 LR MOSSBERG P/RIFLE 10CA",
+      "refPrice": 347.37
+    },
+    {
+      "fichaId": 103,
+      "refName": "CARG. P/RIFLE 5.56X45 CESKA CZ805 BA1/A2",
+      "refPrice": 144.74
+    },
+    {
+      "fichaId": 105,
+      "refName": "CARGADOR P/PIST. 0.380 GRAND POWER CP380",
+      "refPrice": 346.86
+    },
+    {
+      "fichaId": 108,
+      "refName": "CARGADOR SPRINGFIELD CAL. 9 mm XD-M ELIT",
+      "refPrice": 578.96
+    },
+    {
+      "fichaId": 111,
+      "refName": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
+      "refPrice": 1100.02
+    },
+    {
+      "fichaId": 201,
+      "refName": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
+      "refPrice": 30395.19
+    },
+    {
+      "fichaId": 202,
+      "refName": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
+      "refPrice": 25763.54
     }
   ],
   "revisarPrecio": [],
-  "totalPdf": 382,
-  "totalMapped": 382,
+  "totalPdf": 228,
+  "totalMapped": 228,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],
