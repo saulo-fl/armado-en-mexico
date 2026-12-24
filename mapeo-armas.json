@@ -94,7 +94,7 @@
     "206": 6,
     "207": 2,
     "208": 6,
-    "211": 5,
+    "211": 10,
     "214": 1,
     "217": 25,
     "220": 13,
@@ -136,7 +136,8 @@
     "290": 4,
     "291": 27,
     "292": 27,
-    "293": 30
+    "293": 30,
+    "294": 9
   },
   "precios": {
     "1": 11677.54,
@@ -275,42 +276,14 @@
     "290": 13605.47,
     "291": 21722.43,
     "292": 22532.97,
-    "293": 21398.21
+    "293": 21398.21,
+    "294": 11134.02
   },
   "factores": [
     1.000943,
     1.000197
   ],
-  "sinFicha": [
-    {
-      "idx": 96,
-      "name": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.C.",
-      "priceN": 19388.08,
-      "qty": 5,
-      "desc": "ESCOPETA CALIBRE 12, SEMIAUTOMÁTICA DE UN CAÑÓN MARCA ARMSAN (ARMSAN SILAH A.S.) MODELO PHENOMA, CAÑÓN DE 71 CM, ACABADO"
-    },
-    {
-      "idx": 180,
-      "name": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO",
-      "priceN": 11134.02,
-      "qty": 3,
-      "desc": "PISTOLA CALIBRE 9X19MM, MARCA ERMOX, SERIE XF-PRO, SAFE ACTION, LONGITUD DEL CAÑON 102 MM, CON 2 CARGADORES CON CAPACIDA"
-    },
-    {
-      "idx": 181,
-      "name": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO",
-      "priceN": 11134.02,
-      "qty": 3,
-      "desc": "PISTOLA CALIBRE 9X19MM, MARCA ERMOX, SERIE XF PRO, SAFE ACTION, LONGITUD DEL CAÑON 102 MM, CON 2 CARGADORES CON CAPACIDA"
-    },
-    {
-      "idx": 182,
-      "name": "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO.PL",
-      "priceN": 11134.02,
-      "qty": 3,
-      "desc": "PISTOLA CALIBRE 9X19MM, MARCA ERMOX, SERIE XF PRO, CORREDERA PLATEADA, LONGITUD DEL CAÑON 102 MM, CON 2 CARGADORES CON C"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 281,
@@ -398,7 +371,7 @@
     }
   ],
   "totalPdf": 1619,
-  "totalMapped": 1605,
+  "totalMapped": 1619,
   "excluidos": [],
   "regresos": [
     {
@@ -412,19 +385,6 @@
       "motivo": "aumento general",
       "apoyos": 135,
       "general": 0.993595,
-      "tramo": 0
-    },
-    {
-      "idx": 97,
-      "name": "ESCOPETA CAL. 12 ARMSAN PHENOMA A.S.N.",
-      "priceN": 15821.71,
-      "fichaId": 211,
-      "fechaAntes": "2026-12-18",
-      "antes": 15646.33,
-      "razon": 1.011209,
-      "motivo": "aumento general",
-      "apoyos": 135,
-      "general": 1.001922,
       "tramo": 0
     }
   ],

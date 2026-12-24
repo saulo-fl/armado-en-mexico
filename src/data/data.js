@@ -677,6 +677,7 @@ window.DB = [
   mk(291, "Browning Buck Mark Hunter", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA 22\"L.R. BROWNING BUCKMARK HUNTER", "", ""),
   mk(292, "Browning Buck Mark Contour", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA CAL.22 LR BROW BUCK. CONTOUR", "", ""),
   mk(293, "Browning Buck Mark Field Target", "Browning", "pistola", "EE.UU.", ".22 LR", "10+1", "", "", "Semi-auto, blow-back", null, "dcam", "PISTOLA 22\" L.R. BROWNING BUCK TARGET", "", ""),
+  mk(294, "Ermox XF-Pro", "Ermox", "pistola", "", "9mm Parabellum", "15", "", "", "Semi-auto, Safe Action", null, "ejercito", "PIS.CAL.9X19MM, MAR.ERMOX,SERI.XF-PRO", "", ""),
 ];
 
 // ──────────────────────────────────────────────────────────────
