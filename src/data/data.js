@@ -282,13 +282,13 @@ window.DB = [
   // ═══════════════════════════════════════════════════════════
   //  RIFLES .22 LR — USO CIVIL
   // ═══════════════════════════════════════════════════════════
-  mk(50, "Mendoza RM22-6000 Nogal", "Mendoza", "rifle", "México", ".22 LR", "10+1", "2700g", "1010mm", "Semi-auto, culata de nogal", 2015, "dcam", "RIFLE 22 MENDOZA RM22-6000 NOGAL", "imagenes/023_Mendoza_RM22-6000_Nogal.webp?v=2", ""),
+  mk(50, "Mendoza RM22-6000 Nogal", "Mendoza", "rifle", "México", ".22 LR", "17", "2940g", "1040mm", "Semi-auto, culata de nogal", 2015, "dcam", "RIFLE 22 MENDOZA RM22-6000 NOGAL", "imagenes/023_Mendoza_RM22-6000_Nogal.webp?v=2", ""),
 
-  mk(51, "Mendoza RM22-6000 Black", "Mendoza", "rifle", "México", ".22 LR", "10+1", "2700g", "1010mm", "Semi-auto, sintético negro", 2017, "dcam", "RIFLE 22 MENDOZA RM22-6000 A.", "imagenes/024_Mendoza_RM22-6000_Black.webp?v=2", ""),
+  mk(51, "Mendoza RM22-6000 Black", "Mendoza", "rifle", "México", ".22 LR", "17", "2940g", "1040mm", "Semi-auto, sintético negro", 2017, "dcam", "RIFLE 22 MENDOZA RM22-6000 A.", "imagenes/024_Mendoza_RM22-6000_Black.webp?v=2", ""),
 
-  mk(52, "Mendoza RM22-6000 Squad", "Mendoza", "rifle", "México", ".22 LR", "10+1", "2750g", "1010mm", "Semi-auto, presentación táctica", 2019, "dcam", "RIFLE 22 MENDOZA RM22-6000 A. SQUAD", "imagenes/025_Mendoza_RM22-6000_Squad.webp?v=2", ""),
+  mk(52, "Mendoza RM22-6000 Squad", "Mendoza", "rifle", "México", ".22 LR", "17", "2940g", "1040mm", "Semi-auto, presentación táctica", 2019, "dcam", "RIFLE 22 MENDOZA RM22-6000 A. SQUAD", "imagenes/025_Mendoza_RM22-6000_Squad.webp?v=2", ""),
 
-  mk(53, "Mendoza RM22-6000 Safari", "Mendoza", "rifle", "México", ".22 LR", "10+1", "2750g", "1010mm", "Semi-auto, camo safari", 2020, "dcam", "RIFLE 22 MENDOZA RM22-6000 A. SAFARI", "imagenes/026_Mendoza_RM22-6000_Safari.webp?v=4", ""),
+  mk(53, "Mendoza RM22-6000 Safari", "Mendoza", "rifle", "México", ".22 LR", "17", "2940g", "1040mm", "Semi-auto, camo safari", 2020, "dcam", "RIFLE 22 MENDOZA RM22-6000 A. SAFARI", "imagenes/026_Mendoza_RM22-6000_Safari.webp?v=4", ""),
 
   // capacidad: «Magazine: Tubular 17 rounds», https://www.mendozafa.com/en-us/productss/rm22-3000 (#161)
   mk(54, "Mendoza RM22-3000 Ergonómico", "Mendoza", "rifle", "México", ".22 LR", "17", "2850g", "1020mm", "Semi-auto, culata ergonómica", 2021, "dcam", "RIFLE 22 MENDOZA RM22-3000 ERG", "imagenes/027_Mendoza_RM22-3000_Ergonomico.webp?v=2", ""),
@@ -516,7 +516,7 @@ window.DB = [
 
   mk(178, "Huglu Renova", "Huglu", "escopeta", "Turquía", "12 GA", "4+1", "3.0 kg", "1230mm", "Semi-auto inercial", 2017, "dcam", "ESCOPETA SEMI CAL 12 HUGLU RENOVA VBN", "imagenes/Huglu_Renova.webp?v=2", ""),
 
-  mk(179, "Mendoza RM22-6000 Commander", "Mendoza", "rifle", "México", ".22 LR", "10+1", "2850g", "1020mm", "Semi-auto, acabado camuflaje Commander", 2022, "dcam", "RIFLE 22 MENDOZA RM22-6000 CAMUFLAJE COMMANDER", "imagenes/Mendoza_RM22-6000_Commander.webp?v=2", ""),
+  mk(179, "Mendoza RM22-6000 Commander", "Mendoza", "rifle", "México", ".22 LR", "17", "2940g", "1040mm", "Semi-auto, acabado camuflaje Commander", 2022, "dcam", "RIFLE 22 MENDOZA RM22-6000 CAMUFLAJE COMMANDER", "imagenes/Mendoza_RM22-6000_Commander.webp?v=2", ""),
 
   // ── ALTAS del inventario DCAM 6-jul-2026 ─────────────────────────────────
   mk(180, "Stoeger M3000", "Stoeger", "escopeta", "Turquía", "12 GA", "4+1", "3.2 kg", "1240mm", "Semi-auto, sistema inercial", 2015, "dcam", "ESCOPETA 12 STOEGER M3000 PEREG LIN WOOD", "imagenes/Stoeger_M3000.webp?v=2", ""),
