@@ -9,12 +9,13 @@
 // con las miniaturas, la actual marcada con plumón rojo. Se cambia de foto tocando una
 // miniatura, deslizando la foto grande o con las flechas del teclado.
 // Datos: window.amxGaleria (src/lib/galeria-fotos.js). Sin fotos no se pinta nada.
+// Sirve igual en la ficha de arma (`armaId`), de accesorio y de munición (`id` + `coleccion`).
 (function () {
   const { useState, useRef } = React;
   const DESLIZ = 40;   // px de recorrido horizontal para que un deslizamiento cuente
 
-  function GaleriaFicha({ armaId, estilo }) {
-    const fotos = window.amxGaleria ? window.amxGaleria(armaId) : [];
+  function GaleriaFicha({ armaId, id, coleccion, estilo }) {
+    const fotos = window.amxGaleria ? window.amxGaleria(id != null ? id : armaId, coleccion) : [];
     const [activa, setActiva] = useState(0);
     const toque = useRef(null);
     if (!fotos.length) return null;
