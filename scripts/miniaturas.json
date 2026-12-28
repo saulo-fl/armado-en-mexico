@@ -8978,6 +8978,42 @@
    400
   ]
  },
+ "galeria/294-1.webp": {
+  "alto": 900,
+  "ancho": 1600,
+  "huella": "cb40b893d8f7f57b",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
+ "galeria/294-2.webp": {
+  "alto": 900,
+  "ancho": 1600,
+  "huella": "a545cb13d49a31ff",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
+ "galeria/294-3.webp": {
+  "alto": 1066,
+  "ancho": 1600,
+  "huella": "604ebd3eacc3ba70",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
+ "galeria/294-4.webp": {
+  "alto": 1066,
+  "ancho": 1600,
+  "huella": "be51320aa9144153",
+  "miniaturas": [
+   400,
+   800
+  ]
+ },
  "galeria/3-1.webp": {
   "alto": 1200,
   "ancho": 1544,
