@@ -15,7 +15,11 @@
     try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   };
 
-  // [{ img, src, srcset, tipo, tipoTexto, autor, fuente, href, alt }] ya ordenadas; [] si no hay.
+  // `nota` (opcional, Saulo 28-dic-2026): la foto es del modelo pero no sabemos si de la variante
+  // de la ficha. Va con la foto y pide ayuda a la comunidad en vez de dejar la ficha sin galería.
+  const NOTA_MAX = 200;
+
+  // [{ img, src, srcset, tipo, tipoTexto, autor, fuente, href, alt, nota }] ya ordenadas; [] si no hay.
   // Una entrada mal formada se descarta en silencio (la prueba galeria.test.mjs la señala).
   window.amxGaleria = function (armaId) {
     const lista = (window.AMX_GALERIA || {})[armaId];
@@ -39,6 +43,7 @@
           tipo: f.tipo, tipoTexto: TIPOS[f.tipo], autor, fuente,
           href: fab ? (fuente ? f.url : null) : (github ? 'https://github.com/' + github : null),
           alt: String(f.alt || '').trim() || `Foto de ${autor}`,
+          nota: String(f.nota || '').trim().slice(0, NOTA_MAX) || null,
         };
       });
   };
@@ -50,8 +55,9 @@
     const fig = (f) => {
       const quien = esc(f.autor) + (f.fuente ? ' · ' + esc(f.fuente) : '');
       const credito = f.href ? `<a href="${esc(f.href)}" rel="noopener nofollow">${quien}</a>` : quien;
+      const nota = f.nota ? `<br>Variante por verificar: ${esc(f.nota)}` : '';
       return `<figure><img src="/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">` +
-        `<figcaption>Fuente: ${esc(f.tipoTexto)} · ${credito}</figcaption></figure>`;
+        `<figcaption>Fuente: ${esc(f.tipoTexto)} · ${credito}${nota}</figcaption></figure>`;
     };
     return `<section><h2>Galería</h2>\n${fotos.map(fig).join('\n')}\n</section>`;
   };

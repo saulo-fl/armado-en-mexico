@@ -49,6 +49,9 @@ function problemas(mapa, db, existe) {
       }
       if (!String(f.autor || '').trim()) malos.push(`${q}: sin autor`);
       if (!String(f.alt || '').trim()) malos.push(`${q}: sin alt`);
+      if (f.nota != null && !(typeof f.nota === 'string' && f.nota.trim().length >= 20 && f.nota.length <= 200)) {
+        malos.push(`${q}: nota de 20 a 200 caracteres`);
+      }
       if (f.tipo === 'fabricante') {
         if (yaComunidad) malos.push(`${q}: fabricante después de comunidad (van primero las del fabricante)`);
         if (!/^https:\/\/[^\s]+$/.test(String(f.url || ''))) malos.push(`${q}: fabricante sin url https de origen`);
@@ -79,11 +82,12 @@ test('la revisión del mapa sabe fallar', () => {
       { img: 'galeria/no-existe.webp', tipo: 'comunidad', autor: 'Ana', folio: 'AMX-AAAAAA', alt: 'x' },
       { img: '../fuera.webp', tipo: 'fabricante', autor: '', url: 'http://x', origen: 'blog' },
       { img: 'galeria/57-1.webp', tipo: 'otro', autor: 'X', alt: 'x' },
+      { img: 'galeria/57-2.webp', tipo: 'comunidad', autor: 'Ana', folio: 'AMX-AAAAAA', alt: 'x', nota: 'corta' },
     ],
   };
   const m = problemas(roto, win.DB, existeEnRepo).join('\n');
   for (const r of [/999999: no existe/, /falta public\/imagenes\/galeria\/no-existe/, /img inválida/, /sin autor/,
-    /sin alt/, /fabricante después de comunidad/, /sin url https/, /origen debe ser/, /tipo inválido/]) {
+    /sin alt/, /fabricante después de comunidad/, /sin url https/, /origen debe ser/, /tipo inválido/, /nota de 20 a 200/]) {
     assert.match(m, r);
   }
 });
@@ -123,6 +127,33 @@ test('el HTML del prerender: figura por foto, crédito escapado; nada si no hay 
   assert.match(h, /Fuente: Comunidad · Ana &lt;script&gt;/);
   assert.doesNotMatch(h, /<script\b/i);
   assert.equal(win.amxGaleriaHtml(77777, esc), '');
+});
+
+const NOTA = 'La foto es la versión de EE. UU. con miras <AmeriGlo>; la ficha es la de punto rojo.';
+
+test('nota de fiabilidad: viaja en amxGaleria, sale en el prerender escapada y en la ficha con su botón', () => {
+  const datos = {
+    5: [
+      { img: 'galeria/f1.webp', tipo: 'fabricante', autor: 'Taurus', url: 'https://www.taurususa.com/p', origen: 'producto', alt: 'uno', nota: NOTA },
+      { img: 'galeria/f2.webp', tipo: 'fabricante', autor: 'Taurus', url: 'https://www.taurususa.com/p', origen: 'producto', alt: 'dos' },
+    ],
+  };
+  const win = mundo(datos);
+  const g = win.amxGaleria(5);
+  assert.equal(g[0].nota, NOTA);
+  assert.equal(g[1].nota, null);
+  const h = win.amxGaleriaHtml(5, esc);
+  assert.match(h, /Variante por verificar: La foto es la versión de EE\. UU\. con miras &lt;AmeriGlo&gt;/);
+  assert.equal((h.match(/Variante por verificar/g) || []).length, 1);
+
+  const f = montar(datos)({ armaId: 5 });
+  const nota = () => buscar(f.arbol(), (n) => n.tipo === 'p' && n.props.className === 'amx-galeria-nota')[0];
+  assert.match(texto(nota()), /^Variante por verificar\. La foto es la versión de EE\. UU\..*¿Sabes cuál es\? Ayúdanos a corregirla/);
+  assert.equal(buscar(nota(), (n) => n.tipo === 'button').length, 1);
+  const cuadros = buscar(f.arbol(), (n) => n.tipo === 'button' && n.props.className === 'amx-galeria-cuadro');
+  assert.match(cuadros[0].props['aria-label'], /variante por verificar$/);
+  cuadros[1].props.onClick();
+  assert.equal(nota(), undefined, 'la foto sin nota no pinta el aviso');
 });
 
 // ── El componente, con un React de mentira que sí guarda estado ─────────────

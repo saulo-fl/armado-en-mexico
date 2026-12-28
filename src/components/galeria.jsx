@@ -37,6 +37,12 @@
     };
 
     const quien = f.autor + (f.fuente ? ' · ' + f.fuente : '');
+    // Misma salida que el aviso «Ayúdanos a verificar» de la ficha: abre el formulario del pie.
+    const corregir = () => {
+      window.dispatchEvent(new CustomEvent('amx-aportar-fuente'));
+      const pie = document.querySelector('.amx-reportar-error');
+      if (pie) pie.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     return (
       <section style={estilo} aria-labelledby="ficha-galeria" onKeyDown={onKeyDown}>
         <window.CintaDymo id="ficha-galeria">Galería</window.CintaDymo>
@@ -51,12 +57,19 @@
                 : quien}
             </figcaption>
           </figure>
+          {f.nota &&
+            <p className="amx-galeria-nota" role="note">
+              <b>Variante por verificar.</b>{' '}{f.nota}{' '}
+              <button type="button" className="amx-galeria-nota-boton" onClick={corregir}>
+                ¿Sabes cuál es? Ayúdanos a corregirla
+              </button>
+            </p>}
           {fotos.length > 1 &&
             <div className="amx-galeria-tira" role="group" aria-label="Fotos de la galería">
               {fotos.map((x, k) =>
                 <button key={x.img} type="button" className="amx-galeria-cuadro"
                   aria-pressed={k === i ? 'true' : 'false'}
-                  aria-label={`Foto ${k + 1} de ${fotos.length}: ${x.tipoTexto}, ${x.autor}`}
+                  aria-label={`Foto ${k + 1} de ${fotos.length}: ${x.tipoTexto}, ${x.autor}${x.nota ? ', variante por verificar' : ''}`}
                   onClick={() => ir(k)}>
                   <img src={x.miniatura} alt="" loading="lazy" decoding="async" />
                   <span aria-hidden="true">{k + 1}A ▸</span>
