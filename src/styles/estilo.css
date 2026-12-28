@@ -7952,6 +7952,26 @@
   color: #E9E6DA;
 }
 .amx-v2 .amx-galeria-credito b { font-weight: 700; }
+/* Nota de fiabilidad (28-dic-2026): la foto puede no ser la variante exacta de la ficha. */
+.amx-v2 .amx-galeria-nota {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--d-alerta);
+  font: 400 13px/1.5 var(--sans);
+  color: #E9E6DA;
+}
+.amx-v2 .amx-galeria-nota b { color: var(--d-alerta); font-weight: 700; }
+.amx-v2 .amx-galeria-nota-boton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
 .amx-v2 .amx-galeria-credito a {
   display: inline-block;
   padding: 6px 0;
