@@ -47,7 +47,8 @@ const ctx = createContext({ window: win, console });
 ctx.window = win;
 for (const f of ['data-precios.js', 'data.js', 'data-extra.js', 'data-traumaticas.js', 'data-soporte.js',
                  'data-legal.js', 'data-entrevista.js', 'data-accesorios.js', 'data-municiones.js', 'data-historias.js',
-                 'data-fotos-creditos.js', 'data-fotos-creditos-accesorios.js', 'data-galeria.js']) {
+                 'data-fotos-creditos.js', 'data-fotos-creditos-accesorios.js', 'data-galeria.js',
+                 'data-galeria-accesorios.js', 'data-galeria-municiones.js']) {
   runInContext(readFileSync(join(SRC, 'data', f), 'utf8'), ctx, { filename: f });
 }
 runInContext(readFileSync(join(SRC, 'lib', 'legal.js'), 'utf8'), ctx, { filename: 'legal.js' });
@@ -363,6 +364,7 @@ ${dl([['Marca', c.marca], ['Categoría', CAT_LABEL[rama] || c.categoria], ['Paí
       ['Clasificación', c.avail], ['Precio de referencia', c.priceExact]])}
 ${notaErrata(histAcc(c.id))}
 ${win.amxCreditoFotoAccesorioHtml(c.id, esc)}
+${win.amxGaleriaHtml(c.id, esc, 'accesorio')}
 </article>`,
   });
   fechaPorRuta.set(ruta, fechaAcc(c));
@@ -388,6 +390,7 @@ for (const m of MUNICIONES) {
 ${dl([['Calibre', m.calibre], ['Marca', m.marca], ['Tipo de bala', m.bala], ['Grano', m.grano],
       ['Uso', m.tipo], ['País', m.pais], ['Clasificación', m.avail], ['Precio de referencia', m.priceExact]])}
 ${notaErrata(histMun(m.id))}
+${win.amxGaleriaHtml(m.id, esc, 'municion')}
 </article>`,
   });
   fechaPorRuta.set(ruta, fechaMun(m));
