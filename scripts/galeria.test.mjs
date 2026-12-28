@@ -17,14 +17,19 @@ const ruta = (r) => fileURLToPath(new URL('../' + r, import.meta.url));
 const leer = (r) => readFileSync(ruta(r), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Un `window` con los datos reales; `galeria` sustituye el mapa si se da.
-function mundo(galeria) {
+// Un `window` con los datos reales; `galeria` sustituye el mapa de armas si se da, y `otros`
+// ({ acc, mun }) los de accesorios y municiones.
+function mundo(galeria, otros = {}) {
   const win = {};
   const ctx = vm.createContext({ window: win, console, URL });
-  for (const f of ['src/data/data-precios.js', 'src/data/data.js', 'src/data/data-galeria.js']) {
+  for (const f of ['src/data/data-precios.js', 'src/data/data.js', 'src/data/data-accesorios.js',
+    'src/data/data-municiones.js', 'src/data/data-galeria.js', 'src/data/data-galeria-accesorios.js',
+    'src/data/data-galeria-municiones.js']) {
     vm.runInContext(leer(f), ctx, { filename: f });
   }
   if (galeria) win.AMX_GALERIA = galeria;
+  if (otros.acc) win.AMX_GALERIA_ACC = otros.acc;
+  if (otros.mun) win.AMX_GALERIA_MUN = otros.mun;
   vm.runInContext(leer('src/lib/galeria-fotos.js'), ctx, { filename: 'galeria-fotos.js' });
   return win;
 }
@@ -72,6 +77,31 @@ test('el mapa real: cada arma existe, cada foto está en disco con su miniatura 
   const win = mundo();
   assert.equal(typeof win.AMX_GALERIA, 'object', 'data-galeria.js no define AMX_GALERIA');
   assert.deepEqual([...problemas(win.AMX_GALERIA, win.DB, existeEnRepo)], []);
+});
+
+test('accesorios y municiones: su mapa existe, cada id es del catálogo y cada foto lleva su prefijo', () => {
+  const win = mundo();
+  assert.ok(Array.isArray(win.ACCESORIOS) && win.ACCESORIOS.length > 0, 'data-accesorios.js no cargó');
+  assert.ok(Array.isArray(win.MUNICIONES) && win.MUNICIONES.length > 0, 'data-municiones.js no cargó');
+  for (const [mapa, db, pref] of [[win.AMX_GALERIA_ACC, win.ACCESORIOS, 'acc-'], [win.AMX_GALERIA_MUN, win.MUNICIONES, 'mun-']]) {
+    assert.equal(typeof mapa, 'object');
+    assert.deepEqual([...problemas(mapa, db, existeEnRepo)], []);
+    for (const [clave, lista] of Object.entries(mapa)) {
+      for (const f of lista) assert.ok(String(f.img).startsWith(`galeria/${pref}${clave}-`), `${f.img}: debe llamarse galeria/${pref}${clave}-<n>`);
+    }
+  }
+});
+
+test('amxGaleria por colección: el mismo id lee el mapa que le toca', () => {
+  const foto = (img, alt) => ({ img, tipo: 'fabricante', autor: 'X', url: 'https://x.com/p', origen: 'producto', alt });
+  const win = mundo({ 101: [foto('galeria/101-1.webp', 'arma')] },
+    { acc: { 101: [foto('galeria/acc-101-1.webp', 'accesorio')] }, mun: { 101: [foto('galeria/mun-101-1.webp', 'municion')] } });
+  assert.equal(win.amxGaleria(101)[0].alt, 'arma');
+  assert.equal(win.amxGaleria(101, 'arma')[0].alt, 'arma');
+  assert.equal(win.amxGaleria(101, 'accesorio')[0].alt, 'accesorio');
+  assert.equal(win.amxGaleria(101, 'municion')[0].alt, 'municion');
+  assert.equal(win.amxGaleria(101, 'otra').length, 0);
+  assert.match(win.amxGaleriaHtml(101, esc, 'municion'), /mun-101-1\.webp/);
 });
 
 test('la revisión del mapa sabe fallar', () => {
@@ -262,5 +292,29 @@ test('la ficha monta la galería antes de la vitrina; prerender, index y _header
   assert.ok(pos('galeria.js') < pos('screens-2.js'));
   const cabeceras = leer('public/_headers').replace(/\r\n/g, '\n');
   for (const f of ['/data-galeria.js', '/galeria-fotos.js', '/galeria.js'])
+    assert.ok(cabeceras.includes(f + '\n  Cache-Control: public, max-age=0, must-revalidate'), `_headers no revalida ${f}`);
+});
+
+test('accesorios y municiones montan la galería tras su carpeta; prerender, index y _headers la conocen', () => {
+  for (const [f, prop] of [['src/screens/screens-accesorios.jsx', 'id={acc.id} coleccion="accesorio"'],
+    ['src/screens/screens-municiones.jsx', 'id={mun.id} coleccion="municion"']]) {
+    const s = leer(f);
+    const pg = s.indexOf(`<window.GaleriaFicha ${prop}`);
+    assert.ok(pg > 0, `${f} no monta GaleriaFicha`);
+    assert.ok(pg < s.indexOf('id="ficha-opiniones"'), `${f}: la galería va antes de las opiniones`);
+  }
+  const pre = leer('scripts/build-prerender.mjs');
+  assert.match(pre, /'data-galeria-accesorios\.js'/);
+  assert.match(pre, /'data-galeria-municiones\.js'/);
+  assert.match(pre, /win\.amxGaleriaHtml\(c\.id, esc, 'accesorio'\)/);
+  assert.match(pre, /win\.amxGaleriaHtml\(m\.id, esc, 'municion'\)/);
+  const idx = leer('src/pages/index.html');
+  const pos = (f) => idx.search(new RegExp(`src="${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=\\d{8}[a-z]"`));
+  for (const f of ['data-galeria-accesorios.js', 'data-galeria-municiones.js']) {
+    assert.ok(pos(f) > 0, `index.html no carga ${f} con ?v=`);
+    assert.ok(pos(f) < pos('galeria-fotos.js'), `${f} va antes de galeria-fotos.js`);
+  }
+  const cabeceras = leer('public/_headers').replace(/\r\n/g, '\n');
+  for (const f of ['/data-galeria-accesorios.js', '/data-galeria-municiones.js'])
     assert.ok(cabeceras.includes(f + '\n  Cache-Control: public, max-age=0, must-revalidate'), `_headers no revalida ${f}`);
 });

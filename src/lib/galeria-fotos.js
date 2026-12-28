@@ -19,10 +19,14 @@
   // de la ficha. Va con la foto y pide ayuda a la comunidad en vez de dejar la ficha sin galería.
   const NOTA_MAX = 200;
 
+  // Un mapa por colección (28-dic-2026: también accesorios y municiones). Cada uno en su data-*.js.
+  const MAPAS = { arma: 'AMX_GALERIA', accesorio: 'AMX_GALERIA_ACC', municion: 'AMX_GALERIA_MUN' };
+
   // [{ img, src, srcset, tipo, tipoTexto, autor, fuente, href, alt, nota }] ya ordenadas; [] si no hay.
   // Una entrada mal formada se descarta en silencio (la prueba galeria.test.mjs la señala).
-  window.amxGaleria = function (armaId) {
-    const lista = (window.AMX_GALERIA || {})[armaId];
+  // `coleccion`: 'arma' (por omisión), 'accesorio' o 'municion'.
+  window.amxGaleria = function (id, coleccion) {
+    const lista = (window[MAPAS[coleccion || 'arma']] || {})[id];
     if (!Array.isArray(lista)) return [];
     return lista
       .map((f, i) => ({ f, i }))
@@ -49,8 +53,8 @@
   };
 
   // HTML de la galería para el prerender (la ficha de React la pinta con su propio JSX).
-  window.amxGaleriaHtml = function (armaId, esc) {
-    const fotos = window.amxGaleria(armaId);
+  window.amxGaleriaHtml = function (id, esc, coleccion) {
+    const fotos = window.amxGaleria(id, coleccion);
     if (!fotos.length) return '';
     const fig = (f) => {
       const quien = esc(f.autor) + (f.fuente ? ' · ' + esc(f.fuente) : '');
