@@ -124,6 +124,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /data-galeria.js
   Cache-Control: public, max-age=0, must-revalidate
+/data-galeria-accesorios.js
+  Cache-Control: public, max-age=0, must-revalidate
+/data-galeria-municiones.js
+  Cache-Control: public, max-age=0, must-revalidate
 /galeria-fotos.js
   Cache-Control: public, max-age=0, must-revalidate
 /data-legal.js

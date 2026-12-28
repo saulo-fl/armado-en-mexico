@@ -476,6 +476,9 @@ function MunicionFicha({ municionId, onOpenMunicion, onOpenArma, onNav, onReport
         </article>
       </div>
 
+      {/* ── GALERÍA — fotos del fabricante y de la comunidad (28-dic-2026) ── */}
+      <window.GaleriaFicha id={mun.id} coleccion="municion" estilo={{ padding: `${SEC}px ${PAD}px 0` }} />
+
       {/* ── ARMAS COMPATIBLES — todas, en expediente y sin ⇄ ─────────────── */}
       {armas.length > 0 &&
         <section style={{ padding: `${SEC}px ${PAD}px 0` }} aria-labelledby="ficha-compatibles">
