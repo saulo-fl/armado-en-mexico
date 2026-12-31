@@ -334,7 +334,10 @@ test('/aporta-fotos lista los accesorios que piden foto, con las especificacione
   w.location = { search: '' };
   const pagina = aplana(w.AportaFotosScreen({}));
   assert.match(pagina, /Accesorios que necesitan foto/);
-  assert.match(pagina, /1 accesorio pide una foto/);
+  // El conteo sale del catálogo (oráculo aparte del componente): cada alta sin foto lo sube.
+  const n = w.ACCESORIOS.filter((a) => (w.AMX_FOTOS_PENDIENTES_ACC[a.id] || []).length || w.accesorioSinFoto(a)).length;
+  assert.ok(n > 0);
+  assert.ok(pagina.includes(`${n} ${n === 1 ? 'accesorio pide' : 'accesorios piden'} una foto`), `esperaba ${n} accesorio(s)`);
   assert.match(pagina, /Cargador \.380 ACP · Česká CZ.*Es otro producto/);
   assert.match(pagina, /Cómo debe ser la foto de un accesorio/);
   for (const spec of ['La pieza sola, sin el arma,', 'Fondo liso y claro', 'Al menos 2000 px de lado mayor', 'sin filtros, zoom digital ni marca de agua',

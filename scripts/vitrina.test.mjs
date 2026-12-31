@@ -111,16 +111,22 @@ test('un cargador sin tramo válido deja la sección sin tramos y no se pierde',
   }
 });
 
-test('el catálogo real: 36 cargadores en 10 tramos; Jericho en 9mm, MR1 en .223 Rem y el M203 en 40 mm', () => {
+// Sin conteos fijos: el inventario DCAM da de alta cargadores (el 30-dic-2026 llegaron 7
+// y esta prueba, con «36 en 10 tramos» fijo, tumbó la conciliación con datos correctos).
+// Lo que importa es que ninguno se quede fuera de su tramo y que el orden sea el de la vitrina.
+test('el catálogo real: cada cargador en su tramo, en el orden de la vitrina; Jericho en 9mm, MR1 en .223 Rem y el M203 en 40 mm', () => {
   const s = window.accesoriosVitrina('cargadores')[0];
-  assert.equal(s.piezas.length, 36);
-  assert.deepEqual(s.tramos.map((t) => [t.label, t.piezas.length]), [
-    ['Pistolas · .22 LR', 5], ['Pistolas · .380 ACP', 7], ['Pistolas · 9mm', 10], ['Pistolas · .40 S&W', 1],
-    ['Rifles · .22 LR', 4], ['Rifles · .223 Rem', 1], ['Rifles · 5.56', 5], ['Rifles · 40 mm', 1],
-    ['Escopetas · 12 GA', 1], ['Escopetas · 20 GA', 1],
-  ]);
+  const cargadores = window.ACCESORIOS.filter((a) => a.categoria === 'cargadores');
+  assert.ok(cargadores.length > 0);
+  assert.equal(s.piezas.length, cargadores.length, 'la sección debe tener todos los cargadores del catálogo');
+  assert.ok(Array.isArray(s.tramos), 'la sección perdió sus tramos: algún cargador sin tramo válido (ACC_TRAMO)');
+  assert.equal(s.tramos.reduce((n, t) => n + t.piezas.length, 0), s.piezas.length, 'todo cargador cae en un tramo');
+  assert.ok(s.tramos.every((t) => t.piezas.length > 0), 'sin tramos vacíos');
+  const orden = window.ACCESORIO_TRAMOS.armas.flatMap(([, arma]) => window.ACCESORIO_TRAMOS.calibres.map((c) => `${arma} · ${c}`));
+  const labels = s.tramos.map((t) => t.label);
+  assert.deepEqual(labels, orden.filter((l) => labels.includes(l)), 'tramos en el orden arma × calibre');
   const ids = (label) => s.tramos.find((t) => t.label === label).piezas.map((p) => p.id);
   assert.ok(ids('Pistolas · 9mm').includes(106));
-  assert.deepEqual(ids('Rifles · .223 Rem'), [104]);
-  assert.deepEqual(ids('Rifles · 40 mm'), [136]);
+  assert.ok(ids('Rifles · .223 Rem').includes(104));
+  assert.ok(ids('Rifles · 40 mm').includes(136));
 });
