@@ -16,7 +16,11 @@ LoadCredential=telegram.env:/etc/dcam/telegram.env
 # El guion inicial «-»: si no hay red para el pull, corre igual con el código que ya tiene
 # (y si tampoco hay red para gob.mx, el propio vigía avisa que está roto). Sin token: el repo es público.
 ExecStartPre=-/usr/bin/flock -n /srv/dcam/conciliar.lock /usr/bin/git -C /srv/dcam/repo switch --force main --quiet
-ExecStartPre=-/usr/bin/flock -n /srv/dcam/conciliar.lock /usr/bin/git -C /srv/dcam/repo pull --ff-only origin main --quiet
+# El pull puede lanzar la limpieza automática de git (gc). Antes corría en segundo
+# plano heredando el candado: el 28, 29 y 30-dic-2026 lo tenía justo cuando el
+# vigía escribía la señal y el conciliador salía sin conciliar. Ahora corre en
+# primer plano (autoDetach=false) y git no hereda el descriptor del candado (-o).
+ExecStartPre=-/usr/bin/flock -n -o /srv/dcam/conciliar.lock /usr/bin/git -c gc.autoDetach=false -c maintenance.autoDetach=false -C /srv/dcam/repo pull --ff-only origin main --quiet
 ExecStart=/usr/bin/python3 scripts/dcam/vigia.py
 Nice=10
 # Una corrida colgada no debe bloquear el disparo del timer del día siguiente.
