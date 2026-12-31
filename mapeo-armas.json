@@ -5,19 +5,28 @@
     "5": 1,
     "8": 63,
     "9": 45,
-    "10": 25,
+    "10": 31,
+    "11": 2,
     "15": 2,
     "17": 28,
     "18": 85,
-    "19": 8,
-    "20": 4,
-    "23": 1,
-    "24": 6,
+    "19": 32,
+    "20": 12,
+    "21": 11,
+    "23": 9,
+    "24": 22,
     "25": 15,
+    "26": 5,
+    "27": 15,
     "31": 7,
     "36": 29,
     "38": 19,
-    "49": 1,
+    "40": 11,
+    "41": 14,
+    "46": 3,
+    "47": 10,
+    "48": 5,
+    "49": 10,
     "52": 6,
     "53": 2,
     "54": 12,
@@ -43,9 +52,13 @@
     "112": 1,
     "113": 1,
     "122": 1,
+    "124": 10,
     "126": 74,
     "128": 1,
     "129": 1,
+    "132": 33,
+    "133": 38,
+    "136": 15,
     "137": 13,
     "138": 8,
     "139": 10,
@@ -68,7 +81,6 @@
     "169": 2,
     "173": 9,
     "178": 8,
-    "179": 8,
     "184": 1,
     "192": 15,
     "198": 17,
@@ -132,17 +144,26 @@
     "8": 13183.05,
     "9": 13499.67,
     "10": 37390.35,
+    "11": 12521.02,
     "15": 18648.29,
     "17": 16080.42,
     "18": 12746.91,
-    "19": 11192.15,
-    "20": 10770.67,
+    "19": 11128.8,
+    "20": 10709.7,
+    "21": 12386.08,
     "23": 10189.52,
-    "24": 9853.83,
+    "24": 9798.06,
     "25": 10989.71,
+    "26": 8416.43,
+    "27": 12532.53,
     "31": 13787.51,
     "36": 11862.67,
     "38": 12780.07,
+    "40": 12521.02,
+    "41": 16550.77,
+    "46": 12952.78,
+    "47": 12521.02,
+    "48": 11632.71,
     "49": 172703.7,
     "52": 10687.93,
     "53": 10687.93,
@@ -169,9 +190,13 @@
     "112": 42312.41,
     "113": 33360.6,
     "122": 29014.22,
+    "124": 15399.41,
     "126": 11129.26,
     "128": 115135.8,
     "129": 37405.82,
+    "132": 12521.02,
+    "133": 8923.02,
+    "136": 14156.21,
     "137": 9625.35,
     "138": 8071.02,
     "139": 13511.19,
@@ -194,7 +219,6 @@
     "169": 434780.23,
     "173": 16759.86,
     "178": 18440.15,
-    "179": 10709.7,
     "184": 17155.23,
     "192": 7408.99,
     "198": 32066.89,
@@ -255,172 +279,15 @@
     0.997177,
     0.998109
   ],
-  "sinFicha": [
+  "sinFicha": [],
+  "sinPrecio": [
     {
-      "idx": 114,
-      "name": "PIST.SEMI.,CAL.9X19MMGLOCK,17GEN4,L.CÑ17",
-      "priceN": 12521.02,
-      "qty": 33,
-      "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 9X19MM, MARCA: GLOCK, MODELO 17 GEN4, LONGITUD DE CAÑÓN: 114 MM, CON TRES CARGADORES DE"
-    },
-    {
-      "idx": 115,
-      "name": "PIST.SEMIA.CAL.9X19MMGLOCK,19GEN4,LC:102",
-      "priceN": 12521.02,
-      "qty": 11,
-      "desc": "PISTOLA SEMIAUTOMÁTICA CALIBRE 9X19 MM, MARCA: GLOCK, MODELO: 19 GEN4, LONGITUD DE CAÑÓN: 102 MM, CON TRES CARGADORES DE"
-    },
-    {
-      "idx": 116,
-      "name": "PISTOLA CAL. 22 GLOCK, MOD. 44, L.C. 102",
-      "priceN": 8923.02,
-      "qty": 38,
-      "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: .22 L.R., MARCA: GLOCK, MODELO 44, LONGITUD DE CAÑÓN: 102 MM, CON TRES CARGADORES DE SE"
-    },
-    {
-      "idx": 117,
-      "name": "PISTOLA CAL. 9MM GLOCK, MOD. 19X, 102MM",
-      "priceN": 15399.41,
-      "qty": 10,
-      "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 9X19MM, MARCA: GLOCK, MODELO 19X, COLOR COYOTE, LONGITUD DE CAÑÓN: 102 MM, CON UN CARGA"
-    },
-    {
-      "idx": 118,
-      "name": "PISTOLA CESKA Z. CZ SHADOW 2 CAL. 0.380\"",
-      "priceN": 37390.35,
-      "qty": 6,
-      "desc": "PISTOLA DE FUEGO CENTRAL CALIBRE 0.380\" MARCA CESKA ZBROJOVKA MODELO CZ SHADOW 2, CON 3 CARGADORES CON CAPACIDAD DE 18 C"
-    },
-    {
-      "idx": 123,
-      "name": "PISTOLA, CAL .380 A,GLOCK, MOD: 25",
-      "priceN": 12521.02,
-      "qty": 2,
-      "desc": "PISTOLA SEMIATUMÁTICA, CALIBRE .380 AUTO, MARCA: GLOCK, MODELO: 25, LONGITUD DE CAÑÓN: 102 mm, CON TRES CARGADORES DE SE"
-    },
-    {
-      "idx": 124,
-      "name": "PISTOLA CAL. 40S&W GLOCK MOD. 22 GEN4",
-      "priceN": 12521.02,
-      "qty": 10,
-      "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE: 40 S&W, MARCA : GLOCK, MODELO 22 GEN4, LONGITUD DE CAÑÓN: 114 mm, CON TRES CARGADORES D"
-    },
-    {
-      "idx": 125,
-      "name": "PISTOLA CAL 9MM SIG SAUER P320 FULL SIZE",
-      "priceN": 16550.77,
-      "qty": 14,
-      "desc": "PISTOLA SEMIAUTOMÁTICA, MARCA SIG SAUER, MODELO P320 FULL SIZE, CALIBRE 9X19 MM, ACABADO NITRON NEGRO, MIRAS DE CONTRAST"
-    },
-    {
-      "idx": 141,
-      "name": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
-      "priceN": 14156.21,
-      "qty": 7,
-      "desc": "PISTOLA, CAL. 9X19 MM, MARCA AREX, COLOR NEGRO, MODELO DELTA L, LARGO DEL CAÑÓN DE 4.5” CON MIRAS DE CONTRASTE, CON 3 CA"
-    },
-    {
-      "idx": 142,
-      "name": "PISTOLA 9MM AREX DELTA L, LARG.CAÑ. 4.5\"",
-      "priceN": 14463.95,
-      "qty": 8,
-      "desc": "PISTOLA, CAL. 9X19 MM, MARCA AREX, COLOR NEGRO, MODELO DELTA L, LARGO DEL CAÑÓN DE 4.5” CON SEGURO MANUAL, CON MIRAS DE "
-    },
-    {
-      "idx": 144,
-      "name": "PISTOLA CAL.40 S & W BERETTA PX4 STORM",
-      "priceN": 11632.71,
-      "qty": 5,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 0.40 S&W MARCA BERETTA MODELO PX4 STORM., INCLUYE UN CARGADOR DE SERVICIO Y CON UNO ADICI"
-    },
-    {
-      "idx": 148,
-      "name": "PISOLA 38 SUPER COLT GOVERNMENT CONMEMOR",
-      "priceN": 172703.7,
-      "qty": 6,
-      "desc": "PISTOLA MARCA COLT MODELO GOVERNMENT CALIBRE .38 SUPER, CONMEMORATIVA, CON UN CARGADOR CON CAPACIDAD DE 9 TIROS Y CON AC"
-    },
-    {
-      "idx": 149,
-      "name": "PIST. DE F.C.TAURUSGX4,CAL9MM",
-      "priceN": 9798.06,
-      "qty": 16,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO GX4, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 13 CARTUC"
-    },
-    {
-      "idx": 150,
-      "name": "PIST.F.C.TAURUS GX4 CARRY,CAL.9MM",
-      "priceN": 8416.43,
-      "qty": 5,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO GX4 CARRY, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 15 "
-    },
-    {
-      "idx": 156,
-      "name": "PIST.F.C.TAURUSTS9,CAL.9MM",
-      "priceN": 12993.08,
-      "qty": 8,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO TS9, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 17 CARTUC"
-    },
-    {
-      "idx": 158,
-      "name": "PIST.F.C.TAURUSPT 92 AF-D,CAL.9 MM",
-      "priceN": 12273.48,
-      "qty": 6,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 92 AF-D, CALIBRE 9 MM, COLOR PAVÓN, CON 3 CARGADORES CON CAPACIDAD DE 17"
-    },
-    {
-      "idx": 159,
-      "name": "PIST.F.C.TAURUS MODELO PT 92 AFS-D,CAL.9",
-      "priceN": 12532.53,
-      "qty": 9,
-      "desc": "PISTOLA DE FUEGO CENTRAL MARCA TAURUS MODELO PT 92 AFS-D, CALIBRE 9 MM, COLOR ACERO INOXIDABLE, CON 3 CARGADORES CON CAP"
-    },
-    {
-      "idx": 164,
-      "name": "REVL.TAURUS.856.,CÑ.3\"CAL.38SPL.AC.IN.MT",
-      "priceN": 11128.8,
-      "qty": 7,
-      "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACER"
-    },
-    {
-      "idx": 166,
-      "name": "REVL.TAURUS.856,CÑ.3\"CAL.38SPL.AC.IN.MT",
-      "priceN": 11128.8,
-      "qty": 17,
-      "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR ACER"
-    },
-    {
-      "idx": 167,
-      "name": "REVL.TAURUS856,CÑ.3\"CAL.38SPL.TUNGS.N.MT",
-      "priceN": 12386.08,
-      "qty": 11,
-      "desc": "REVOLVER DE FUEGO CENTRAL MARCA TAURUS MODELO 856, CAÑÓN DE 3\" CALIBRE .38 SPL. CON CAPACIDAD DE 6 CARTUCHOS, COLOR TUNG"
-    },
-    {
-      "idx": 175,
-      "name": "PISTOLA 0.38\" SUPER COLT GOVERNMENT",
-      "priceN": 172703.7,
-      "qty": 3,
-      "desc": "PISTOLA MARCA COLT, MODELO GOVERNMENT CALIBRE .38 SUPER, CONMEMORATIVA, CON UN CARGADOR CON CAPACIDAD DE 9 TIROS Y CON A"
-    },
-    {
-      "idx": 177,
-      "name": "PISTOLA CAL 9mm SYSTEM DEFENCE C122mm",
-      "priceN": 12952.78,
-      "qty": 3,
-      "desc": "PISTOLA C9 FS SEMI AUTOMÁTICA, MARCA SYSTEM DEFENCE, CALIBRE 9X19 MM OTAN, SEMI AUTOMÁTICA, LONGITUD DEL CAÑÓN: 122 MM, "
+      "fichaId": 179,
+      "refName": "MODELO RM22-6000 ACABADO CAMUFLAJE COMMA",
+      "refPrice": 10687.93
     }
   ],
-  "sinPrecio": [],
   "revisarPrecio": [
-    {
-      "fichaId": 24,
-      "dcamRef": "PISTOLA CAL 9mm TAURUS GX4",
-      "renglon": "PISTOLA CAL 9 mm TAURUS GX4 CO PAVON",
-      "precio": 9305.97,
-      "ultimo": 9853.83,
-      "motivo": "encadenado"
-    },
     {
       "fichaId": 244,
       "dcamRef": "ESC.SEMI.MOD.EVO.CAL.12.71CM(28\")",
@@ -478,22 +345,6 @@
       "motivo": "encadenado"
     },
     {
-      "fichaId": 20,
-      "dcamRef": "REVOLVER TAURUS 856 CAÑÓN 3\" CAL .38 SPL PV MT",
-      "renglon": "REVL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
-      "precio": 11054.19,
-      "ultimo": 10770.67,
-      "motivo": "encadenado"
-    },
-    {
-      "fichaId": 19,
-      "dcamRef": "REVOLVER TAURUS 856 CAÑÓN 3\" CAL .38 SPL AC INOX",
-      "renglon": "RVOL.F.C.TAURUS856,CÑ.2” CAL.38 SPL.",
-      "precio": 11505.52,
-      "ultimo": 11192.15,
-      "motivo": "encadenado"
-    },
-    {
       "fichaId": 17,
       "dcamRef": "PISTOLA 22 L.R. BROWNING BUCKMARK",
       "renglon": "PISTOLA 22\"L.R. BROWNING BUCKMARK CAMPER",
@@ -503,22 +354,9 @@
     }
   ],
   "totalPdf": 1530,
-  "totalMapped": 1295,
+  "totalMapped": 1530,
   "excluidos": [],
   "regresos": [
-    {
-      "idx": 119,
-      "name": "PISTOLA CAL. 380\" CESKA CZ SHADOW 2",
-      "priceN": 37390.35,
-      "fichaId": 10,
-      "fechaAntes": "2026-12-23",
-      "antes": 37603.19,
-      "razon": 0.99434,
-      "motivo": "aumento general",
-      "apoyos": 115,
-      "general": 0.99434,
-      "tramo": 0
-    },
     {
       "idx": 143,
       "name": "PISTOLA 9 mm CESKA CZ P-09",
@@ -528,7 +366,7 @@
       "antes": 13866,
       "razon": 0.994339,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -541,7 +379,7 @@
       "antes": 12447.55,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -554,7 +392,7 @@
       "antes": 9680.14,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -567,7 +405,7 @@
       "antes": 8116.96,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -580,7 +418,7 @@
       "antes": 13588.1,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -593,7 +431,7 @@
       "antes": 7451.16,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -606,7 +444,7 @@
       "antes": 10606.47,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     },
@@ -619,20 +457,12 @@
       "antes": 12114.77,
       "razon": 0.99434,
       "motivo": "aumento general",
-      "apoyos": 115,
+      "apoyos": 128,
       "general": 0.99434,
       "tramo": 0
     }
   ],
-  "regresosRechazados": [
-    {
-      "idx": 175,
-      "name": "PISTOLA 0.38\" SUPER COLT GOVERNMENT",
-      "priceN": 172703.7,
-      "fichaId": 49,
-      "motivo": "posible renombre de «PISTOLA .38\" SUPER COLT GOVERNMENT»: la ficha ya tiene renglón hoy"
-    }
-  ],
+  "regresosRechazados": [],
   "gemelos": [
     {
       "idx": 152,
