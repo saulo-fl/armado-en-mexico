@@ -127,8 +127,19 @@ esperar_pr_previo(){
 }
 
 # ── Lock ──
+# Candado tomado con señal pendiente = inventario que no se concilia (el path-unit
+# no vuelve a disparar). El 28, 29 y 30-dic-2026 pasó tres veces sin aviso: la
+# limpieza de git del vigía tenía el candado. Salir sigue siendo lo correcto (no
+# hay dos conciliaciones a la vez), pero se avisa.
+candado_ocupado(){
+  log "otro pipeline en curso, salgo"
+  [ -f "$SENAL" ] || return 0
+  local f
+  f="$(jq -r '.fecha // "?"' "$SENAL" 2>/dev/null)" || f="?"
+  telegram "⚠️ Llegó el inventario DCAM ${f:-?} pero el conciliador encontró el candado tomado y NO arrancó. La señal sigue pendiente — revisar conciliar.log."
+}
 exec 9>"$LOCK"
-if ! flock -n 9; then log "otro pipeline en curso, salgo"; exit 0; fi
+if ! flock -n 9; then candado_ocupado; exit 0; fi
 
 # ── Leer señal ──
 [ -f "$SENAL" ] || { log "sin senal, nada que hacer"; exit 0; }
