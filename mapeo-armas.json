@@ -22,6 +22,7 @@
     "38": 19,
     "40": 19,
     "41": 24,
+    "45": 10,
     "46": 3,
     "47": 10,
     "48": 4,
@@ -77,6 +78,7 @@
     "169": 2,
     "173": 9,
     "178": 4,
+    "180": 6,
     "184": 1,
     "192": 15,
     "198": 15,
@@ -153,6 +155,7 @@
     "38": 12804.22,
     "40": 12544.67,
     "41": 16582.04,
+    "45": 11332.54,
     "46": 12977.25,
     "47": 12544.67,
     "48": 11640.49,
@@ -208,6 +211,7 @@
     "169": 435071.12,
     "173": 16791.52,
     "178": 18474.98,
+    "180": 15520.66,
     "184": 17187.64,
     "192": 7422.98,
     "198": 32131.4,
@@ -265,22 +269,7 @@
     0.998659,
     1.0
   ],
-  "sinFicha": [
-    {
-      "idx": 18,
-      "name": "ESCO.SEMIA.CAL.12GA MAR.STO.MOD.M3000,",
-      "priceN": 15520.66,
-      "qty": 6,
-      "desc": "ESCOPETA SEMIAUTOMÁTICA CAL. 12GA MARCA STOEGER MODELO M3000, LÍNEA SYNTHETIC SPORTING, CAÑÓN DE 30\" (76 CM). INCLUYE MA"
-    },
-    {
-      "idx": 135,
-      "name": "PISTOLA CAL. 9 MM. BERETTA M PX4 STORM",
-      "priceN": 11332.54,
-      "qty": 10,
-      "desc": "PISTOLA SEMIAUTOMATICA CALIBRE 9 X 19 mm MARCA BERETTA MODELO Px4 STORM, INCLUYE UN CARGADOR DE SERVICIO Y UNO ADICIONAL"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [
     {
       "fichaId": 272,
@@ -341,7 +330,7 @@
     }
   ],
   "totalPdf": 1459,
-  "totalMapped": 1443,
+  "totalMapped": 1459,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],

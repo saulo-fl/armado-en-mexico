@@ -7,9 +7,11 @@
     "105": 6,
     "108": 51,
     "111": 32,
+    "112": 11,
     "114": 36,
     "115": 16,
     "116": 5,
+    "118": 30,
     "119": 13,
     "120": 7,
     "121": 16,
@@ -18,8 +20,17 @@
     "125": 27,
     "126": 20,
     "127": 6,
+    "129": 60,
+    "130": 30,
     "131": 11,
     "133": 13,
+    "134": 20,
+    "137": 30,
+    "138": 5,
+    "139": 30,
+    "140": 30,
+    "141": 30,
+    "142": 30,
     "201": 8,
     "202": 5,
     "301": 1,
@@ -33,9 +44,11 @@
     "105": 344.9,
     "108": 576.77,
     "111": 1095.86,
+    "112": 720.96,
     "114": 368.86,
     "115": 546.2,
     "116": 9805.03,
+    "118": 591.07,
     "119": 242.24,
     "120": 540.78,
     "121": 540.78,
@@ -44,8 +57,17 @@
     "125": 720.96,
     "126": 1130.46,
     "127": 1130.46,
+    "129": 602.84,
+    "130": 720.96,
     "131": 1297.72,
     "133": 778.63,
+    "134": 692.12,
+    "137": 749.8,
+    "138": 634.44,
+    "139": 749.8,
+    "140": 749.8,
+    "141": 719.57,
+    "142": 719.57,
     "201": 30280.24,
     "202": 25666.11,
     "301": 6158.99,
@@ -55,96 +77,11 @@
     0.998659,
     1.0
   ],
-  "sinFicha": [
-    {
-      "idx": 5,
-      "name": "CARGADOR CAL 380\" MOD. PT 58 HC PLUS 19C",
-      "priceN": 602.84,
-      "qty": 30,
-      "desc": "CARGADOR CALIBRE 0.380\", MARCA TAURUS, PARA PISTOLA MODELO PT 58 HC PLUS, CON CAPACIDAD DE 19 CARTUCHOS."
-    },
-    {
-      "idx": 6,
-      "name": "CARGADOR .380\" CESKA CZ P-07 15 CART",
-      "priceN": 692.12,
-      "qty": 20,
-      "desc": "CARGADOR PARA PISTOLA CAL. 0.380\" MARCA CESKA ZBROJOVKA MOD. CZ P-07, CAP. 15 CARTS."
-    },
-    {
-      "idx": 16,
-      "name": "CARG.MAR.CZ,METÁL,CAP.15CAL9X19",
-      "priceN": 749.8,
-      "qty": 30,
-      "desc": "CARGADOR MARCA CZ, METÁLICO, CON CAPACIDAD DE 15 CARTUCHOS CALIBRE 9 X 19 MM, PARA PISTOLAS CZ P10C"
-    },
-    {
-      "idx": 17,
-      "name": "CARG.MARC.CZ,POLI.30CAR.CAL9X19",
-      "priceN": 634.44,
-      "qty": 5,
-      "desc": "CARGADOR MARCA CZ, DE POLÍMERO DE ALTA RESISTENCIA, CON CAPACIDAD DE 30 CARTUCHOS CALIBRE 9 X 19 MM, PARA SUBAMETRALLADO"
-    },
-    {
-      "idx": 18,
-      "name": "CARG.MARC.CZ, METÁL,CAPAC.19.9X19.",
-      "priceN": 749.8,
-      "qty": 30,
-      "desc": "CARGADOR MARCA CZ, METÁLICO, CON CAPACIDAD DE 19 CARTUCHOS CALIBRE 9 X 19 MM, PARA PISTOLAS CZ P09 F NOCTURNE"
-    },
-    {
-      "idx": 19,
-      "name": "CARG.MARC.CZ,METÁL,CAPA.15.CAR.CAL.9X19",
-      "priceN": 749.8,
-      "qty": 30,
-      "desc": "CARGADOR MARCA CZ, METÁLICO, CON CAPACIDAD DE 15 CARTUCHOS CALIBRE 9 X 19 MM, PARA PISTOLAS CZ P09 C NOCTURNE"
-    },
-    {
-      "idx": 21,
-      "name": "CAR.PIST.SEMIA.CAL..22\"L.R.BROWNINGBUCKM",
-      "priceN": 720.96,
-      "qty": 30,
-      "desc": "CARGADOR PARA PISTOLA SEMIAUTOMÁTICA CALIBRE 0.22\" L.R., MARCA BROWNING, MODELO BUCKMARK, DE 10 CARTUCHOS DE CAPACIDAD."
-    },
-    {
-      "idx": 22,
-      "name": "CARGADOR P/PIST. 380 BROWNING 1911-380",
-      "priceN": 720.96,
-      "qty": 11,
-      "desc": "CARGADOR PARA PISTOLA SEMIAUTOMÁTICA CALIBRE 0.380\" ACP, MARCA BROWNING, MODELO1911-380, DE 8 CARTUCHOS DE CAPACIDAD."
-    },
-    {
-      "idx": 24,
-      "name": "CARG.CAL.0.380.MARC.TAU.PAR.PT58 O PT59",
-      "priceN": 590.15,
-      "qty": 30,
-      "desc": "CARGADOR CALIBRE 0.380, MARCA TAURUS, PARA PISTOLA MODELO PT58 O PT59, CON CAPACIDAD DE 19 CARTUCHOS."
-    },
-    {
-      "idx": 25,
-      "name": "CARG.CAL.0.380.MARC.TAU.PAR.MO.TH380",
-      "priceN": 591.07,
-      "qty": 30,
-      "desc": "CARGADOR CALIBRE 0.380, MARCA TAURUS, PARA PISTOLA MODELO TH380, CON CAPACIDAD DE 18 CARTUCHOS."
-    },
-    {
-      "idx": 31,
-      "name": "CAR.PA.PIS.SIG.MOD.P322 CAL..22” LR 20CA",
-      "priceN": 719.57,
-      "qty": 30,
-      "desc": "CARGADOR PARA PISTOLA MARCA SIG SAUER, MODELO P322, CALIBRE .22” LR, CON CAPACIDAD DE 20 CARTUCHOS, COLOR NEGRO."
-    },
-    {
-      "idx": 32,
-      "name": "CAR.PA.PIS.SIG.MOD.P322 CAL..22” LR 25CA",
-      "priceN": 719.57,
-      "qty": 30,
-      "desc": "CARGADOR PARA PISTOLAS SIG SAUER, MODELO P322, CALIBRE .22 LR CON CAPACIDAD DE 25 CARTUCHOS, COLOR NEGRO"
-    }
-  ],
+  "sinFicha": [],
   "sinPrecio": [],
   "revisarPrecio": [],
   "totalPdf": 732,
-  "totalMapped": 426,
+  "totalMapped": 732,
   "excluidos": [],
   "regresos": [],
   "regresosRechazados": [],
