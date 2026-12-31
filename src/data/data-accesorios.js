@@ -1071,7 +1071,7 @@ const ACC_COMPAT = {
   134: { armas: [8] },                 // CZ P-07 .380
   135: { armas: [217] },               // CZ P-07 Kadet .22 LR
   136: { armas: [] },                  // Colt M203: para M4 / M15; no hay ficha
-  137: { armas: [29] },
+  137: { armas: [29, 32] },            // CZ P-10 C y P-07 9mm: CZ-USA SKU 11420 «MAG CZ P-10 C REVERSE AND P-07 9MM 15RD»
   138: { armas: [113] },
   139: { armas: [233] },
   140: { armas: [285] },
