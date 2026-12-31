@@ -1,95 +1,107 @@
 {
   "existencias": {
+    "101": 2,
+    "102": 42,
+    "103": 18,
+    "105": 6,
+    "108": 53,
+    "111": 4,
     "112": 4,
     "114": 36,
     "115": 16,
     "116": 5,
     "119": 13,
-    "120": 10,
+    "120": 8,
     "121": 16,
     "122": 38,
     "123": 18,
     "125": 27,
     "126": 20,
     "127": 6,
+    "131": 12,
     "133": 13,
+    "201": 8,
+    "202": 5,
     "301": 1,
     "402": 5
   },
   "precios": {
-    "112": 721.64,
+    "101": 690.81,
+    "102": 345.41,
+    "103": 143.92,
+    "105": 344.67,
+    "108": 575.68,
+    "111": 1093.79,
+    "112": 719.6,
     "114": 368.86,
     "115": 546.2,
-    "116": 9814.25,
-    "119": 242.47,
-    "120": 541.28,
-    "121": 541.28,
-    "122": 541.28,
-    "123": 615.17,
-    "125": 721.64,
-    "126": 1131.53,
-    "127": 1131.53,
-    "133": 779.37,
-    "301": 6166.53,
-    "402": 770.82
+    "116": 9786.54,
+    "119": 241.79,
+    "120": 539.76,
+    "121": 539.76,
+    "122": 539.76,
+    "123": 614.01,
+    "125": 719.6,
+    "126": 1128.33,
+    "127": 1128.33,
+    "131": 1295.28,
+    "133": 777.17,
+    "201": 30223.15,
+    "202": 25617.72,
+    "301": 6154.87,
+    "402": 769.36
   },
   "factores": [
-    0.997145,
-    0.99557
+    0.997192,
+    0.998114
   ],
   "sinFicha": [],
-  "sinPrecio": [
+  "sinPrecio": [],
+  "revisarPrecio": [],
+  "totalPdf": 376,
+  "totalMapped": 376,
+  "excluidos": [],
+  "regresos": [
     {
-      "fichaId": 131,
-      "refName": "CARGADOR_P/RIFLE 22_CESKA_CZ457/5/512/10",
-      "refPrice": 1302.65
-    },
-    {
-      "fichaId": 101,
-      "refName": "CARGADOR 22 LR NORDIC COMPONENTS C. 25 C",
-      "refPrice": 694.75
-    },
-    {
-      "fichaId": 102,
-      "refName": "CARGADOR CAL.22 LR MOSSBERG P/RIFLE 10CA",
-      "refPrice": 347.37
-    },
-    {
-      "fichaId": 103,
-      "refName": "CARG. P/RIFLE 5.56X45 CESKA CZ805 BA1/A2",
-      "refPrice": 144.74
-    },
-    {
-      "fichaId": 105,
-      "refName": "CARGADOR P/PIST. 0.380 GRAND POWER CP380",
-      "refPrice": 346.86
-    },
-    {
-      "fichaId": 108,
-      "refName": "CARGADOR SPRINGFIELD CAL. 9 mm XD-M ELIT",
-      "refPrice": 578.96
-    },
-    {
+      "idx": 6,
+      "name": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
+      "priceN": 1093.79,
       "fichaId": 111,
-      "refName": "CARGADOR TIPPMANN 0.22\" L.R. 25 CART.",
-      "refPrice": 1100.02
+      "fechaAntes": "2026-12-23",
+      "antes": 1100.02,
+      "razon": 0.994336,
+      "motivo": "aumento general",
+      "apoyos": 21,
+      "general": 0.994342,
+      "tramo": 0
     },
     {
+      "idx": 7,
+      "name": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
+      "priceN": 30223.15,
       "fichaId": 201,
-      "refName": "MIRA REFLEX MEPROLIGHT MEPRO MOR.",
-      "refPrice": 30395.19
+      "fechaAntes": "2026-12-23",
+      "antes": 30395.19,
+      "razon": 0.99434,
+      "motivo": "aumento general",
+      "apoyos": 21,
+      "general": 0.994342,
+      "tramo": 0
     },
     {
+      "idx": 8,
+      "name": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
+      "priceN": 25617.72,
       "fichaId": 202,
-      "refName": "MIRA REFLEX MEPROLIGHT MEPRO GLS",
-      "refPrice": 25763.54
+      "fechaAntes": "2026-12-23",
+      "antes": 25763.54,
+      "razon": 0.99434,
+      "motivo": "aumento general",
+      "apoyos": 21,
+      "general": 0.994342,
+      "tramo": 0
     }
   ],
-  "revisarPrecio": [],
-  "totalPdf": 228,
-  "totalMapped": 228,
-  "excluidos": [],
-  "regresos": [],
   "regresosRechazados": [],
   "gemelos": [],
   "sinDueno": []
