@@ -1,25 +1,26 @@
 {
- "fecha": "2026-12-24",
+ "fecha": "2026-12-31",
  "factores": {
   "armas": [
-   1.0019
+   0.9976
   ],
   "cartuchos": [
-   1.002
+   0.9973
   ],
   "accesorios": [
-   1.0018,
-   1.0019
+   0.9957,
+   0.9975,
+   0.9976
   ]
  },
  "armas": {
   "existencias": {
    "1": 14,
-   "2": 6,
+   "2": 4,
    "25": 5,
    "29": 8,
    "30": 10,
-   "34": 3,
+   "34": 2,
    "36": 4,
    "37": 6,
    "38": 1,
@@ -30,25 +31,23 @@
    "50": 4,
    "52": 5,
    "53": 5,
-   "54": 8,
+   "54": 7,
    "55": 5,
    "67": 7,
    "74": 3,
-   "76": 2,
    "80": 5,
    "85": 5,
    "104": 1,
-   "124": 6,
+   "124": 5,
    "128": 1,
    "132": 3,
    "143": 5,
    "145": 7,
-   "146": 9,
+   "146": 8,
    "149": 3,
    "162": 1,
    "179": 5,
    "205": 15,
-   "216": 1,
    "221": 2,
    "237": 12,
    "264": 4,
@@ -57,46 +56,44 @@
    "268": 5
   },
   "precios": {
-   "1": 11677.54,
-   "2": 11463.33,
-   "25": 11052.27,
-   "29": 13171.25,
-   "30": 13171.25,
-   "34": 10247.52,
-   "36": 11930.2,
-   "37": 12852.82,
-   "38": 12852.82,
-   "41": 16644.98,
-   "42": 17310.78,
-   "44": 20228.72,
-   "47": 12592.3,
+   "1": 11649.0,
+   "2": 11435.31,
+   "25": 11025.25,
+   "29": 13139.05,
+   "30": 13139.06,
+   "34": 10222.47,
+   "36": 11901.04,
+   "37": 12821.41,
+   "38": 12821.41,
+   "41": 16604.3,
+   "42": 17268.47,
+   "44": 20179.27,
+   "47": 12561.52,
    "50": 9142.09,
    "52": 10687.93,
    "53": 10687.93,
    "54": 11863.1,
    "55": 6532.42,
-   "67": 23158.24,
-   "74": 40526.92,
-   "76": 55608.72,
-   "80": 33289.97,
-   "85": 6234.95,
-   "104": 16048.66,
-   "124": 15487.07,
-   "128": 115791.2,
-   "132": 12592.3,
-   "143": 23853.45,
-   "145": 14913.9,
-   "146": 19128.71,
-   "149": 33579.45,
-   "162": 38092.89,
+   "67": 23101.63,
+   "74": 40427.86,
+   "80": 33208.6,
+   "85": 6219.71,
+   "104": 16009.44,
+   "124": 15449.22,
+   "128": 115508.16,
+   "132": 12561.52,
+   "143": 23750.59,
+   "145": 14877.45,
+   "146": 19081.95,
+   "149": 33497.37,
+   "162": 37928.63,
    "179": 10687.93,
-   "205": 30047.82,
-   "216": 12369.47,
-   "221": 58329.82,
-   "237": 17831.85,
+   "205": 29974.37,
+   "221": 58187.24,
+   "237": 17788.26,
    "264": 11863.1,
-   "265": 26053.02,
-   "267": 17947.64,
+   "265": 25989.33,
+   "267": 17903.77,
    "268": 10139.41
   },
   "renglones": [
@@ -112,7 +109,7 @@
    },
    {
     "idx": 3,
-    "fichaId": 76,
+    "fichaId": 221,
     "via": "referencia"
    },
    {
@@ -122,249 +119,227 @@
    },
    {
     "idx": 5,
-    "fichaId": 221,
-    "via": "referencia"
-   },
-   {
-    "idx": 6,
     "fichaId": 143,
     "via": "liga"
    },
    {
-    "idx": 7,
+    "idx": 6,
     "fichaId": 265,
     "via": "liga"
    },
    {
-    "idx": 8,
+    "idx": 7,
     "fichaId": 80,
     "via": "liga"
    },
    {
-    "idx": 9,
+    "idx": 8,
     "fichaId": 267,
     "via": "liga"
    },
    {
-    "idx": 10,
+    "idx": 9,
     "fichaId": 162,
     "via": "referencia"
    },
    {
-    "idx": 11,
+    "idx": 10,
     "fichaId": 85,
     "via": "referencia"
    },
    {
-    "idx": 12,
+    "idx": 11,
     "fichaId": 205,
     "via": "liga"
    },
    {
-    "idx": 13,
+    "idx": 12,
     "fichaId": 149,
     "via": "referencia"
    },
    {
-    "idx": 14,
+    "idx": 13,
     "fichaId": 67,
     "via": "liga"
    },
    {
-    "idx": 15,
+    "idx": 14,
     "fichaId": 104,
     "via": "liga"
    },
    {
-    "idx": 16,
+    "idx": 15,
     "fichaId": 237,
     "via": "liga"
    },
    {
-    "idx": 17,
+    "idx": 16,
     "fichaId": 145,
     "via": "liga"
    },
    {
-    "idx": 18,
+    "idx": 17,
     "fichaId": 146,
     "via": "liga"
    },
    {
-    "idx": 19,
+    "idx": 18,
     "fichaId": 55,
     "via": "liga sin descripción (precio exacto)"
    },
    {
-    "idx": 20,
+    "idx": 19,
     "fichaId": 50,
     "via": "liga"
    },
    {
-    "idx": 21,
+    "idx": 20,
     "fichaId": 179,
     "via": "liga"
    },
    {
-    "idx": 22,
+    "idx": 21,
     "fichaId": 52,
     "via": "liga"
    },
    {
-    "idx": 23,
+    "idx": 22,
     "fichaId": 53,
     "via": "liga"
    },
    {
-    "idx": 24,
+    "idx": 23,
     "fichaId": 268,
     "via": "liga"
    },
    {
-    "idx": 25,
+    "idx": 24,
     "fichaId": 54,
     "via": "liga"
    },
    {
-    "idx": 26,
+    "idx": 25,
     "fichaId": 264,
     "via": "liga"
    },
    {
-    "idx": 27,
+    "idx": 26,
     "fichaId": 54,
     "via": "liga"
    },
    {
-    "idx": 28,
+    "idx": 27,
     "fichaId": 44,
     "via": "referencia"
    },
    {
-    "idx": 29,
+    "idx": 28,
     "fichaId": 42,
     "via": "referencia"
    },
    {
-    "idx": 30,
+    "idx": 29,
     "fichaId": 41,
     "via": "referencia"
    },
    {
-    "idx": 31,
+    "idx": 30,
     "fichaId": 38,
     "via": "referencia"
    },
    {
-    "idx": 32,
+    "idx": 31,
     "fichaId": 37,
     "via": "referencia"
    },
    {
-    "idx": 33,
+    "idx": 32,
     "fichaId": 30,
     "via": "referencia"
    },
    {
-    "idx": 34,
+    "idx": 33,
     "fichaId": 29,
     "via": "referencia"
    },
    {
-    "idx": 35,
+    "idx": 34,
     "fichaId": 36,
     "via": "liga"
    },
    {
-    "idx": 36,
+    "idx": 35,
     "fichaId": 124,
     "via": "liga"
    },
    {
-    "idx": 37,
+    "idx": 36,
     "fichaId": 132,
     "via": "liga"
    },
    {
-    "idx": 38,
+    "idx": 37,
     "fichaId": 25,
     "via": "referencia"
    },
    {
-    "idx": 39,
+    "idx": 38,
     "fichaId": 34,
     "via": "referencia"
    },
    {
-    "idx": 40,
+    "idx": 39,
     "fichaId": 47,
     "via": "referencia"
    },
    {
+    "idx": 40,
+    "fichaId": 2,
+    "via": "referencia"
+   },
+   {
     "idx": 41,
-    "fichaId": 2,
-    "via": "referencia"
-   },
-   {
-    "idx": 42,
-    "fichaId": 2,
-    "via": "referencia"
-   },
-   {
-    "idx": 43,
     "fichaId": 1,
-    "via": "liga"
-   },
-   {
-    "idx": 44,
-    "fichaId": 216,
     "via": "liga"
    }
   ],
   "variantes": {
    "221": [
     {
-     "idx": 4,
-     "priceN": 58329.82,
+     "idx": 3,
+     "priceN": 58187.24,
      "qty": 1
     },
     {
-     "idx": 5,
-     "priceN": 58329.82,
+     "idx": 4,
+     "priceN": 58187.24,
      "qty": 1
     }
    ],
    "54": [
     {
-     "idx": 25,
+     "idx": 24,
      "priceN": 11863.1,
      "qty": 4
     },
     {
-     "idx": 27,
+     "idx": 26,
      "priceN": 11863.1,
-     "qty": 4
-    }
-   ],
-   "2": [
-    {
-     "idx": 41,
-     "priceN": 11463.33,
-     "qty": 4
-    },
-    {
-     "idx": 42,
-     "priceN": 11463.33,
-     "qty": 2
+     "qty": 3
     }
    ]
   },
   "sinFicha": [],
   "sinPrecio": [
    {
-    "fichaId": 48,
-    "desc": "PISTOLA SEMIAUTOMÁTICA, CALIBRE 40 S & W, MARCA BERETTA, MODELO PX4 STORM",
-    "priceN": 11685.76
+    "fichaId": 76,
+    "desc": "FUSIL DE ASALTO CALIBRE 5.56X45 MM. MARCA I.W.I. MODELO X95, CON CAÑON DE SEMIAUTOMATICO-AUTOMATICO",
+    "priceN": 55608.72
+   },
+   {
+    "fichaId": 216,
+    "desc": "PISTOLAS SEMIAUTOMÁTICAS CAL. 0.22\" L.R., MARCA TREJO MOD. 2GT DE 11 CARTUCHOS, ACCIÓN SIMPLE, TOTALMENTE DE ACERO, ACABADO EN PAVÓN NEGRO",
+    "priceN": 12369.47
    }
   ],
   "excluidos": []
@@ -378,63 +353,63 @@
    "2019": 1000,
    "2042": 400,
    "2047": 800,
-   "2054": 900,
+   "2054": 875,
    "2077": 950
   },
   "precios": {
-   "2002": 12.01,
-   "2003": 55.12,
+   "2002": 11.98,
+   "2003": 54.99,
    "2004": 8.96,
-   "2010": 10.65,
+   "2010": 10.61,
    "2019": 8.96,
-   "2042": 26.41,
-   "2047": 29.88,
-   "2054": 16.6,
-   "2077": 13.38
+   "2042": 26.34,
+   "2047": 29.8,
+   "2054": 16.53,
+   "2077": 13.32
   },
   "renglones": [
    {
-    "idx": 45,
+    "idx": 42,
     "fichaId": 2002,
     "via": "liga"
    },
    {
-    "idx": 46,
+    "idx": 43,
     "fichaId": 2003,
     "via": "referencia"
    },
    {
-    "idx": 47,
+    "idx": 44,
     "fichaId": 2019,
     "via": "referencia"
    },
    {
-    "idx": 48,
+    "idx": 45,
     "fichaId": 2004,
     "via": "liga"
    },
    {
-    "idx": 49,
+    "idx": 46,
     "fichaId": 2047,
     "via": "referencia"
    },
    {
-    "idx": 50,
+    "idx": 47,
     "fichaId": 2042,
     "via": "referencia"
    },
    {
-    "idx": 51,
+    "idx": 48,
     "fichaId": 2010,
     "via": "referencia"
    },
    {
-    "idx": 52,
+    "idx": 49,
     "fichaId": 2054,
     "via": "referencia"
    },
    {
-    "idx": 53,
+    "idx": 50,
     "fichaId": 2077,
     "via": "liga"
    }
@@ -447,8 +422,6 @@
  "accesorios": {
   "existencias": {
    "104": 6,
-   "106": 8,
-   "107": 13,
    "110": 6,
    "111": 2,
    "118": 3,
@@ -462,96 +435,95 @@
    "130": 8
   },
   "precios": {
-   "104": 884.69,
-   "106": 578.95,
-   "107": 578.95,
-   "110": 648.43,
-   "111": 1100.02,
-   "118": 605.12,
-   "119": 243.16,
-   "120": 542.83,
-   "121": 542.83,
-   "122": 542.83,
-   "125": 663.18,
-   "128": 664.24,
-   "129": 605.12,
-   "130": 723.7
+   "104": 882.53,
+   "110": 646.85,
+   "111": 1097.33,
+   "118": 603.65,
+   "119": 242.57,
+   "120": 541.5,
+   "121": 541.5,
+   "122": 541.5,
+   "125": 660.32,
+   "128": 661.38,
+   "129": 603.65,
+   "130": 721.93
   },
   "renglones": [
    {
-    "idx": 54,
-    "fichaId": 106,
-    "via": "liga"
-   },
-   {
-    "idx": 55,
-    "fichaId": 107,
-    "via": "liga"
-   },
-   {
-    "idx": 56,
+    "idx": 51,
     "fichaId": 110,
     "via": "liga"
    },
    {
-    "idx": 57,
+    "idx": 52,
     "fichaId": 128,
     "via": "referencia"
    },
    {
-    "idx": 58,
+    "idx": 53,
     "fichaId": 120,
     "via": "referencia"
    },
    {
-    "idx": 59,
+    "idx": 54,
     "fichaId": 121,
     "via": "referencia"
    },
    {
-    "idx": 60,
+    "idx": 55,
     "fichaId": 122,
     "via": "referencia"
    },
    {
-    "idx": 61,
+    "idx": 56,
     "fichaId": 104,
     "via": "liga"
    },
    {
-    "idx": 62,
+    "idx": 57,
     "fichaId": 129,
     "via": "referencia"
    },
    {
-    "idx": 63,
+    "idx": 58,
     "fichaId": 118,
     "via": "liga"
    },
    {
-    "idx": 64,
+    "idx": 59,
     "fichaId": 111,
     "via": "referencia"
    },
    {
-    "idx": 65,
+    "idx": 60,
     "fichaId": 125,
     "via": "referencia"
    },
    {
-    "idx": 66,
+    "idx": 61,
     "fichaId": 130,
     "via": "referencia"
    },
    {
-    "idx": 67,
+    "idx": 62,
     "fichaId": 119,
     "via": "referencia"
    }
   ],
   "variantes": {},
   "sinFicha": [],
-  "sinPrecio": [],
+  "sinPrecio": [
+   {
+    "fichaId": 106,
+    "desc": "CARGADOR PARA PISTOLA MARCA IWI, PARA MODELO JERICHO PL, PSL, II, IIM, CALIBRE 9X19 MM, CON CAPACIDAD PARA 17 CARTUCHOS C/U",
+    "priceN": 578.95
+   },
+   {
+    "fichaId": 107,
+    "desc": "CARGADOR PARA PISTOLA MARCA IWI, PARA MODELO MASADA, CALIBRE 9X19 MM, CON CAPACIDAD PARA 17 CARTUCHOS C/U",
+    "priceN": 578.95
+   }
+  ],
   "excluidos": []
  }
 }
